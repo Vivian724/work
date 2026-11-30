@@ -235,7 +235,7 @@ body{margin:0;font-family:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino San
 
 /* ===== 前台 PC：1200 宽框，逻辑同 H5 ===== */
 .front--pc{align-items:flex-start;}
-.pcwrap{width:1200px;background:#F5F7FB;border-radius:8px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35);}
+.pcwrap{width:1200px;background:#F5F7FB;border-radius:8px;overflow:clip;box-shadow:0 12px 40px rgba(0,0,0,.35);}
 .pc{font-family:inherit;color:#0D2245;padding-bottom:40px;}
 /* 左侧边栏：照站内既有（11/20 她给截图，英文版）；☰ 收合只剩 icon */
 .pc-main{display:flex;align-items:stretch;}
@@ -248,9 +248,9 @@ body{margin:0;font-family:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino San
 .pc-side__pay{display:flex;gap:8px;margin-bottom:10px;padding:0 4px;} .pc-side__pay span{flex:1;height:34px;line-height:34px;border-radius:8px;text-align:center;font-weight:600;font-size:12px;color:#0D2245;}
 .pc-side__pay .dep{background:#FFF3DC;} .pc-side__pay .wd{background:#E7EEFF;}
 .pc-side__sec{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 6px;font-weight:700;color:#0D2245;font-size:14px;} .pc-side__sec i{font-style:normal;color:#7F8DA6;font-size:11px;}
-.pc-side__it{display:flex;align-items:center;gap:10px;padding:0 8px;height:36px;border-radius:8px;cursor:pointer;white-space:nowrap;}
+.pc-side__it{display:flex;align-items:center;gap:10px;padding:0 8px;height:36px;border-radius:8px;cursor:pointer;white-space:nowrap;position:relative;}
 .pc-side__ico{width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;position:relative;flex-shrink:0;}
-.pc-side__dot{position:absolute;top:-3px;right:-4px;width:8px;height:8px;border-radius:50%;background:#F53F3F;border:1.5px solid #fff;box-sizing:content-box;}
+.pc-side__dot{position:absolute;top:1px;right:3px;width:8px;height:8px;border-radius:50%;background:#F53F3F;}   /* 11/30 她定（照前端）：红点在整列右上角，距上 1、距右 3，不在 icon 上；收合后一样 */
 .pc-side__it.is-on{background:#1F5BFF;color:#fff;font-weight:700;}
 .pc-side__n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;}
 .pc-side__bd{font-size:11px;padding:1px 7px;border-radius:9px;background:#EEF2F8;color:#5B6B85;}
@@ -296,7 +296,7 @@ body{margin:0;font-family:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino San
 .pc-pick__t{min-width:0;} .pc-pick__name{font-size:16px;font-weight:700;color:#1F5BFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pc-pick__date{font-size:12px;color:#5B6B85;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px;}
 .pc-body{margin:0 24px;background:#fff;border-radius:14px;padding:14px 16px 16px;}
-.pc-cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.pc-cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;position:sticky;top:40px;z-index:5;background:#fff;padding:14px 0 10px;margin-top:-14px;}   /* 11/30 她定：滚动时吸顶（top 40px＝原型顶上那条切换列的高度） */
 .pc-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 .pc-list .h5-thumb{height:242px;}
 .pc-list .h5-empty{grid-column:1/-1;}
@@ -307,7 +307,7 @@ body{margin:0;font-family:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino San
 .h5-pick--0{--pk:#7FA8FF;} .h5-pick--1{--pk:#FF9ED1;} .h5-pick--2{--pk:#FF8A8A;} .h5-pick--3{--pk:#FFD36B;}
 .h5-pick svg{position:relative;width:46px;height:46px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));}
 /* 活动类别 tab（活动类别）：药丸按钮；选中＝蓝底白字；All 固定格子图示；其余＝后台「图示」栏上传的小图，没上传吃预设日历图示（11/03 她定） */
-.h5-cats{display:flex;gap:10px;padding:0 10px 12px;overflow-x:auto;scrollbar-width:none;}
+.h5-cats{display:flex;gap:10px;padding:0 10px 12px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;background:#F5F7FB;padding-top:8px;}   /* 11/30 她定：滚动时吸顶 */
 .h5-cats::-webkit-scrollbar{display:none;}
 .h5-cat{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:17px;background:#EEF1F8;color:#5B6B85;font-size:14px;font-weight:600;cursor:pointer;}
 .h5-cat.is-on{background:#1F5BFF;color:#fff;box-shadow:0 3px 8px rgba(31,91,255,.3);}
@@ -955,7 +955,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           <div class="panel__head"><span class="panel__num">3.4</span><h2 class="panel__title">前台 · 活动类别 tab</h2></div>
           <p class="intro">小精选下方一排横向滑动的 tab：ALL 固定第一颗，后面是开启的类别。每颗＝图示＋名称。</p>
           <p class="pv">点一个看：<button type="button" class="pv__btn" data-view="day" data-pv='{"proto":"h5","theme":"day","anchor":".h5-cats"}'>日间</button><button type="button" class="pv__btn" data-view="night" data-pv='{"proto":"h5","theme":"night","anchor":".h5-cats"}'>夜间</button><button type="button" class="pv__btn" data-view="sel" data-pv='{"proto":"h5","cat":"正盈利活动","anchor":".h5-cats"}'>选中一个类别</button></p>
-          <div class="blk"><div class="blk__t">规则</div><div class="rule"><div class="rule__row"><div class="rule__k">哪些</div><div class="rule__v">「是否开启」的类别，按类别排序大的在前。全部关闭 → 整排不显示，列表显示全部。</div></div><div class="rule__row"><div class="rule__k">名称</div><div class="rule__v">会员语系的翻译；没有就显示类别名称。<span class="chg">11/30 调整：不换行也不截断，名称多长页签就多宽，没有「…」（以前端为主）。</span></div></div><div class="rule__row" data-view-of="day"><div class="rule__k">图示</div><div class="rule__v">日间用日间图示（未选中／选中两张）。ALL 图示固定，照设计稿。</div></div><div class="rule__row" data-view-of="night"><div class="rule__k">图示</div><div class="rule__v">夜间用夜间图示（未选中／选中两张）；没传用日间的。ALL 图示固定，照设计稿。</div></div><div class="rule__row" data-view-of="sel"><div class="rule__k">选中</div><div class="rule__v">预设 ALL。点一颗 → 它变选中态，列表只显示勾了它的活动；点 ALL 回全部。一次只选一颗。</div></div><div class="rule__row"><div class="rule__k">类别被关掉或删除</div><div class="rule__v">正选着它的会员何时回到 ALL，照既有逻辑。</div></div><div class="rule__row rule__row--plain"><div class="rule__v">进页从 ALL 开始。</div></div></div></div>
+          <div class="blk"><div class="blk__t">规则</div><div class="rule"><div class="rule__row"><div class="rule__k">哪些</div><div class="rule__v">「是否开启」的类别，按类别排序大的在前。全部关闭 → 整排不显示，列表显示全部。</div></div><div class="rule__row"><div class="rule__k">名称</div><div class="rule__v">会员语系的翻译；没有就显示类别名称。<span class="chg">11/30 调整：不换行也不截断，名称多长页签就多宽，没有「…」（以前端为主）。</span></div></div><div class="rule__row" data-view-of="day"><div class="rule__k">图示</div><div class="rule__v">日间用日间图示（未选中／选中两张）。ALL 图示固定，照设计稿。</div></div><div class="rule__row" data-view-of="night"><div class="rule__k">图示</div><div class="rule__v">夜间用夜间图示（未选中／选中两张）；没传用日间的。ALL 图示固定，照设计稿。</div></div><div class="rule__row" data-view-of="sel"><div class="rule__k">选中</div><div class="rule__v">预设 ALL。点一颗 → 它变选中态，列表只显示勾了它的活动；点 ALL 回全部。一次只选一颗。</div></div><div class="rule__row"><div class="rule__k">类别被关掉或删除</div><div class="rule__v">正选着它的会员何时回到 ALL，照既有逻辑。</div></div><div class="rule__row rule__row--plain"><div class="rule__v">进页从 ALL 开始。</div></div><div class="rule__row"><div class="rule__k">吸顶</div><div class="rule__v"><span class="chg">11/30 新增：页面往下滚，这排 tab 滚到顶就固定在顶部不再跟着走，列表在下面继续滚；往回滚就回原位。H5、PC 都一样。</span></div></div></div></div>
           <div class="blk" data-view-of="day night"><div class="blk__t">图示没传时<span class="blk__hint">后台四张图：日间·未选中、日间·选中、夜间·未选中、夜间·选中</span></div><div class="rule"><div class="rule__row rule__row--plain"><div class="rule__v">选中没传就用未选中；夜间没传就用日间。<span class="chg">11/30 调整：四张都没传只显示名称，没有预设图示；有上传图示才显示（以前端为主）。</span></div></div></div></div>
         </article>
 
@@ -992,12 +992,12 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           <div class="blk"><div class="blk__t">和 H5 的差别</div><div class="rule">
             <div class="rule__row"><div class="rule__k">顶栏</div><div class="rule__v">不做 3.1 的顶栏，用站内既有顶部导航（已登录、未登录照站内既有；顶部样式同 3.1，以 OKF-2846 顶部视觉统一为主）。既有 PC 奖励页的个人卡（头像、My points、My voucher、VIP Perks）、Hot Events、快捷入口整排（Points Mall、Task center、Daily Rebate 1.5%、Sign-In Rewards、Invite Your Friends）移除。</div></div>
             <div class="rule__row"><div class="rule__k">顶部导航角标</div><div class="rule__v">顶部导航「Rewards」右上角数字角标＝有礼物钮的卡片张数，一张算 1（同 3.5 底部 Rewards 角标的算法）；0 张不显示，未登录不显示。</div></div>
-            <div class="rule__row"><div class="rule__k">左侧边栏</div><div class="rule__v">照站内既有（英文版），可收合。Rewards 这一项的 icon 右上加红点（只有红点、没数字）：数字角标大于 0 就显示，没有就不显示，未登录不显示。收合后只剩 icon，红点照样显示在 icon 右上。</div></div>
+            <div class="rule__row"><div class="rule__k">左侧边栏</div><div class="rule__v">照站内既有（英文版），可收合。PC 侧边栏「Rewards」这一列加红点，只有红点、没数字（数字在顶部导航的角标；H5 底部导航的角标才带数字）：数字角标大于 0 就显示，没有就不显示，未登录不显示。<span class="chg">11/30 调整：红点在整列的右上角（距上 1、距右 3），不是在 icon 右上；收合后只剩 icon，红点一样在这列的右上角（以前端为主）。</span></div></div>
             <div class="rule__row"><div class="rule__k">大精选</div><div class="rule__v">图用 PC 大精选图（2.7，必填）。<span class="chg">11/30 调整：PC 图改必填，不再有「没传 PC 图就不显示」。</span>显不显示、多块照排序往下排、关卡卡片、顺序、Claim All 都同 H5（3.2）。</div></div>
             <div class="rule__row"><div class="rule__k">小精选</div><div class="rule__v">图用 PC 首页浮窗图；每格＝图＋活动名称＋活动日期（3.3）。</div></div>
             <div class="rule__row"><div class="rule__k">活动卡</div><div class="rule__v">两栏；图用 PC 奖励列表图；叠的标签、倒数、按钮同 3.5。</div></div>
-            <div class="rule__row"><div class="rule__k">底部</div><div class="rule__v">没有底部导航；可领提示改在顶部导航「Rewards」的数字角标和左侧边栏 Rewards 的 icon 红点。</div></div>
-            <div class="rule__row"><div class="rule__k">其余</div><div class="rule__v">活动类别 tab、出不出现、排序、倒数、未登录差别都同 3.4～3.6。</div></div>
+            <div class="rule__row"><div class="rule__k">底部</div><div class="rule__v">没有底部导航；可领提示改在顶部导航「Rewards」的数字角标和左侧边栏「Rewards」那一列右上的红点（没数字）。</div></div>
+            <div class="rule__row"><div class="rule__k">其余</div><div class="rule__v">活动类别 tab、出不出现、排序、倒数、未登录差别都同 3.4～3.6。<span class="chg">11/30 新增：类别 tab 滚动时吸顶，同 3.4。</span></div></div>
           </div></div>
         </article>
         <article class="panel" id="p-same">
@@ -2412,7 +2412,7 @@ function pcSide(dot){
     sec[1].forEach(function(it){
       var isRw = it[1] === 'Rewards', bd = it[2], cls = '';
       if (bd.indexOf('hot:') === 0) { cls = ' pc-side__bd--hot'; bd = bd.slice(4); } else if (bd.indexOf('ok:') === 0) { cls = ' pc-side__bd--ok'; bd = bd.slice(3); }
-      h += '<div class="pc-side__it'+(isRw?' is-on':'')+'"><span class="pc-side__ico">'+it[0]+(isRw && dot ? '<i class="pc-side__dot"></i>' : '')+'</span><span class="pc-side__n">'+it[1]+'</span>'+(bd?'<span class="pc-side__bd'+cls+'">'+bd+'</span>':'')+'</div>';
+      h += '<div class="pc-side__it'+(isRw?' is-on':'')+'"><span class="pc-side__ico">'+it[0]+'</span>'+(isRw && dot ? '<i class="pc-side__dot"></i>' : '')+'<span class="pc-side__n">'+it[1]+'</span>'+(bd?'<span class="pc-side__bd'+cls+'">'+bd+'</span>':'')+'</div>';
     });
   });
   return h+'</div>';
@@ -2759,6 +2759,7 @@ fitAdmin();
     + 'body{min-width:0!important;}'
     + '.sidebar{display:none!important;}.main{padding:12px 14px!important;}'   /* 左栏不放选单：章节由规格书右栏带 */
     + '.proto-tabs{display:none!important;}'   /* 示意自己的「后台／前台 H5」页签藏掉：规格书顶列已有同样的切换，省一行（11/04 她） */
+    + '.pc-cats{top:0!important;}'   /* 切换列藏了，PC 类别 tab 吸顶就贴到最上面（11/30） */
     /* 太宽就整个左栏左右滑（11/04 她）：表格不在卡片里剪，让整页跟着表变宽，卷轴固定在左栏最底下、一直看得到 */
     + '.js-table,#catTable,#tagTable,.js-table .el-table,#catTable .el-table,#tagTable .el-table{overflow:visible!important;}'
     + 'html::-webkit-scrollbar{height:14px;width:14px;}html::-webkit-scrollbar-track{background:#e9ecf1;}html::-webkit-scrollbar-thumb{background:#aeb5c0;border-radius:7px;border:3px solid #e9ecf1;}html::-webkit-scrollbar-thumb:hover{background:#8c95a3;}'
