@@ -64,6 +64,13 @@ body{margin:0;font-family:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino San
 .filter .el-select{width:170px;}
 .toolbar{display:flex;justify-content:flex-end;gap:var(--space-3);margin-bottom:var(--space-3);}
 .box__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3);}
+/* 12/01 她定：奖励页列表 PC版／H5版 两个页签＋右边只放当前页签的新增钮 */
+.mat-dev{padding-top:0;}
+.mat-dev__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px;border-bottom:1px solid var(--c-border-light);}
+.mat-dev__bar .el-tabs__header{margin:0;}
+.mat-dev__bar .el-tabs__nav-wrap::after{display:none;}
+.mat-dev__bar .el-tabs__item{height:48px;line-height:48px;font-size:14px;}
+.mat-page{display:flex;justify-content:flex-end;padding:14px 0 0;}
 .box__title{font-size:16px;color:var(--c-text);}
 
 /* ===== 表格 ===== */
@@ -839,9 +846,9 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
              ============================================================ -->
         <article class="panel" id="p-b1">
           <div class="panel__head"><span class="panel__num">2.1</span><h2 class="panel__title">后台 · 奖励页列表</h2></div>
-          <p class="intro">位置：活动配置 › 活动图素材管理 › 「奖励页列表」（原「优惠活动」）。列出全部来源，PC、H5 各一张表：素材照上传时的端别只列一边；其他来源两张表都列，缩图显示该端的奖励列表图。排序、标签、小精选在这一页管；大精选在旁边的「大精选」页签（2.7）。</p>
+          <p class="intro">位置：活动配置 › 活动图素材管理 › 「奖励页列表」（原「优惠活动」）。列出全部来源，PC、H5 各一张表：素材照上传时的端别只列一边；其他来源两张表都列，缩图显示该端的奖励列表图。<span class="chg">12/01 调整：两张表拆成「PC版活动素材」「H5版活动素材」两个页签，进页预设 PC，点页签切换，一次只载一张表（资料太大、减轻后台负担）。上面的币种、状态、来源筛选和「搜索」套用在当前页签的那张表，切页签条件不变、照样套用。「新增PC素材」钮只在 PC 页签、「新增H5素材」钮只在 H5 页签显示。列表逻辑、栏位、排序、小精选、状态都不变。</span>排序、标签、小精选在这一页管；大精选在旁边的「大精选」页签（2.7）。</p>
           <p class="pv">点一个看：<button type="button" class="pv__btn" data-view="list" data-pv='{"proto":"admin","go":"mat","mattab":"list"}'>列表</button><button type="button" class="pv__btn" data-view="pop" data-pv='{"proto":"admin","go":"mat","mattab":"list","pop":"tagset"}'>设定标签弹窗</button></p>
-          <div class="blk" data-view-of="list"><div class="blk__t">规则</div><div class="rule"><div class="rule__row"><div class="rule__k">列哪些</div><div class="rule__v"><span class="chip chip--mod">修改</span>原本只列素材，改成全部来源。</div></div><div class="rule__row"><div class="rule__k">顺序</div><div class="rule__v"><span class="chip chip--new">新增</span>照奖励页排序排，预设降序（数字大的在前，和前台一样）；表头可切升序／降序，只改列表看的顺序，前台不受影响（3.6）。</div></div><div class="rule__row"><div class="rule__k">筛选</div><div class="rule__v"><span class="chip chip--new">新增</span>「来源」下拉，预设全部，按「搜索」套用。13 种：素材、充值活动、消费活动、盈利活动、每日首充活动、每日存款活动、新用户首充活动、游戏挑战赛、Okbet排行榜、大奖池活动、vip返水加码活动、每日特别返水、活动配置(新)。</div></div><div class="rule__row"><div class="rule__k">奖励页排序</div><div class="rule__v"><span class="chip chip--rename">改名称</span>原「排序」。<span class="chip chip--mod">修改</span>全部来源都能在格子里改，离开格子就保存，写回该活动设定页的「排序」，两边同一个值。充值活动、消费活动、盈利活动、每日首充活动的排序同时管首页，在这里改首页也跟着变（照既有）。</div></div><div class="rule__row"><div class="rule__k">小精选</div><div class="rule__v"><span class="chip chip--new">新增</span>开关＋该端首页浮窗图预览。开启＝进前台小精选（3.3）；最多开 4 个，已经开了 4 个再开第 5 个不切换，提示「小精选最多开 4 个，请先关一个」。PC、H5 两张表同一个开关，一边开另一边也开，缩图各看各端的图。素材一端一笔、小精选只看 H5，PC 表的素材列显示「-」。</div></div><div class="rule__row"><div class="rule__k">小精选 换图</div><div class="rule__v">缩图只能看，不能点了换图；换图按「前往设定」到该活动的首页浮窗设置。</div></div><div class="rule__row"><div class="rule__k">小精选 没图</div><div class="rule__v">没有首页浮窗设置的来源显示「-」。有首页浮窗设置但还没传图：开关反灰开不了，提示「先在活动设定页上传首页浮窗图」。开了之后图被删：前台不显示这格，开关不动。</div></div><div class="rule__row"><div class="rule__k">状态</div><div class="rule__v"><span class="chip chip--mod">修改</span>素材照既有，在这里就能开关。其他来源置灰只显示，不能在这里切，要开或关按「前往设定」到该活动的设定页改；活动配置(新) 看「奖励页列表设置」开关。</div></div><div class="rule__row"><div class="rule__k">前往设定</div><div class="rule__v"><span class="chip chip--new">新增</span>跳到该活动的设定页（活动配置(新) 跳到编辑活动步骤 2），保存后回列表。</div></div><div class="rule__row"><div class="rule__k">新增钮</div><div class="rule__v"><span class="chip chip--rename">改名称</span>「新增PC素材」「新增H5素材」，功能不变。</div></div><div class="rule__row"><div class="rule__k">标签钮</div><div class="rule__v"><span class="chip chip--new">新增</span>开「设定标签」弹窗。</div></div><div class="rule__row"><div class="rule__k">删除</div><div class="rule__v"><span class="chip chip--same">既有</span>只有素材能删，确认后列表、前台一起消失。</div></div></div></div>
+          <div class="blk" data-view-of="list"><div class="blk__t">规则</div><div class="rule"><div class="rule__row"><div class="rule__k">列哪些</div><div class="rule__v"><span class="chip chip--mod">修改</span>原本只列素材，改成全部来源。</div></div><div class="rule__row"><div class="rule__k">顺序</div><div class="rule__v"><span class="chip chip--new">新增</span>照奖励页排序排，预设降序（数字大的在前，和前台一样）；表头可切升序／降序，只改列表看的顺序，前台不受影响（3.6）。</div></div><div class="rule__row"><div class="rule__k">筛选</div><div class="rule__v"><span class="chip chip--new">新增</span>「来源」下拉，预设全部，按「搜索」套用。13 种：素材、充值活动、消费活动、盈利活动、每日首充活动、每日存款活动、新用户首充活动、游戏挑战赛、Okbet排行榜、大奖池活动、vip返水加码活动、每日特别返水、活动配置(新)。</div></div><div class="rule__row"><div class="rule__k">奖励页排序</div><div class="rule__v"><span class="chip chip--rename">改名称</span>原「排序」。<span class="chip chip--mod">修改</span>全部来源都能在格子里改，离开格子就保存，写回该活动设定页的「排序」，两边同一个值。充值活动、消费活动、盈利活动、每日首充活动的排序同时管首页，在这里改首页也跟着变（照既有）。</div></div><div class="rule__row"><div class="rule__k">小精选</div><div class="rule__v"><span class="chip chip--new">新增</span>开关＋该端首页浮窗图预览。开启＝进前台小精选（3.3）；最多开 4 个，已经开了 4 个再开第 5 个不切换，提示「小精选最多开 4 个，请先关一个」。PC、H5 两个页签同一个开关，一边开另一边也开，缩图各看各端的图。素材一端一笔、小精选只看 H5，PC 表的素材列显示「-」。</div></div><div class="rule__row"><div class="rule__k">小精选 换图</div><div class="rule__v">缩图只能看，不能点了换图；换图按「前往设定」到该活动的首页浮窗设置。</div></div><div class="rule__row"><div class="rule__k">小精选 没图</div><div class="rule__v">没有首页浮窗设置的来源显示「-」。有首页浮窗设置但还没传图：开关反灰开不了，提示「先在活动设定页上传首页浮窗图」。开了之后图被删：前台不显示这格，开关不动。</div></div><div class="rule__row"><div class="rule__k">状态</div><div class="rule__v"><span class="chip chip--mod">修改</span>素材照既有，在这里就能开关。其他来源置灰只显示，不能在这里切，要开或关按「前往设定」到该活动的设定页改；活动配置(新) 看「奖励页列表设置」开关。</div></div><div class="rule__row"><div class="rule__k">前往设定</div><div class="rule__v"><span class="chip chip--new">新增</span>跳到该活动的设定页（活动配置(新) 跳到编辑活动步骤 2），保存后回列表。</div></div><div class="rule__row"><div class="rule__k">新增钮</div><div class="rule__v"><span class="chip chip--rename">改名称</span>「新增PC素材」「新增H5素材」，功能不变。<span class="chg">12/01 调整：在哪个页签只显示哪颗。</span></div></div><div class="rule__row"><div class="rule__k">标签钮</div><div class="rule__v"><span class="chip chip--new">新增</span>开「设定标签」弹窗。</div></div><div class="rule__row"><div class="rule__k">删除</div><div class="rule__v"><span class="chip chip--same">既有</span>只有素材能删，确认后列表、前台一起消失。</div></div><div class="rule__row"><div class="rule__k">分页</div><div class="rule__v"><span class="chg">12/01 补充：表下方分页，一页 20 笔，照既有；PC、H5 页签各自分页，筛选后从第 1 页开始。</span></div></div></div></div>
 
           <div class="blk" data-view-of="pop"><div class="blk__t">设定标签弹窗</div><div class="rule"><div class="rule__row"><div class="rule__k">弹窗</div><div class="rule__v"><span class="chip chip--new">新增</span>显示活动来源＋名称，一个下拉「标签」。</div></div><div class="rule__row"><div class="rule__k">下拉</div><div class="rule__v">「无」＋全部标签，只能选 1 个。</div></div><div class="rule__row"><div class="rule__k">前往标签管理</div><div class="rule__v">关弹窗，跳到 2.4。</div></div><div class="rule__row"><div class="rule__k">保存</div><div class="rule__v">「确定」才保存；列表标签栏、前台角标跟着变。</div></div></div></div>
                     <div class="blk" data-view-of="list"><div class="blk__t">素材和其他来源差在哪</div><div class="tbl-scroll"><table class="t"><thead><tr><th class="nw" style="width:26%">栏位</th><th class="nw">素材</th><th>其他来源</th></tr></thead><tbody><tr><td class="nw">来源 <span class="chip chip--new">新增</span></td><td class="nw">「素材」</td><td>来源名称；活动配置(新) 的加小字「活动配置(新)」</td></tr><tr><td class="nw">标题文字</td><td class="nw">标题</td><td>活动名称</td></tr><tr><td>奖励列表图 <span class="chip chip--rename">改名称</span></td><td>缩图（原「标题图片」）</td><td>缩图</td></tr><tr><td>奖励页排序 <span class="chip chip--rename">改名称</span></td><td class="nw">可改</td><td>可改，写回该活动页「排序」</td></tr><tr><td class="nw">标签 <span class="chip chip--new">新增</span></td><td>1 个，没有「-」</td><td>同左</td></tr><tr><td class="nw">小精选 <span class="chip chip--new">新增</span></td><td class="nw">开关＋浮窗图预览</td><td>同左；没有首页浮窗图的来源「-」</td></tr><tr><td class="nw">状态 <span class="chip chip--mod">修改</span></td><td>可切换</td><td>置灰，显示该活动设定页的活动状态（活动配置(新) 看「奖励页列表设置」开关）</td></tr><tr><td>其余既有栏位</td><td class="nw">照既有</td><td>「-」</td></tr><tr><td class="nw">操作 <span class="chip chip--mod">修改</span></td><td class="nw">编辑、删除、标签</td><td>前往设定、标签</td></tr></tbody></table></div></div>
@@ -1287,17 +1294,18 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
                 </div>
                 <div class="el-form-item el-form-item--small"><div class="el-form-item__content"><button type="button" class="el-button el-button--primary el-button--small" data-act="search"><span>搜索</span></button></div></div>
               </form>
-              <div class="toolbar">
-                <span class="is-new--btn" data-mark="改名称：原「新增PC活动优惠素材图」"><button type="button" class="el-button el-button--primary el-button--small" data-mat-new="PC"><span>新增PC素材</span></button></span>
-                <span class="is-new--btn is-new--btn-r" data-mark="改名称：原「新增H5活动优惠素材图」" style="margin-left:250px"><button type="button" class="el-button el-button--primary el-button--small" data-mat-new="H5"><span>新增H5素材</span></button></span>
-              </div>
-              <div class="box">
-                <div class="box__head"><span class="box__title">PC版活动素材</span></div>
-                <div class="js-table"></div>
-              </div>
-              <div class="box">
-                <div class="box__head"><span class="box__title">H5版活动素材</span></div>
-                <div class="js-table"></div>
+              <!-- 12/01 她定：PC／H5 拆成两个页签，一次只载一张表（资料太大、减轻后台效能）；列表逻辑不动。上面的筛选套用在当前页签；在哪个页签只显示哪颗新增钮 -->
+              <div class="box mat-dev">
+                <div class="mat-dev__bar">
+                  <div class="el-tabs el-tabs--top"><div class="el-tabs__header is-top"><div class="el-tabs__nav-wrap is-top"><div class="el-tabs__nav-scroll"><div class="el-tabs__nav is-top" role="tablist">
+                    <div class="el-tabs__item is-top is-active" role="tab" data-matdev="PC">PC版活动素材<span class="th-new">新增页签</span></div>
+                    <div class="el-tabs__item is-top" role="tab" data-matdev="H5">H5版活动素材<span class="th-new">新增页签</span></div>
+                  </div></div></div></div></div>
+                  <span class="is-new--btn is-new--btn-r" data-mark="改名称：原「新增PC活动优惠素材图」" data-matdev-of="PC"><button type="button" class="el-button el-button--primary el-button--small" data-mat-new="PC"><span>新增PC素材</span></button></span>
+                  <span class="is-new--btn is-new--btn-r hidden" data-mark="改名称：原「新增H5活动优惠素材图」" data-matdev-of="H5"><button type="button" class="el-button el-button--primary el-button--small" data-mat-new="H5"><span>新增H5素材</span></button></span>
+                </div>
+                <div data-matdev-of="PC"><div class="js-table" data-dev="PC"></div><div class="mat-page" data-dev="PC"></div></div>
+                <div data-matdev-of="H5" class="hidden"><div class="js-table" data-dev="H5"></div><div class="mat-page" data-dev="H5"></div></div>
               </div>
             </div>
             <!-- 11/27 她定：大精选独立页签，可配多笔（排序、开关、PC／H5 图、关联活动） -->
@@ -1659,6 +1667,7 @@ var SRC_PAGES = {
 };
 var srcView = 'rech', imgDevice = 'PC';   // 目前开着哪一页、图片页签在 PC 还是手机端
 var matTab = 'list';   // 活动图素材管理：奖励页列表
+var matDev = 'PC';    // 奖励页列表里的 PC版／H5版 页签（12/01 她定：拆两页减轻后台）
 function showMatTab(tab){
   matTab = tab;
   document.querySelectorAll('[data-mattab]').forEach(function(x){ x.classList.toggle('is-active', x.dataset.mattab === tab); });
@@ -1799,8 +1808,17 @@ function renderFilter(){
 }
 function renderMat(){
   renderFilter(); renderHeroList();
-  document.querySelectorAll('.js-table').forEach(function(el){ el.innerHTML = matTable(el.closest('.box').querySelector('.box__title').textContent.indexOf('PC') > -1 ? 'PC' : 'H5'); });
+  document.querySelectorAll('.js-table').forEach(function(el){ el.innerHTML = matTable(el.dataset.dev); });
+  document.querySelectorAll('.mat-page').forEach(function(el){ el.innerHTML = elPager(matCount(el.dataset.dev)); });   // 12/01 她说：开发有做分页，20 笔一页（照既有）
+  document.querySelectorAll('[data-matdev]').forEach(function(x){ x.classList.toggle('is-active', x.dataset.matdev === matDev); });
+  document.querySelectorAll('[data-matdev-of]').forEach(function(x){ x.classList.toggle('hidden', x.dataset.matdevOf !== matDev); });   // 12/01 她定：PC／H5 两个页签，一次只看一张表
   renderFront();
+}
+function matCount(dev){ var st = selects.fSt.val, src = selects.fSrc.val; return items.filter(function(it){ return onDev(it, dev) && (st === '' || String(+it.on) === st) && (!src || it.src === src); }).length; }   // 分页用：当前筛选下这一端的笔数
+function elPager(total){   // 既有后台的分页列：共 N 条、20条/页、页码、前往
+  var pages = Math.max(1, Math.ceil(total / 20)), li = '';
+  for (var i = 1; i <= pages; i++) li += '<li class="number'+(i === 1 ? ' active' : '')+'">'+i+'</li>';
+  return '<div class="el-pagination is-background"><span class="el-pagination__total">共 '+total+' 条</span><span class="el-pagination__sizes"><div class="el-select el-select--mini"><div class="el-input el-input--mini el-input--suffix"><input type="text" readonly class="el-input__inner" value="20条/页"><span class="el-input__suffix"><span class="el-input__suffix-inner"><i class="el-select__caret el-input__icon el-icon-arrow-up"></i></span></span></div></div></span><button type="button" class="btn-prev" disabled><i class="el-icon el-icon-arrow-left"></i></button><ul class="el-pager">'+li+'</ul><button type="button" class="btn-next"'+(pages > 1 ? '' : ' disabled')+'><i class="el-icon el-icon-arrow-right"></i></button><span class="el-pagination__jump">前往<div class="el-input el-input--mini el-pagination__editor is-in-pagination"><input type="text" class="el-input__inner" value="1" readonly></div>页</span></div>';
 }
 function matTable(dev){
   var st = selects.fSt.val, src = selects.fSrc.val;
@@ -2667,6 +2685,7 @@ document.addEventListener('click', function(e){
     document.getElementById('tagSetModal').classList.add('hidden'); open.multi = null; tagSet = null; return;
   }
   if ((q = t.closest('[data-mattab]'))) { showMatTab(q.dataset.mattab); return; }
+  if ((q = t.closest('[data-matdev]'))) { matDev = q.dataset.matdev; renderMat(); return; }
   if ((q = t.closest('[data-mat-new]'))) { openMat(q.dataset.matNew); return; }
   // 编辑：在哪个表（PC／H5）点的，弹窗标题就是哪个端
   if ((q = t.closest('[data-mat-edit]'))) { var me = byId(q.dataset.matEdit); openMat(me.dev, me); return; }
