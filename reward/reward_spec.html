@@ -71,6 +71,8 @@ body{margin:0;font-family:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino San
 .mat-dev__bar .el-tabs__nav-wrap::after{display:none;}
 .mat-dev__bar .el-tabs__item{height:48px;line-height:48px;font-size:14px;}
 .mat-page{display:flex;justify-content:flex-end;padding:14px 0 0;}
+.mat-page .el-select .el-select-dropdown{top:auto;bottom:100%;margin:0 0 6px;}   /* 页尾的下拉往上开，不被页签内容区剪掉（Element 没空间时也是往上开） */
+.mat-page .el-pagination__sizes{margin-right:10px;} .mat-page .el-select{width:100px;} .mat-page .el-select .el-input__inner{height:28px;line-height:28px;font-size:13px;} .mat-page .el-pagination__editor{width:50px;}
 .box__title{font-size:16px;color:var(--c-text);}
 
 /* ===== 表格 ===== */
@@ -846,12 +848,12 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
              ============================================================ -->
         <article class="panel" id="p-b1">
           <div class="panel__head"><span class="panel__num">2.1</span><h2 class="panel__title">后台 · 奖励页列表</h2></div>
-          <p class="intro">位置：活动配置 › 活动图素材管理 › 「奖励页列表」（原「优惠活动」）。列出全部来源，PC、H5 各一张表：素材照上传时的端别只列一边；其他来源两张表都列，缩图显示该端的奖励列表图。<span class="chg">12/01 调整：两张表拆成「PC版活动素材」「H5版活动素材」两个页签，进页预设 PC，点页签切换，一次只载一张表（资料太大、减轻后台负担）。上面的币种、状态、来源筛选和「搜索」套用在当前页签的那张表，切页签条件不变、照样套用。「新增PC素材」钮只在 PC 页签、「新增H5素材」钮只在 H5 页签显示。列表逻辑、栏位、排序、小精选、状态都不变。</span>排序、标签、小精选在这一页管；大精选在旁边的「大精选」页签（2.7）。</p>
+          <p class="intro">位置：活动配置 › 活动图素材管理 › 「奖励页列表」（原「优惠活动」）。列出全部来源，PC、H5 各一张表：素材照上传时的端别只列一边；其他来源两张表都列，缩图显示该端的奖励列表图。<span class="chg">12/01 调整：两张表拆成「PC版活动素材」「H5版活动素材」两个页签，预设 PC，一次只载一张表（减轻后台负担）。筛选条件套用在当前页签，切页签不清。新增钮只显示当前页签那颗。列表逻辑不变。</span>排序、标签、小精选在这一页管；大精选在旁边的「大精选」页签（2.7）。</p>
           <p class="pv">点一个看：<button type="button" class="pv__btn" data-view="list" data-pv='{"proto":"admin","go":"mat","mattab":"list"}'>列表</button><button type="button" class="pv__btn" data-view="pop" data-pv='{"proto":"admin","go":"mat","mattab":"list","pop":"tagset"}'>设定标签弹窗</button></p>
-          <div class="blk" data-view-of="list"><div class="blk__t">规则</div><div class="rule"><div class="rule__row"><div class="rule__k">列哪些</div><div class="rule__v"><span class="chip chip--mod">修改</span>原本只列素材，改成全部来源。</div></div><div class="rule__row"><div class="rule__k">顺序</div><div class="rule__v"><span class="chip chip--new">新增</span>照奖励页排序排，预设降序（数字大的在前，和前台一样）；表头可切升序／降序，只改列表看的顺序，前台不受影响（3.6）。</div></div><div class="rule__row"><div class="rule__k">筛选</div><div class="rule__v"><span class="chip chip--new">新增</span>「来源」下拉，预设全部，按「搜索」套用。13 种：素材、充值活动、消费活动、盈利活动、每日首充活动、每日存款活动、新用户首充活动、游戏挑战赛、Okbet排行榜、大奖池活动、vip返水加码活动、每日特别返水、活动配置(新)。</div></div><div class="rule__row"><div class="rule__k">奖励页排序</div><div class="rule__v"><span class="chip chip--rename">改名称</span>原「排序」。<span class="chip chip--mod">修改</span>全部来源都能在格子里改，离开格子就保存，写回该活动设定页的「排序」，两边同一个值。充值活动、消费活动、盈利活动、每日首充活动的排序同时管首页，在这里改首页也跟着变（照既有）。</div></div><div class="rule__row"><div class="rule__k">小精选</div><div class="rule__v"><span class="chip chip--new">新增</span>开关＋该端首页浮窗图预览。开启＝进前台小精选（3.3）；最多开 4 个，已经开了 4 个再开第 5 个不切换，提示「小精选最多开 4 个，请先关一个」。PC、H5 两个页签同一个开关，一边开另一边也开，缩图各看各端的图。素材一端一笔、小精选只看 H5，PC 表的素材列显示「-」。</div></div><div class="rule__row"><div class="rule__k">小精选 换图</div><div class="rule__v">缩图只能看，不能点了换图；换图按「前往设定」到该活动的首页浮窗设置。</div></div><div class="rule__row"><div class="rule__k">小精选 没图</div><div class="rule__v">没有首页浮窗设置的来源显示「-」。有首页浮窗设置但还没传图：开关反灰开不了，提示「先在活动设定页上传首页浮窗图」。开了之后图被删：前台不显示这格，开关不动。</div></div><div class="rule__row"><div class="rule__k">状态</div><div class="rule__v"><span class="chip chip--mod">修改</span>素材照既有，在这里就能开关。其他来源置灰只显示，不能在这里切，要开或关按「前往设定」到该活动的设定页改；活动配置(新) 看「奖励页列表设置」开关。</div></div><div class="rule__row"><div class="rule__k">前往设定</div><div class="rule__v"><span class="chip chip--new">新增</span>跳到该活动的设定页（活动配置(新) 跳到编辑活动步骤 2），保存后回列表。</div></div><div class="rule__row"><div class="rule__k">新增钮</div><div class="rule__v"><span class="chip chip--rename">改名称</span>「新增PC素材」「新增H5素材」，功能不变。<span class="chg">12/01 调整：在哪个页签只显示哪颗。</span></div></div><div class="rule__row"><div class="rule__k">标签钮</div><div class="rule__v"><span class="chip chip--new">新增</span>开「设定标签」弹窗。</div></div><div class="rule__row"><div class="rule__k">删除</div><div class="rule__v"><span class="chip chip--same">既有</span>只有素材能删，确认后列表、前台一起消失。</div></div><div class="rule__row"><div class="rule__k">分页</div><div class="rule__v"><span class="chg">12/01 补充：表下方分页，一页 20 笔，照既有；PC、H5 页签各自分页，筛选后从第 1 页开始。</span></div></div></div></div>
+          <div class="blk" data-view-of="list"><div class="blk__t">规则</div><div class="rule"><div class="rule__row"><div class="rule__k">列哪些</div><div class="rule__v"><span class="chip chip--mod">修改</span>原本只列素材，改成全部来源。</div></div><div class="rule__row"><div class="rule__k">顺序</div><div class="rule__v"><span class="chip chip--new">新增</span>照奖励页排序排，预设降序（数字大的在前，和前台一样）；表头可切升序／降序，只改列表看的顺序，前台不受影响（3.6）。</div></div><div class="rule__row"><div class="rule__k">筛选</div><div class="rule__v"><span class="chip chip--new">新增</span>「来源」下拉，预设全部，按「搜索」套用。13 种：活动图素材管理（即素材）、充值活动、消费活动、盈利活动、每日首充活动、每日存款活动、新用户首充活动、游戏挑战赛、Okbet排行榜、大奖池活动、vip返水加码活动、每日特别返水、活动配置(新)。</div></div><div class="rule__row"><div class="rule__k">奖励页排序</div><div class="rule__v"><span class="chip chip--rename">改名称</span>原「排序」。<span class="chip chip--mod">修改</span>全部来源都能在格子里改，离开格子就保存，写回该活动设定页的「排序」，两边同一个值。充值活动、消费活动、盈利活动、每日首充活动的排序同时管首页，在这里改首页也跟着变（照既有）。</div></div><div class="rule__row"><div class="rule__k">小精选</div><div class="rule__v"><span class="chip chip--new">新增</span>开关＋该端首页浮窗图预览。开启＝进前台小精选（3.3）；最多开 4 个，已经开了 4 个再开第 5 个不切换，提示「小精选最多开 4 个，请先关一个」。PC、H5 两个页签同一个开关，一边开另一边也开，缩图各看各端的图。素材一端一笔、小精选只看 H5，PC 表的素材列显示「-」。</div></div><div class="rule__row"><div class="rule__k">小精选 换图</div><div class="rule__v">缩图只能看，不能点了换图；换图按「前往设定」到该活动的首页浮窗设置。</div></div><div class="rule__row"><div class="rule__k">小精选 没图</div><div class="rule__v">没有首页浮窗设置的来源显示「-」。有首页浮窗设置但还没传图：开关反灰开不了，提示「先在活动设定页上传首页浮窗图」。开了之后图被删：前台不显示这格，开关不动。</div></div><div class="rule__row"><div class="rule__k">状态</div><div class="rule__v"><span class="chip chip--mod">修改</span>素材照既有，在这里就能开关。其他来源置灰只显示，不能在这里切，要开或关按「前往设定」到该活动的设定页改；活动配置(新) 看「奖励页列表设置」开关。</div></div><div class="rule__row"><div class="rule__k">前往设定</div><div class="rule__v"><span class="chip chip--new">新增</span>跳到该活动的设定页（活动配置(新) 跳到编辑活动步骤 2），保存后回列表。</div></div><div class="rule__row"><div class="rule__k">新增钮</div><div class="rule__v"><span class="chip chip--rename">改名称</span>「新增PC素材」「新增H5素材」，功能不变。<span class="chg">12/01 调整：在哪个页签只显示哪颗。</span></div></div><div class="rule__row"><div class="rule__k">标签钮</div><div class="rule__v"><span class="chip chip--new">新增</span>开「设定标签」弹窗。</div></div><div class="rule__row"><div class="rule__k">删除</div><div class="rule__v"><span class="chip chip--same">既有</span>只有素材能删，确认后列表、前台一起消失。</div></div><div class="rule__row"><div class="rule__k">分页</div><div class="rule__v"><span class="chg">12/01 调整：表下方分页用后台通用的分页标准、样式、逻辑：左边「共 N 条」（Total N）；「每页笔数」下拉 10／20／30／40／50／100 条/页，预设 10；上一页、页码、下一页；右边「前往 N 页」（Go to）填页码 Enter 跳页。PC、H5 页签各自分页；按「搜索」或改每页笔数都回第 1 页。文字照后台语系（中文「共 N 条」、英文「Total N」）。</span></div></div></div></div>
 
           <div class="blk" data-view-of="pop"><div class="blk__t">设定标签弹窗</div><div class="rule"><div class="rule__row"><div class="rule__k">弹窗</div><div class="rule__v"><span class="chip chip--new">新增</span>显示活动来源＋名称，一个下拉「标签」。</div></div><div class="rule__row"><div class="rule__k">下拉</div><div class="rule__v">「无」＋全部标签，只能选 1 个。</div></div><div class="rule__row"><div class="rule__k">前往标签管理</div><div class="rule__v">关弹窗，跳到 2.4。</div></div><div class="rule__row"><div class="rule__k">保存</div><div class="rule__v">「确定」才保存；列表标签栏、前台角标跟着变。</div></div></div></div>
-                    <div class="blk" data-view-of="list"><div class="blk__t">素材和其他来源差在哪</div><div class="tbl-scroll"><table class="t"><thead><tr><th class="nw" style="width:26%">栏位</th><th class="nw">素材</th><th>其他来源</th></tr></thead><tbody><tr><td class="nw">来源 <span class="chip chip--new">新增</span></td><td class="nw">「素材」</td><td>来源名称；活动配置(新) 的加小字「活动配置(新)」</td></tr><tr><td class="nw">标题文字</td><td class="nw">标题</td><td>活动名称</td></tr><tr><td>奖励列表图 <span class="chip chip--rename">改名称</span></td><td>缩图（原「标题图片」）</td><td>缩图</td></tr><tr><td>奖励页排序 <span class="chip chip--rename">改名称</span></td><td class="nw">可改</td><td>可改，写回该活动页「排序」</td></tr><tr><td class="nw">标签 <span class="chip chip--new">新增</span></td><td>1 个，没有「-」</td><td>同左</td></tr><tr><td class="nw">小精选 <span class="chip chip--new">新增</span></td><td class="nw">开关＋浮窗图预览</td><td>同左；没有首页浮窗图的来源「-」</td></tr><tr><td class="nw">状态 <span class="chip chip--mod">修改</span></td><td>可切换</td><td>置灰，显示该活动设定页的活动状态（活动配置(新) 看「奖励页列表设置」开关）</td></tr><tr><td>其余既有栏位</td><td class="nw">照既有</td><td>「-」</td></tr><tr><td class="nw">操作 <span class="chip chip--mod">修改</span></td><td class="nw">编辑、删除、标签</td><td>前往设定、标签</td></tr></tbody></table></div></div>
+                    <div class="blk" data-view-of="list"><div class="blk__t">素材和其他来源差在哪</div><div class="tbl-scroll"><table class="t"><thead><tr><th class="nw" style="width:26%">栏位</th><th class="nw">素材</th><th>其他来源</th></tr></thead><tbody><tr><td class="nw">来源 <span class="chip chip--new">新增</span></td><td class="nw">「活动图素材管理」</td><td>来源名称；活动配置(新) 的加小字「活动配置(新)」。<span class="chg">12/01 调整：照前端实际样式，纯文字不加底色标签；素材显示「活动图素材管理」。</span></td></tr><tr><td class="nw">标题文字</td><td class="nw">标题</td><td>活动名称</td></tr><tr><td>奖励列表图 <span class="chip chip--rename">改名称</span></td><td>缩图（原「标题图片」）</td><td>缩图</td></tr><tr><td>奖励页排序 <span class="chip chip--rename">改名称</span></td><td class="nw">可改</td><td>可改，写回该活动页「排序」</td></tr><tr><td class="nw">标签 <span class="chip chip--new">新增</span></td><td>1 个，没有「-」</td><td>同左</td></tr><tr><td class="nw">小精选 <span class="chip chip--new">新增</span></td><td class="nw">开关＋浮窗图预览</td><td>同左；没有首页浮窗图的来源「-」</td></tr><tr><td class="nw">状态 <span class="chip chip--mod">修改</span></td><td>可切换</td><td>置灰，显示该活动设定页的活动状态（活动配置(新) 看「奖励页列表设置」开关）</td></tr><tr><td>其余既有栏位</td><td class="nw">照既有</td><td>「-」</td></tr><tr><td class="nw">操作 <span class="chip chip--mod">修改</span></td><td class="nw">编辑、删除、标签</td><td>前往设定、标签</td></tr></tbody></table></div></div>
 
           <div class="blk" data-view-of="list"><div class="blk__t">奖励页排序输入限制</div><div class="tbl-scroll"><table class="t"><thead><tr><th class="nw">输入</th><th>结果</th></tr></thead><tbody><tr><td class="nw">任何输入</td><td>照该活动设定页「排序」既有的校验和保存；活动配置(新) 取消 0～9999 上限（2.6）。</td></tr><tr><td class="nw">两个活动数字相同</td><td>先后照既有，不另定。</td></tr></tbody></table></div></div>
         </article>
@@ -1549,6 +1551,18 @@ var items = [
   {id:10, src:'预约活动',   lang:'-',    def:'-',  title:'預約活動2',            sub:'',                        start:'2026-09-01 00:00:00', end:'2026-09-21 00:00:00', showEnd:'-',                  on:true,  sort:0,     feat:false},
   {id:19, src:'周卡',       lang:'-',    def:'-',  title:'Weekly Card',          sub:'',                        start:'2026-10-01 00:00:00', end:'2026-12-31 23:59:59', showEnd:'-',                  on:true,  sort:0,     feat:false},
   {id:21, src:'每日挑战',   lang:'-',    def:'-',  title:'每日挑战活动测试', pending:true, pendingN:2,          sub:'',                        start:'2026-10-01 00:00:00', end:'2026-12-31 23:59:59', showEnd:'-',                  on:true,  sort:0,     feat:false},   // 11/04 她定：这次的大精选＝每日挑战活动，在活动配置(新) 步骤 2 的「奖励页大精选设置」开
+  {id:100, src:'素材', dev:'PC', lang:'英语', def:'否', title:'旧活动素材 01', sub:'', end:'-', showEnd:'-', on:false, sort:12, feat:false, noFloatImg:true},   // 12/01 示范分页用：已关闭的旧素材，凑到 20 笔以上
+  {id:101, src:'素材', dev:'H5', lang:'英语', def:'否', title:'旧活动素材 02', sub:'', end:'-', showEnd:'-', on:false, sort:11, feat:false, noFloatImg:true},
+  {id:102, src:'素材', dev:'PC', lang:'英语', def:'否', title:'旧活动素材 03', sub:'', end:'-', showEnd:'-', on:false, sort:10, feat:false, noFloatImg:true},
+  {id:103, src:'素材', dev:'H5', lang:'英语', def:'否', title:'旧活动素材 04', sub:'', end:'-', showEnd:'-', on:false, sort:9, feat:false, noFloatImg:true},
+  {id:104, src:'素材', dev:'PC', lang:'英语', def:'否', title:'旧活动素材 05', sub:'', end:'-', showEnd:'-', on:false, sort:8, feat:false, noFloatImg:true},
+  {id:105, src:'素材', dev:'H5', lang:'英语', def:'否', title:'旧活动素材 06', sub:'', end:'-', showEnd:'-', on:false, sort:7, feat:false, noFloatImg:true},
+  {id:106, src:'素材', dev:'PC', lang:'英语', def:'否', title:'旧活动素材 07', sub:'', end:'-', showEnd:'-', on:false, sort:6, feat:false, noFloatImg:true},
+  {id:107, src:'素材', dev:'H5', lang:'英语', def:'否', title:'旧活动素材 08', sub:'', end:'-', showEnd:'-', on:false, sort:5, feat:false, noFloatImg:true},
+  {id:108, src:'素材', dev:'PC', lang:'英语', def:'否', title:'旧活动素材 09', sub:'', end:'-', showEnd:'-', on:false, sort:4, feat:false, noFloatImg:true},
+  {id:109, src:'素材', dev:'H5', lang:'英语', def:'否', title:'旧活动素材 10', sub:'', end:'-', showEnd:'-', on:false, sort:3, feat:false, noFloatImg:true},
+  {id:110, src:'素材', dev:'PC', lang:'英语', def:'否', title:'旧活动素材 11', sub:'', end:'-', showEnd:'-', on:false, sort:2, feat:false, noFloatImg:true},
+  {id:111, src:'素材', dev:'H5', lang:'英语', def:'否', title:'旧活动素材 12', sub:'', end:'-', showEnd:'-', on:false, sort:1, feat:false, noFloatImg:true},
   {id:11, src:'消费活动',   lang:'-',    def:'-',  title:'消费活动-日返',        sub:'',                        start:'2026-07-01 00:00:00', end:'2027-06-30 23:59:59', showEnd:'-',                  on:true,  sort:0,     feat:false},
   {id:12, src:'每日首充',   lang:'-',    def:'-',  title:'每日首充活动',         sub:'',                        start:'2026-01-01 00:00:00', end:'2026-10-19 23:30:00', showEnd:'-',                  on:true,  sort:0,     feat:false, auto:true},
   {id:13, src:'新用户首充', lang:'-',    def:'-',  title:'新用户首充',           sub:'',                        end:'-',                  showEnd:'-',                  on:true,  sort:0,     feat:false},
@@ -1668,6 +1682,8 @@ var SRC_PAGES = {
 var srcView = 'rech', imgDevice = 'PC';   // 目前开着哪一页、图片页签在 PC 还是手机端
 var matTab = 'list';   // 活动图素材管理：奖励页列表
 var matDev = 'PC';    // 奖励页列表里的 PC版／H5版 页签（12/01 她定：拆两页减轻后台）
+var matPage = {PC:1, H5:1};   // 12/01 她定：分页用后台通用标准（每页笔数下拉 10～100、预设 10、前往跳页），PC／H5 各自翻页
+function matSize(){ return Number(selects.matSize.val); }
 function showMatTab(tab){
   matTab = tab;
   document.querySelectorAll('[data-mattab]').forEach(function(x){ x.classList.toggle('is-active', x.dataset.mattab === tab); });
@@ -1694,7 +1710,7 @@ function renderHeroList(){
   el.innerHTML = elTable(HERO_COLS, rows);
 }
 /* 画面上显示的来源全名（资料键维持短名；11/05 她定规格书与示意都用活动全名） */
-var SRC_FULL = {'排行榜':'Okbet排行榜','大奖池':'大奖池活动','VIP返水加码':'vip返水加码活动','负盈利活动':'盈利活动','周卡':'周卡活动','每日挑战':'每日挑战活动','每日首充':'每日首充活动','每日存款':'每日存款活动','新用户首充':'新用户首充活动'};
+var SRC_FULL = {'素材':'活动图素材管理',   /* 12/01 她截图：列表「来源」显示活动图素材管理 */ '排行榜':'Okbet排行榜','大奖池':'大奖池活动','VIP返水加码':'vip返水加码活动','负盈利活动':'盈利活动','周卡':'周卡活动','每日挑战':'每日挑战活动','每日首充':'每日首充活动','每日存款':'每日存款活动','新用户首充':'新用户首充活动'};
 function srcName(k){ return SRC_FULL[k] || k; }
 var SRC_OF = {rech:'充值活动', drech:'每日首充', ddep:'每日存款', newbie:'新用户首充', cons:'消费活动', lose:'负盈利活动', gc:'游戏挑战赛', lb:'排行榜', jp:'大奖池', vipr:'VIP返水加码', dsp:'每日特别返水'};
 var srcItem = null;   // 设定页正在编辑的活动（从汇总页「前往设定」带过来；直接从选单进来就拿该来源第一笔）
@@ -1706,6 +1722,7 @@ var open = {select:null, multi:null};   // 目前展开的下拉（multi＝标�
 var selects = {
   fCur:{val:'PHP', opts:[['PHP','菲律宾比索']]},
   fSt:{val:'', opts:[['','全部'],['1','开启'],['0','关闭']]},
+  matSize:{val:'10', opts:[['10','10条/页'],['20','20条/页'],['30','30条/页'],['40','40条/页'],['50','50条/页'],['100','100条/页']]},   // 分页每页笔数：后台通用
   fSrc:{val:'', opts:[['','全部']].concat(items.map(function(x){ return x.src; }).filter(function(v,i,a){ return a.indexOf(v) === i; }).map(function(s){ return [s,srcName(s)]; }))},
   i18nLang:{val:'英语', opts:LANGS.map(function(l){ return [l,l]; })},
   heroType:{val:'', opts:[]},   // 大精选弹窗：关联活动＝活动配置(新) 的活动模板（11/30 她定拆两层；现在只有每日挑战活动）
@@ -1809,16 +1826,17 @@ function renderFilter(){
 function renderMat(){
   renderFilter(); renderHeroList();
   document.querySelectorAll('.js-table').forEach(function(el){ el.innerHTML = matTable(el.dataset.dev); });
-  document.querySelectorAll('.mat-page').forEach(function(el){ el.innerHTML = elPager(matCount(el.dataset.dev)); });   // 12/01 她说：开发有做分页，20 笔一页（照既有）
+  document.querySelectorAll('.mat-page').forEach(function(el){ el.innerHTML = elPager(matCount(el.dataset.dev), matPage[el.dataset.dev], el.dataset.dev); });
+  renderFilter();   // 分页列里的「每页笔数」下拉也是 data-select   // 12/01 她说：开发有做分页，20 笔一页（照既有）
   document.querySelectorAll('[data-matdev]').forEach(function(x){ x.classList.toggle('is-active', x.dataset.matdev === matDev); });
   document.querySelectorAll('[data-matdev-of]').forEach(function(x){ x.classList.toggle('hidden', x.dataset.matdevOf !== matDev); });   // 12/01 她定：PC／H5 两个页签，一次只看一张表
   renderFront();
 }
 function matCount(dev){ var st = selects.fSt.val, src = selects.fSrc.val; return items.filter(function(it){ return onDev(it, dev) && (st === '' || String(+it.on) === st) && (!src || it.src === src); }).length; }   // 分页用：当前筛选下这一端的笔数
-function elPager(total){   // 既有后台的分页列：共 N 条、20条/页、页码、前往
-  var pages = Math.max(1, Math.ceil(total / 20)), li = '';
-  for (var i = 1; i <= pages; i++) li += '<li class="number'+(i === 1 ? ' active' : '')+'">'+i+'</li>';
-  return '<div class="el-pagination is-background"><span class="el-pagination__total">共 '+total+' 条</span><span class="el-pagination__sizes"><div class="el-select el-select--mini"><div class="el-input el-input--mini el-input--suffix"><input type="text" readonly class="el-input__inner" value="20条/页"><span class="el-input__suffix"><span class="el-input__suffix-inner"><i class="el-select__caret el-input__icon el-icon-arrow-up"></i></span></span></div></div></span><button type="button" class="btn-prev" disabled><i class="el-icon el-icon-arrow-left"></i></button><ul class="el-pager">'+li+'</ul><button type="button" class="btn-next"'+(pages > 1 ? '' : ' disabled')+'><i class="el-icon el-icon-arrow-right"></i></button><span class="el-pagination__jump">前往<div class="el-input el-input--mini el-pagination__editor is-in-pagination"><input type="text" class="el-input__inner" value="1" readonly></div>页</span></div>';
+function elPager(total, page, dev){   // 既有后台的分页列：共 N 条、20条/页、页码、前往；点页码／前后页会翻
+  var pages = Math.max(1, Math.ceil(total / matSize())), li = '';
+  for (var i = 1; i <= pages; i++) li += '<li class="number'+(i === page ? ' active' : '')+'" data-mat-page="'+dev+':'+i+'">'+i+'</li>';
+  return '<div class="el-pagination is-background"><span class="el-pagination__total">共 '+total+' 条</span><span class="el-pagination__sizes" data-select="matSize"></span><button type="button" class="btn-prev" data-mat-page="'+dev+':'+(page-1)+'"'+(page > 1 ? '' : ' disabled')+'><i class="el-icon el-icon-arrow-left"></i></button><ul class="el-pager">'+li+'</ul><button type="button" class="btn-next" data-mat-page="'+dev+':'+(page+1)+'"'+(page < pages ? '' : ' disabled')+'><i class="el-icon el-icon-arrow-right"></i></button><span class="el-pagination__jump">前往<div class="el-input el-input--mini el-pagination__editor is-in-pagination"><input type="text" class="el-input__inner" value="'+page+'" data-mat-goto="'+dev+'"></div>页</span></div>';
 }
 function matTable(dev){
   var st = selects.fSt.val, src = selects.fSrc.val;
@@ -1826,10 +1844,12 @@ function matTable(dev){
   var list = items.filter(function(it){
     return onDev(it, dev) && (st === '' || String(+it.on) === st) && (!src || it.src === src);
   }).sort(function(a,b){ return matSortDir === 'asc' ? a.sort - b.sort : b.sort - a.sort; });
+  var pg = Math.min(matPage[dev], Math.max(1, Math.ceil(list.length / matSize()))); matPage[dev] = pg;   // 12/01：只画这一页
+  list = list.slice((pg - 1) * matSize(), pg * matSize());
   var rows = list.map(function(it){
     var mine = it.src === '素材';
     return [
-      mine ? elTag('素材','') : elTag(srcName(it.src),'info')+(isV2(it.src) ? '<div style="color:var(--c-text-3);font-size:11px;margin-top:2px">活动配置(新)</div>' : ''),
+      srcName(it.src)+(isV2(it.src) ? '<div style="color:var(--c-text-3);font-size:11px;margin-top:2px">活动配置(新)</div>' : ''),
       it.lang, it.def,
       '<div class="el-input el-input--mini sort-input"><input type="number" min="0" class="el-input__inner" value="'+it.sort+'" data-sort="'+it.id+'"></div>',   // 11/09 她定：全部来源都能在列表改，保存写回该活动设定页的「排序」（同一个值）
       esc(it.title),
@@ -2019,7 +2039,7 @@ function renderTagSet(){
   var it = byId(tagSet.id);
   document.getElementById('tagSetTitle').textContent = '设定标签';
   document.getElementById('tagSetBody').innerHTML = '<form class="el-form el-form--label-right" onsubmit="return false">'+
-    formItem('活动:', false, '<div style="line-height:32px">'+(it.src === '素材' ? elTag('素材','') : elTag(srcName(it.src),'info'))+' <span style="color:var(--c-text)">'+esc(it.title)+'</span></div>', 80)+
+    formItem('活动:', false, '<div style="line-height:32px">'+srcName(it.src)+' <span style="color:var(--c-text)">'+esc(it.title)+'</span></div>', 80)+
     formItem('标签:', false, (function(){ selects.itemTag.opts = [['','无']].concat(TAGS.map(function(tg){ return [tg.name, tg.name]; })); if (!selects.itemTag.opts.some(function(o){ return o[0] === selects.itemTag.val; })) selects.itemTag.val = ''; return elSelect('itemTag', '100%'); })()+
       '<div class="el-form-item__tip">只能选一个；清单里没有要的标签？<button type="button" class="el-button el-button--text el-button--mini" data-go-tags style="padding:0"><span>前往标签管理</span></button></div>', 80)+
   '</form>';
@@ -2543,6 +2563,7 @@ document.addEventListener('click', function(e){
   // 下拉（单选）
   if ((q = t.closest('[data-opt]'))) {
     var p = q.dataset.opt.split('|'); selects[p[0]].val = p[1]; open.select = null;
+    if (p[0] === 'matSize') { matPage = {PC:1, H5:1}; renderMat(); return; }   // 改每页笔数回第 1 页
     redrawAll(); return;
   }
   if ((q = t.closest('[data-sel]'))) { open.select = open.select === q.dataset.sel ? null : q.dataset.sel; open.multi = null; redrawAll(); return; }
@@ -2622,7 +2643,8 @@ document.addEventListener('click', function(e){
   if ((q = t.closest('[data-go]'))) { show(q.dataset.go); return; }
 
   // 汇总页
-  if ((q = t.closest('[data-act="search"]'))) { renderMat(); return; }
+  if ((q = t.closest('[data-act="search"]'))) { matPage = {PC:1, H5:1}; renderMat(); return; }   // 搜索回第 1 页
+  if ((q = t.closest('[data-mat-page]')) && !q.disabled) { var pp = q.dataset.matPage.split(':'); matPage[pp[0]] = Number(pp[1]); renderMat(); return; }
   if ((q = t.closest('[data-on]'))) { var o = byId(q.dataset.on); o.on = !o.on; renderMat(); message('保存成功'); return; }
   // 列表 小精选 开关（11/09 她定：集中在奖励页列表，最多开 4 个）
   if ((q = t.closest('[data-sort-col]'))) { matSortDir = matSortDir === 'asc' ? 'desc' : 'asc'; renderMat(); return; }
@@ -2749,6 +2771,11 @@ document.addEventListener('click', function(e){
 
 // 标签弹窗：输入框按 Enter＝确定
 document.addEventListener('keydown', function(e){ if (e.target.id === 'tagName' && e.key === 'Enter') { e.preventDefault(); saveTagEdit(); } });
+document.addEventListener('keydown', function(e){   // 分页「前往 N 页」：Enter 跳页，超出范围就取最近的一页（照 Element 既有）
+  if (!e.target.dataset || !e.target.dataset.matGoto || e.key !== 'Enter') return;
+  e.preventDefault(); var dev = e.target.dataset.matGoto, n = parseInt(e.target.value, 10), pages = Math.max(1, Math.ceil(matCount(dev) / matSize()));
+  matPage[dev] = isNaN(n) ? 1 : Math.min(Math.max(1, n), pages); renderMat();
+});
 // 汇总页排序：改完离开输入框就保存，列表照新排序重排
 document.addEventListener('change', function(e){
   if (e.target.id === 'v2Sort' && v2Item) { v2Item.sort = Math.max(0, Math.floor(Number(e.target.value) || 0)); renderMat(); message('保存成功'); return; }
