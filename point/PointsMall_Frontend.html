@@ -1453,7 +1453,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
 
         <!-- ============ 1 总览 ============ -->
         <article class="panel" id="p-map">
-          <div class="panel__head"><span class="panel__num">1</span><h2 class="panel__title">总览<span class="rev">（11/23、11/25、11/26、11/27、11/30 调整）</span></h2></div>
+          <div class="panel__head"><span class="panel__num">1</span><h2 class="panel__title">总览<span class="rev">（11/23、11/25、11/26、11/27、11/30、12/01 调整）</span></h2></div>
           <div class="intro intro--list">
             <div class="intro__row"><b>前台</b><span>积分商城页重排成六块：顶栏、快捷入口、Task List、Playground 入口、Flash Sale、Recommend。商品搬到新的「Points Mall 商品页」；一番赏、盲盒改从 Playground 进，首页横幅上的岛也能直接进列表页。</span></div>
             <div class="intro__row"><b>后台</b><span>加一个「是否推荐」开关（预设是）；排序值统一数字越大越前面；<span class="rev">状态开启的商品也能改排序。</span><i class="revd">11/23</i></span></div>
@@ -1505,18 +1505,20 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <tr><td>11/27</td><td>3.1、3.4、3.10、4</td><td>「我的背包」照设计稿改名「My Voucher」，页面内容不变。</td></tr>
                       <tr><td>11/30</td><td>3.1、3.10、3.11、4</td><td>积分商城页顶栏（H5、PC，已登录、未登录）都以 OKF-2846「顶部视觉统一」为准，本需求不另做。</td></tr>
                       <tr><td>11/30</td><td>2.1、3.1</td><td>一番赏、盲盒类型的「是否限时抢购」照既有不锁（App 旧包要用）；新版前台 Flash Sale 自己不列这两类。</td></tr>
+            <tr><td>12/01</td><td>3.1、3.6、3.11</td><td>盲盒、一番赏在后台都关闭（没配置商品、或没有一个开启）时，Playground 入口卡整张不显示、下面区块往上移；只关一种，入口卡和地图上那座岛都反灰、不能点，入口卡的漂浮动画取消。H5、PC 一样。</td></tr>
+            <tr><td>12/01</td><td>2.1、3.7</td><td>一番赏、盲盒列表页：后台开启中的商品不到 6 笔（盲盒不到 4 笔）时，填不到的摊位贴「售出」标签、不能点、动画停止；不反灰。原「一定配满」「摊位永远可以点」各补这个例外。</td></tr>
           </tbody></table></div></div>
 
           <div class="revlog cmp"><div class="blk__t">H5、PC 各改了什么<span class="revlog__note">给开发快速看；细节看各章</span></div><div class="tbl-scroll"><table class="t"><thead><tr><th>区块</th><th>H5</th><th>PC</th></tr></thead><tbody>
             <tr><td><b>顶栏</b></td><td><span class="chip chip--same">既有</span><span class="rev">已登录、未登录都以 OKF-2846 顶部视觉统一为准，本需求不另做。</span><i class="revd">11/30</i><span class="lazy__ref">3.1</span></td><td><span class="chip chip--same">既有</span><span class="rev">同 H5，以 OKF-2846 为准。</span><i class="revd">11/30</i><span class="lazy__ref">3.11</span></td></tr>
             <tr><td><b>快捷入口</b></td><td><span class="chip chip--new">新增</span>三格：VIP Perks、Points History、My Voucher。<span class="lazy__ref">3.1</span></td><td><span class="chip chip--new">新增</span>左边一张直排白卡，三格去处同 H5。<span class="lazy__ref">3.11</span></td></tr>
             <tr><td><b>Task List 区</b></td><td><span class="chip chip--new">新增</span>白卡＋「More ›」；横滑卡片取 Task List 页前 3 项；白卡右上角红点。<span class="lazy__ref">3.1</span></td><td><span class="chip chip--new">新增</span>右边白卡，卡片一排可滑，取法同 H5；「More ›」进 PC 既有任务中心页。<br>左侧菜单「Points Mall」加红点。<span class="lazy__ref">3.11</span></td></tr>
-            <tr><td><b>Playground 入口</b></td><td><span class="chip chip--new">新增</span>白卡＋「Play ›」＋横幅两座岛；点岛直接进该游戏列表页，其他地方进地图。<span class="lazy__ref">3.1</span></td><td><span class="chip chip--new">新增</span>横幅四座岛（两座 Coming Soon），点法同 H5。<span class="lazy__ref">3.11</span></td></tr>
+            <tr><td><b>Playground 入口</b></td><td><span class="chip chip--new">新增</span>白卡＋「Play ›」＋横幅两座岛；点岛直接进该游戏列表页，其他地方进地图。<br><span class="rev">后台两种都关＝整张卡不显示；关一种＝那座岛反灰不能点。</span><i class="revd">12/01</i><span class="lazy__ref">3.1</span></td><td><span class="chip chip--new">新增</span>横幅四座岛（两座 Coming Soon），点法同 H5。<br><span class="rev">关闭规则同 H5。</span><i class="revd">12/01</i><span class="lazy__ref">3.11</span></td></tr>
             <tr><td><b>Flash Sale</b></td><td><span class="chip chip--style">样式</span>卡片缩小横滑、倒数搬到卡右上、「1/6」；列哪些、售完、购买照既有；<span class="rev">一番赏、盲盒不进这里。</span><i class="revd">11/26</i><span class="lazy__ref">3.1</span></td><td><span class="chip chip--style">样式</span>卡片变小；不显示「1/6」；逻辑照既有；<span class="rev">一番赏、盲盒不进这里，同 H5。</span><i class="revd">11/26</i><span class="lazy__ref">3.11</span></td></tr>
             <tr><td><b>Recommend</b></td><td><span class="chip chip--new">新增</span>独立区块：后台「是否推荐＝是」的商品；「More ›」进商品页。<span class="lazy__ref">3.1</span></td><td><span class="chip chip--mod">修改</span>没有独立区块，改成商品区的 Recommend 页签。<span class="lazy__ref">3.11</span></td></tr>
             <tr><td><b>商品区</b></td><td><span class="chip chip--mod">修改</span>从积分商城页搬到新的 Points Mall 商品页：ALL／I Can Buy／各分类页签＋「Price ⇕」。<span class="lazy__ref">3.8</span></td><td><span class="chip chip--mod">修改</span>不另开商品页，商品区放积分商城页最下面：ALL／Recommend／I Can Buy／各分类页签＋「Price ⇕」。<span class="lazy__ref">3.11</span></td></tr>
             <tr><td><b>积分商城页拿掉的</b></td><td><span class="chip chip--mod">修改</span>跑马灯、积分到期提示、Ichiban 横幅、盲盒弹窗入口、推荐／我能购买／价格三个排序钮。<span class="lazy__ref">3.1</span></td><td><span class="chip chip--mod">修改</span>同 H5。</td></tr>
-            <tr><td><b>Playground 地图</b></td><td><span class="chip chip--new">新增</span>新页面，一座岛一种游戏。<span class="lazy__ref">3.6</span></td><td><span class="chip chip--new">新增</span>照 PC 设计稿，规则同 H5。<span class="lazy__ref">3.11</span></td></tr>
+            <tr><td><b>Playground 地图</b></td><td><span class="chip chip--new">新增</span>新页面，一座岛一种游戏。<br><span class="rev">关一种，那座岛反灰不能点。</span><i class="revd">12/01</i><span class="lazy__ref">3.6</span></td><td><span class="chip chip--new">新增</span>照 PC 设计稿，规则同 H5。<br><span class="rev">同 H5。</span><i class="revd">12/01</i><span class="lazy__ref">3.11</span></td></tr>
             <tr><td><b>一番赏／盲盒列表页</b></td><td><span class="chip chip--mod">修改</span>地图风格，固定 6／4 个摊位照后台「排序」对应；无限抽，没有售完。<span class="lazy__ref">3.7</span></td><td><span class="chip chip--mod">修改</span>照 PC 设计稿，规则同 H5；没有返回列。<span class="lazy__ref">3.11</span></td></tr>
             <tr><td><b>游戏页（点一套之后）</b></td><td><span class="chip chip--same">既有</span>画面、样式、逻辑全照线上，不改。<span class="lazy__ref">3.7</span></td><td><span class="chip chip--same">既有</span>同 H5。</td></tr>
             <tr><td><b>购买弹窗、兑换</b></td><td><span class="chip chip--same">既有</span>全部照既有。<span class="lazy__ref">3.9</span></td><td><span class="chip chip--same">既有</span>PC 既有购买弹窗，不改。<span class="lazy__ref">3.11</span></td></tr>
@@ -1544,7 +1546,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
 
         <!-- ============ 2 后台 ============ -->
         <article class="panel" id="p-b1">
-          <div class="panel__head"><span class="panel__num">2.1</span><h2 class="panel__title">后台 · 商品管理<span class="rev">（11/23、11/25、11/26、11/30 调整）</span></h2></div>
+          <div class="panel__head"><span class="panel__num">2.1</span><h2 class="panel__title">后台 · 商品管理<span class="rev">（11/23、11/25、11/26、11/30、12/01 调整）</span></h2></div>
           <p class="intro">位置：积分商城 › 商品管理。<br>改三件事：一、商品可以勾「推荐」，勾了才进前台积分商城页的 Recommend 区，一个商品一个开关，做法同既有「是否限时抢购」；<br>二、列表显示顺序改成排序数字大的在上面（第 4 节）；<br><span class="rev">三、商品状态开启时也能改「排序」。</span><i class="revd">11/23</i><br>其他栏位全部照旧。</p>
           <p class="pv">点一个看：<button type="button" class="pv__btn" data-view="list" data-pv='{"proto":"admin","go":"admin"}'>列表</button><button type="button" class="pv__btn" data-view="form" data-pv='{"proto":"admin","go":"admin","pop":"edit"}'>编辑商品</button><button type="button" class="pv__btn" data-view="form" data-pv='{"proto":"admin","go":"admin","pop":"add"}'>新增商品</button></p>
 
@@ -1571,7 +1573,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <div class="rule__row"><div class="rule__k">后台怎么配</div><div class="rule__v"><span class="chip chip--same">既有</span>跟其他商品一样在这里配，一套一笔：商品图片、商品名称、购买价格（扣除积分）、排序都照既有填，不做特殊处理。<br>App 旧包还在用这些资料。<br><span class="rev">「是否推荐」固定「否」、灰掉不能配（见上面「一番赏、盲盒类型」）。</span><i class="revd">11/26</i></div></div>
             <div class="rule__row"><div class="rule__k">新版前台取什么</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">新版前台（新包）不取这里的商品图片、商品名称，摊位的图、名称照设计稿固定；<br>只取「排序」决定哪一套摆哪个位置。<br>购买价格（扣除积分）照既有取，在游戏页用。<br>一番赏、盲盒是无限抽，没有库存、没有售完。</span><i class="revd">11/25</i></div></div>
             <div class="rule__row"><div class="rule__k">排序怎么对</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">前台一番赏固定 6 个摊位、盲盒固定 4 个，价值高→低的位置照设计稿。<br>前台在状态开启的商品里，取后台「排序」数字最大的前 6 笔（盲盒前 4 笔）：第 1 笔摆价值最高的摊位，第 2 笔第二高，依此类推；<br>第 7 笔（盲盒第 5 笔）起不显示。</span><i class="revd">11/25</i></div></div>
-            <div class="rule__row"><div class="rule__k">最少配几笔</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">一番赏至少 6 笔、盲盒至少 4 笔，运营已确认会配满；<br>前台不做「没配置」的画面。</span><i class="revd">11/25</i></div></div>
+            <div class="rule__row"><div class="rule__k">最少配几笔</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">一番赏至少 6 笔、盲盒至少 4 笔，运营已确认会配满；<br>前台不做「没配置」的画面。</span><i class="revd">11/25</i><br><span class="rev">配不满时前台不另做画面，填不到的摊位贴「售出」标签（3.7）。</span><i class="revd">12/01</i></div></div>
             <div class="rule__row"><div class="rule__k">旧包</div><div class="rule__v"><span class="chip chip--same">既有</span>App 旧包照既有取图片、名称，不受影响。</div></div>
           </div></div>
         </article>
@@ -1588,7 +1590,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
 
         <!-- ============ 3 前台 ============ -->
         <article class="panel" id="p-f1">
-          <div class="panel__head"><span class="panel__num">3.1</span><h2 class="panel__title">前台 · 积分商城页<span class="rev">（11/23、11/25、11/26、11/27、11/30 调整）</span></h2></div>
+          <div class="panel__head"><span class="panel__num">3.1</span><h2 class="panel__title">前台 · 积分商城页<span class="rev">（11/23、11/25、11/26、11/27、11/30、12/01 调整）</span></h2></div>
           <p class="intro">从底部「Points Mall」进来的那一页。<br>由上到下：顶栏、三个快捷入口、Task List、Playground 入口、Flash Sale、Recommend。<br>未登录也看得到整页，只有顶栏换样子；<br><span class="rev">未登录点哪里会去登录页，见 3.10。</span><i class="revd">11/25、11/26</i></p>
           <p class="pv">点一个看：<button type="button" class="pv__btn" data-view="in" data-pv='{"proto":"h5","go":"mall","login":true}'>已登录</button><button type="button" class="pv__btn" data-view="out" data-pv='{"proto":"h5","go":"mall","login":false}'>未登录</button></p>
 
@@ -1622,6 +1624,9 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           <div class="blk"><div class="blk__t">Playground 入口</div><div class="rule">
             <div class="rule__row"><div class="rule__k">卡片</div><div class="rule__v"><span class="chip chip--new">新增</span>一张白卡：标题「🎮 Playground」＋「Play ›」，<span class="rev">底下一张横幅，横幅上有盲盒、一番赏两座岛（照设计稿）。</span><i class="revd">11/25</i></div></div>
             <div class="rule__row"><div class="rule__k">点哪里、去哪里</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">1. 「Play ›」或卡片空白处 → Playground 地图（3.6）。<br>2. 横幅上的盲盒岛 → 盲盒列表页；<br>一番赏岛 → 一番赏列表页（3.7）。<br>不经过地图。</span><i class="revd">11/25</i></div></div>
+            <div class="rule__row"><div class="rule__k">后台关闭</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">「关闭」＝后台（2.1）该类型完全没有配置商品，或有配置但没有一个状态开启；两种都算关闭。</span><i class="revd">12/01</i></div></div>
+            <div class="rule__row"><div class="rule__k">两种都关闭</div><div class="rule__v"><span class="rev">整张 Playground 入口卡不显示；<br>下面的 Flash Sale、Recommend 往上移。</span><i class="revd">12/01</i></div></div>
+            <div class="rule__row"><div class="rule__k">只关一种</div><div class="rule__v"><span class="rev">那座岛反灰、不能点，漂浮动画（第 5 章）取消；<br>另一座岛、「Play ›」、卡片空白处照常。<br>Playground 地图上那座岛也一样反灰、不能点（3.6）。</span><i class="revd">12/01</i></div></div>
             <div class="rule__row"><div class="rule__k">未登录</div><div class="rule__v"><span class="rev">点卡片任何地方都去既有登录页。</span><i class="revd">11/25</i></div></div>
           </div></div>
 
@@ -1693,23 +1698,25 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
         </article>
 
         <article class="panel" id="p-f4">
-          <div class="panel__head"><span class="panel__num">3.6</span><h2 class="panel__title">前台 · Playground<span class="rev">（11/25 调整）</span></h2></div>
+          <div class="panel__head"><span class="panel__num">3.6</span><h2 class="panel__title">前台 · Playground<span class="rev">（11/25、12/01 调整）</span></h2></div>
           <p class="intro">积分商城页 Playground 入口卡点「Play ›」或卡片其他地方进来，<span class="rev">需登录（3.10）。</span><i class="revd">11/25</i><br>一张地图，一座岛＝一种游戏。<br>岛的数量固定，后台一种游戏有几套商品都只有一座岛；<br>几套要进岛之后的列表页（3.7）才看得到。</p>
           <div class="blk"><div class="blk__t">规则</div><div class="rule">
             <div class="rule__row"><div class="rule__k">顶部</div><div class="rule__v">「‹ Playground」返回列（3.10），往下滑钉在最上面。</div></div>
             <div class="rule__row"><div class="rule__k">岛</div><div class="rule__v"><span class="chip chip--new">新增</span>四座岛：Mystery Box（盲盒）、OKIchiban Draw（一番赏），两座「Coming Soon」不能点。<br><span class="rev">整张地图照设计稿。</span><i class="revd">11/25</i></div></div>
             <div class="rule__row"><div class="rule__k">点岛</div><div class="rule__v">进该游戏列表页（3.7）。</div></div>
+            <div class="rule__row"><div class="rule__k">后台关闭</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">盲盒或一番赏在后台关闭（定义同 3.1）：地图上那座岛反灰、不能点，跟入口卡上的岛一样；<br>另一座照常。<br>两种都关闭时入口卡已不显示（3.1），进不来这页。</span><i class="revd">12/01</i></div></div>
             <div class="rule__row"><div class="rule__k">返回</div><div class="rule__v">回进来前那一页（即积分商城页，3.10）。</div></div>
           </div></div>
         </article>
 
         <article class="panel" id="p-f5">
-          <div class="panel__head"><span class="panel__num">3.7</span><h2 class="panel__title">前台 · 一番赏、盲盒列表<span class="rev">（11/25、11/26 调整）</span></h2></div>
+          <div class="panel__head"><span class="panel__num">3.7</span><h2 class="panel__title">前台 · 一番赏、盲盒列表<span class="rev">（11/25、11/26、12/01 调整）</span></h2></div>
           <p class="intro">列表页改成跟 Playground 一样的地图风格，一套商品一个摊位，<span class="rev">整页照设计稿</span><i class="revd">11/25</i>；<br>玩法、抽奖、发奖全部照既有。</p>
           <div class="blk"><div class="blk__t">规则</div><div class="rule">
             <div class="rule__row"><div class="rule__k">顶部</div><div class="rule__v">列表页：「‹ 标题」返回列（3.10），往下滑钉在最上面，标题＝游戏名。<br><span class="rev">游戏名（OKIchiban Draw、Mystery Box）纯英文，不做多语系、不进翻译表（第 6 章）。</span><i class="revd">11/26</i><br><span class="rev">游戏页：照线上既有，不套这条返回列。</span><i class="revd">11/26</i></div></div>
-            <div class="rule__row"><div class="rule__k">一套的资料</div><div class="rule__v"><span class="chip chip--mod">修改</span><span class="rev">摊位上的图、名称、价值标全部照设计稿固定，不显示后台的商品图片、商品名称、价格；<br>后台的每抽价格点进游戏页才用（照既有）。<br>一番赏、盲盒是无限抽，没有库存、没有售完状态，摊位永远可以点。</span><i class="revd">11/25</i></div></div>
-            <div class="rule__row"><div class="rule__k">顺序</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">摊位数固定：一番赏 6 个、盲盒 4 个，各摊位价值照设计稿，高→低排位置。<br>哪一套摆哪个摊位照后台「排序」：状态开启的商品里，取数字最大的前 6 笔（盲盒前 4 笔），第 1 笔＝价值最高的摊位，依此类推（2.1）。<br>后台一定配满，不会有空摊位。</span><i class="revd">11/25</i></div></div>
+            <div class="rule__row"><div class="rule__k">一套的资料</div><div class="rule__v"><span class="chip chip--mod">修改</span><span class="rev">摊位上的图、名称、价值标全部照设计稿固定，不显示后台的商品图片、商品名称、价格；<br>后台的每抽价格点进游戏页才用（照既有）。<br>一番赏、盲盒是无限抽，没有库存、没有售完状态，摊位永远可以点。</span><i class="revd">11/25</i><br><span class="rev">只有后台配置不足时填不到的摊位贴「售出」标签、不能点（见「后台配置不足」）。</span><i class="revd">12/01</i></div></div>
+            <div class="rule__row"><div class="rule__k">顺序</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">摊位数固定：一番赏 6 个、盲盒 4 个，各摊位价值照设计稿，高→低排位置。<br>哪一套摆哪个摊位照后台「排序」：状态开启的商品里，取数字最大的前 6 笔（盲盒前 4 笔），第 1 笔＝价值最高的摊位，依此类推（2.1）。<br>后台一定配满，不会有空摊位。</span><i class="revd">11/25</i><br><span class="rev">配不满时见下一列「后台配置不足」：空的摊位贴「售出」标签。</span><i class="revd">12/01</i></div></div>
+            <div class="rule__row"><div class="rule__k">后台配置不足</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">一番赏开启中的商品不到 6 笔、盲盒不到 4 笔，就是配置不足。<br>1. 有的商品照「顺序」填摊位，从价值最高的摊位开始。<br>2. 没填到的摊位：贴「售出」标签、不能点、动画（第 5 章）停止。<br>3. 其他照旧：摊位的图、价值标照设计稿，不反灰。</span><i class="revd">12/01</i></div></div>
             <div class="rule__row"><div class="rule__k">点一套</div><div class="rule__v"><span class="chip chip--same">既有</span><span class="rev">进该套的游戏页，就是线上点一番赏、盲盒商品之后那个画面；<br>画面、样式、逻辑全部照线上，本次不改（含抽 1／5／10／全部、积分不足、中奖发放、Recent Winners／My Rewards）。</span><i class="revd">11/26</i></div></div>
             <div class="rule__row"><div class="rule__k">返回</div><div class="rule__v">照 3.10，怎么来就怎么回：<br>1. 从 Playground 进来的列表页 → 回 Playground。<br><span class="rev">2. 从积分商城页横幅的岛直接进来的列表页 → 回积分商城页，不经过 Playground。</span><i class="revd">11/25</i><br>3. 游戏页照既有返回，回列表页。</div></div>
             <div class="rule__row"><div class="rule__k">版面</div><div class="rule__v"><span class="chip chip--style">样式</span><span class="rev">H5、PC 各照自己的设计稿；<br>规则两边一样（PC 见 3.11）。</span><i class="revd">11/25</i></div></div>
@@ -1777,7 +1784,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
         </article>
 
         <article class="panel" id="p-pc1">
-          <div class="panel__head"><span class="panel__num">3.11</span><h2 class="panel__title">前台 · PC 版<span class="rev">（11/25、11/26、11/30 调整）</span></h2></div>
+          <div class="panel__head"><span class="panel__num">3.11</span><h2 class="panel__title">前台 · PC 版<span class="rev">（11/25、11/26、11/30、12/01 调整）</span></h2></div>
           <p class="intro">PC 版放在网站既有版面里（上方导航、左侧菜单照旧）。<br>这里只写跟 H5 不一样的地方；<br>没写到的（列哪些、怎么排、售完、红点、登录）全跟 3.1～3.10 同一套。</p>
           <p class="pv">积分商城页：<button type="button" class="pv__btn" data-view="in" data-pv='{"proto":"pc","go":"pcmall","login":true}'>已登录</button><button type="button" class="pv__btn" data-view="out" data-pv='{"proto":"pc","go":"pcmall","login":false}'>未登录</button></p>
           <p class="pv">积分历史页：<button type="button" class="pv__btn" data-view="hist" data-pv='{"proto":"pc","go":"pcrec","tab":"hist","login":true}'>Points Details</button><button type="button" class="pv__btn" data-view="ex" data-pv='{"proto":"pc","go":"pcrec","tab":"ex","login":true}'>Redemption</button></p>
@@ -1787,7 +1794,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <div class="rule__row"><div class="rule__k">快捷入口</div><div class="rule__v"><span class="chip chip--new">新增</span>左边一张直排白卡：VIP Perks、Points History、My Voucher，去处同 3.1；<br>未登录点了去既有登录。</div></div>
             <div class="rule__row"><div class="rule__k">Task List</div><div class="rule__v"><span class="chip chip--new">新增</span>右边白卡：标题「Task List」＋「More ›」→ PC 既有任务中心页。<br>卡片横向一排、放不下可左右滑；<br>取法、顺序、卡片内容、红点（白卡右上角）全同 3.1。</div></div>
             <div class="rule__row"><div class="rule__k">左侧菜单红点</div><div class="rule__v"><span class="chip chip--new">新增</span>左侧菜单「Points Mall」项的图标右上角放一颗红点，样式照菜单既有红点（如 Rewards 那颗）。<br>菜单展开、收合（只剩图标）都要显示；<br>显示、消失的条件同 3.1 红点，未登录不显示。</div></div>
-            <div class="rule__row"><div class="rule__k">Playground</div><div class="rule__v"><span class="chip chip--new">新增</span>白卡：标题「Playground」＋「Play ›」，<span class="rev">底下一张横幅四座岛：Mystery Box、OKIchiban Draw、两座 Coming Soon，照 PC 设计稿。</span><i class="revd">11/25</i><br><span class="rev">点「Play ›」或卡片任何地方（标题、空白处、横幅上两座岛以外的地方）都进 Playground 地图。</span><i class="revd">11/26</i><br><span class="rev">只有点横幅上的 Mystery Box、OKIchiban Draw 岛才直接进该游戏列表页，跟 H5 一样（3.1）；<br>PC 没有返回列，照网站既有导航。</span><i class="revd">11/25、11/26</i></div></div>
+            <div class="rule__row"><div class="rule__k">Playground</div><div class="rule__v"><span class="chip chip--new">新增</span>白卡：标题「Playground」＋「Play ›」，<span class="rev">底下一张横幅四座岛：Mystery Box、OKIchiban Draw、两座 Coming Soon，照 PC 设计稿。</span><i class="revd">11/25</i><br><span class="rev">点「Play ›」或卡片任何地方（标题、空白处、横幅上两座岛以外的地方）都进 Playground 地图。</span><i class="revd">11/26</i><br><span class="rev">只有点横幅上的 Mystery Box、OKIchiban Draw 岛才直接进该游戏列表页，跟 H5 一样（3.1）；<br>PC 没有返回列，照网站既有导航。</span><i class="revd">11/25、11/26</i><br><span class="rev">盲盒、一番赏在后台关闭时跟 H5 一样（3.1）：两种都关＝整张卡不显示、下面区块往上移；只关一种＝那座岛反灰、不能点、不漂浮。</span><i class="revd">12/01</i></div></div>
             <div class="rule__row"><div class="rule__k">Flash Sale</div><div class="rule__v"><span class="chip chip--style">样式</span>卡片变小张、背景微调，照设计稿。<br>列哪些、倒数、售完、「Buy now」钮照既有；<br><span class="rev">一番赏、盲盒不进 Flash Sale，跟 H5 一样（3.1）；</span><i class="revd">11/26</i><br>轮播照既有（5 秒一张、可手滑），不显示「1/6」，没有「More ›」。</div></div>
             <div class="rule__row"><div class="rule__k">商品区</div><div class="rule__v"><span class="chip chip--mod">修改</span>PC 不另开商品页，商品区在本页最下面：页签列＋商品格。<br>1. 页签：ALL、Recommend、I Can Buy 固定在前，后接商品类别（2.2）；<br>每次切换页签都重新照后台排序值排列，Price 排序回预设。<br>2. ALL＝全部商品一个格子<span class="rev">（不含一番赏、盲盒）</span><i class="revd">11/25</i>；<br>Recommend＝后台勾推荐的商品（同 3.1 Recommend 区）；<br>I Can Buy、单一分类同 3.8。<br>3. 排序逻辑同 H5：预设照后台排序值，售完排最后；<br>「Price ⇕」钮点法同 3.8，每个页签全部商品一起排。<br>4. 商品卡同 3.8；<br>点卡 → PC 既有购买弹窗（3.9）。</div></div>
             <div class="rule__row"><div class="rule__k">未登录</div><div class="rule__v"><span class="rev">跟 H5 一样（3.10）；<br>差别只在商品区：PC 商品列表全展示在本页，未登录照样看得到。<br>点商品卡、「Buy now」照样开购买弹窗，弹窗里按「购买」才去既有登录；<br>I Can Buy 页签点了去既有登录。</span><i class="revd">11/25、11/26</i></div></div>
