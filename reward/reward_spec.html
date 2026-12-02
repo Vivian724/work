@@ -875,7 +875,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
 
           <div class="blk" data-view-of="list"><div class="blk__t">类别列表</div><div class="rule"><div class="rule__row"><div class="rule__k">列表</div><div class="rule__v"><span class="chip chip--new">新增</span>加四栏图示：日间／夜间 × 未选中／选中，有缩图，没有「-」。</div></div><div class="rule__row"><div class="rule__k">是否开启</div><div class="rule__v"><span class="chip chip--same">既有</span>开启才出现在前台 tab；全部关掉整排不显示。</div></div><div class="rule__row"><div class="rule__k">排序</div><div class="rule__v"><span class="chip chip--same">既有</span>大的在前，前台 tab 同顺序。</div></div><div class="rule__row"><div class="rule__k">删除</div><div class="rule__v"><span class="chip chip--mod">修改</span>开启中的置灰；先关「是否开启」才能删。<span class="chip chip--same">既有</span>删除后已勾这个类别的活动怎么处理，照既有。</div></div><div class="rule__row"><div class="rule__k">连动各活动页</div><div class="rule__v"><span class="chip chip--same">既有</span>各活动设定页的「活动类型／活动类别」勾选项就是这份清单，新增、改名、删除照既有连动。</div></div></div></div>
 
-          <div class="blk" data-view-of="pop"><div class="blk__t">编辑弹窗</div><div class="rule"><div class="rule__row"><div class="rule__k">图示</div><div class="rule__v"><span class="chip chip--new">新增</span>四个上传：日间／夜间 × 未选中／选中，都非必填。png、bmp、jpg、gif、webp；大小建议 2MB 内；48×48。没传的照 3.4 补。</div></div><div class="rule__row"><div class="rule__k">改名</div><div class="rule__v"><span class="chip chip--same">既有</span>勾了的活动跟着改。前台显示「＋」里的翻译。</div></div><div class="rule__row"><div class="rule__k">其余栏位</div><div class="rule__v"><span class="chip chip--same">既有</span>活动类型名称、排序、是否开启照线上。</div></div></div></div>
+          <div class="blk" data-view-of="pop"><div class="blk__t">编辑弹窗</div><div class="rule"><div class="rule__row"><div class="rule__k">图示</div><div class="rule__v"><span class="chip chip--new">新增</span>四个上传：日间／夜间 × 未选中／选中，都非必填。png、bmp、jpg、gif、webp；大小建议 2MB 内；48×48。没传时前台怎么显示见 3.4。<span class="chg">12/02 备注：类别本身没有图示（前台只有 ALL 有固定图示）。传了哪张，前台那个状态（日间／夜间 × 未选中／选中）才显示那张；没传就只显示名称，没有预设图示、四张也不互相代用。</span></div></div><div class="rule__row"><div class="rule__k">改名</div><div class="rule__v"><span class="chip chip--same">既有</span>勾了的活动跟着改。前台显示「＋」里的翻译。</div></div><div class="rule__row"><div class="rule__k">其余栏位</div><div class="rule__v"><span class="chip chip--same">既有</span>活动类型名称、排序、是否开启照线上。</div></div></div></div>
 
           <div class="blk" data-view-of="pop"><div class="blk__t">输入限制</div><div class="tbl-scroll"><table class="t"><thead><tr><th class="nw">栏位</th><th class="nw">必填</th><th>限制</th></tr></thead><tbody><tr><td class="nw">活动类型名称</td><td class="nw">是</td><td>照既有。</td></tr><tr><td class="nw">排序</td><td class="nw">是</td><td>照既有。</td></tr><tr><td class="nw">是否开启</td><td class="nw">—</td><td>开启／关闭，照既有。</td></tr><tr><td class="nw">日间图示 未选中／选中</td><td class="nw">否</td><td>png、bmp、jpg、gif、webp；大小建议 2MB 内；48×48。</td></tr><tr><td class="nw">夜间图示 未选中／选中</td><td class="nw">否</td><td>同上。</td></tr></tbody></table></div></div>
         </article>
@@ -962,10 +962,10 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
 
         <article class="panel" id="p-f4">
           <div class="panel__head"><span class="panel__num">3.4</span><h2 class="panel__title">前台 · 活动类别 tab</h2></div>
-          <p class="intro">小精选下方一排横向滑动的 tab：ALL 固定第一颗，后面是开启的类别。每颗＝图示＋名称。</p>
+          <p class="intro">小精选下方一排横向滑动的 tab：ALL 固定第一颗，后面是开启的类别。每颗＝名称，后台有传图示才加图示（ALL 固定有）。</p>
           <p class="pv">点一个看：<button type="button" class="pv__btn" data-view="day" data-pv='{"proto":"h5","theme":"day","anchor":".h5-cats"}'>日间</button><button type="button" class="pv__btn" data-view="night" data-pv='{"proto":"h5","theme":"night","anchor":".h5-cats"}'>夜间</button><button type="button" class="pv__btn" data-view="sel" data-pv='{"proto":"h5","cat":"正盈利活动","anchor":".h5-cats"}'>选中一个类别</button></p>
-          <div class="blk"><div class="blk__t">规则</div><div class="rule"><div class="rule__row"><div class="rule__k">哪些</div><div class="rule__v">「是否开启」的类别，按类别排序大的在前。全部关闭 → 整排不显示，列表显示全部。</div></div><div class="rule__row"><div class="rule__k">名称</div><div class="rule__v">会员语系的翻译；没有就显示类别名称。<span class="chg">11/30 调整：不换行也不截断，名称多长页签就多宽，没有「…」（以前端为主）。</span></div></div><div class="rule__row" data-view-of="day"><div class="rule__k">图示</div><div class="rule__v">日间用日间图示（未选中／选中两张）。ALL 图示固定，照设计稿。</div></div><div class="rule__row" data-view-of="night"><div class="rule__k">图示</div><div class="rule__v">夜间用夜间图示（未选中／选中两张）；没传用日间的。ALL 图示固定，照设计稿。</div></div><div class="rule__row" data-view-of="sel"><div class="rule__k">选中</div><div class="rule__v">预设 ALL。点一颗 → 它变选中态，列表只显示勾了它的活动；点 ALL 回全部。一次只选一颗。</div></div><div class="rule__row"><div class="rule__k">类别被关掉或删除</div><div class="rule__v">正选着它的会员何时回到 ALL，照既有逻辑。</div></div><div class="rule__row rule__row--plain"><div class="rule__v">进页从 ALL 开始。</div></div><div class="rule__row"><div class="rule__k">吸顶</div><div class="rule__v"><span class="chg">11/30 新增：页面往下滚，这排 tab 滚到顶就固定在顶部不再跟着走，列表在下面继续滚；往回滚就回原位。H5、PC 都一样。</span></div></div></div></div>
-          <div class="blk" data-view-of="day night"><div class="blk__t">图示没传时<span class="blk__hint">后台四张图：日间·未选中、日间·选中、夜间·未选中、夜间·选中</span></div><div class="rule"><div class="rule__row rule__row--plain"><div class="rule__v">选中没传就用未选中；夜间没传就用日间。<span class="chg">11/30 调整：四张都没传只显示名称，没有预设图示；有上传图示才显示（以前端为主）。</span></div></div></div></div>
+          <div class="blk"><div class="blk__t">规则</div><div class="rule"><div class="rule__row"><div class="rule__k">哪些</div><div class="rule__v">「是否开启」的类别，按类别排序大的在前。全部关闭 → 整排不显示，列表显示全部。</div></div><div class="rule__row"><div class="rule__k">名称</div><div class="rule__v">会员语系的翻译；没有就显示类别名称。<span class="chg">11/30 调整：不换行也不截断，名称多长页签就多宽，没有「…」（以前端为主）。</span></div></div><div class="rule__row" data-view-of="day"><div class="rule__k">图示</div><div class="rule__v">日间用日间图示（未选中／选中两张）。ALL 图示固定，照设计稿。</div></div><div class="rule__row" data-view-of="night"><div class="rule__k">图示</div><div class="rule__v">夜间用夜间图示（未选中／选中两张）。ALL 图示固定，照设计稿。</div></div><div class="rule__row" data-view-of="sel"><div class="rule__k">选中</div><div class="rule__v">预设 ALL。点一颗 → 它变选中态，列表只显示勾了它的活动；点 ALL 回全部。一次只选一颗。</div></div><div class="rule__row"><div class="rule__k">类别被关掉或删除</div><div class="rule__v">正选着它的会员何时回到 ALL，照既有逻辑。</div></div><div class="rule__row rule__row--plain"><div class="rule__v">进页从 ALL 开始。</div></div><div class="rule__row"><div class="rule__k">吸顶</div><div class="rule__v"><span class="chg">11/30 新增：页面往下滚，这排 tab 滚到顶就固定在顶部不再跟着走，列表在下面继续滚；往回滚就回原位。H5、PC 都一样。</span></div></div></div></div>
+          <div class="blk" data-view-of="day night"><div class="blk__t">图示没传时<span class="blk__hint">后台四张图：日间·未选中、日间·选中、夜间·未选中、夜间·选中</span></div><div class="rule"><div class="rule__row rule__row--plain"><div class="rule__v"><span class="chg">12/02 调整：类别 tab 本身没有图示，只有 ALL 有固定图示。后台传了哪张，前台那个状态才显示那张；没传就只显示名称，没有预设图示、四张也不互相代用。例：只没传「日间·未选中」，日间未选中时这颗 tab 只有名称，点选它才出现「日间·选中」的图示（以前端为主）。</span></div></div></div></div>
         </article>
 
         <article class="panel" id="p-f5">
@@ -1593,7 +1593,7 @@ function i18nAll(name){ var o = {}; LANGS.forEach(function(l){ o[l] = name+'-'+L
 var cats = [
   {id:22, name:'正盈利活动', sort:200, created:'2024-05-07 00:14', on:true, i18n:i18nAll('正盈利活动'), iconDay:true, iconDayOn:true, iconNight:true, iconNightOn:true},   // 图示四张：日间／夜间 × 未选中(iconDay/iconNight)／选中(iconDayOn/iconNightOn)（11/05 她定加选中态；有上传＝true，没传照 3.4 的表退）
   {id:23, name:'负盈利活动', sort:180, created:'2024-05-07 00:15', on:true, i18n:i18nAll('负盈利活动'), iconDay:true, iconDayOn:false, iconNight:false, iconNightOn:false},
-  {id:24, name:'消费活动',   sort:160, created:'2024-05-07 00:14', on:true, i18n:i18nAll('消费活动')},
+  {id:24, name:'消费活动',   sort:160, created:'2024-05-07 00:14', on:true, i18n:i18nAll('消费活动'), iconDay:false, iconDayOn:true, iconNight:false, iconNightOn:false},   // 12/02 示意：只传日间·选中 → 前台日间未选中时没图示，点选才有
   {id:31, name:'新用户首充', sort:140, created:'2025-12-19 09:38', on:true, i18n:i18nAll('新用户首充')},
   {id:32, name:'每日首充',   sort:120, created:'2025-12-19 09:39', on:true, i18n:i18nAll('每日首充')},
   {id:25, name:'充值活动',   sort:1,   created:'2024-05-07 00:08', on:true, i18n:i18nAll('充值活动')}
@@ -2078,7 +2078,7 @@ function openCat(i){
     formItem('日间图示（未选中）:', false, '<div class="upload-line">'+fileBtn('data-cat-upload="day"')+catIconThumb(!!c.iconDay, 'day')+'<span class="el-form-item__tip" style="margin:0">图片格式：png、bmp、jpg、gif、webp；大小建议 2MB 内。</span>'+'</div>', 176-16)+
     formItem('日间图示（选中）:', false, '<div class="upload-line">'+fileBtn('data-cat-upload="dayOn"')+catIconThumb(!!c.iconDayOn, 'dayOn')+'<span class="el-form-item__tip" style="margin:0">图片格式：png、bmp、jpg、gif、webp；大小建议 2MB 内。</span>'+'</div>', 176-16)+
     formItem('夜间图示（未选中）:', false, '<div class="upload-line">'+fileBtn('data-cat-upload="night"')+catIconThumb(!!c.iconNight, 'night')+'<span class="el-form-item__tip" style="margin:0">图片格式：png、bmp、jpg、gif、webp；大小建议 2MB 内。</span>'+'</div>', 176-16)+
-    formItem('夜间图示（选中）:', false, '<div class="upload-line">'+fileBtn('data-cat-upload="nightOn"')+catIconThumb(!!c.iconNightOn, 'nightOn')+'<span class="el-form-item__tip" style="margin:0">图片格式：png、bmp、jpg、gif、webp；大小建议 2MB 内。</span>'+'</div><div class="el-form-item__tip el-form-item__tip--red">尺寸 48×48；没传的：选中用未选中、夜间用日间、都没传用预设图示</div>', 176-16)+'</div>'+   // 11/03 她定：类别可配小图示；11/04 分日／夜；11/05 她定再分选中／未选中
+    formItem('夜间图示（选中）:', false, '<div class="upload-line">'+fileBtn('data-cat-upload="nightOn"')+catIconThumb(!!c.iconNightOn, 'nightOn')+'<span class="el-form-item__tip" style="margin:0">图片格式：png、bmp、jpg、gif、webp；大小建议 2MB 内。</span>'+'</div><div class="el-form-item__tip el-form-item__tip--red">尺寸 48×48；哪张没传，前台那个状态就不显示图示</div>', 176-16)+'</div>'+   // 11/03 她定：类别可配小图示；11/04 分日／夜；11/05 她定再分选中／未选中
   '</form>';
   catIconTmp = {day:!!c.iconDay, dayOn:!!c.iconDayOn, night:!!c.iconNight, nightOn:!!c.iconNightOn};
   radioVals.catOn = c.on === false ? '0' : '1';
@@ -2296,12 +2296,12 @@ function tms(v){ return v && v !== '-' ? new Date(v.replace(' ', 'T')).getTime()
 var frontCat = '';   // 目前点选的活动类别 tab（空＝全部）
 var frontLogin = true;   // 原型切换：登录／未登录（未登录没有红点、没有可领）
 var frontDark = false;   // 原型切换：日间／夜间（11/04 她定：类别图示分日夜两张；夜间没传沿用日间，都没传不显示图示）
-/* 类别图示：日／夜 × 选中／未选中 四张，没传的：选中用未选中、夜间用日间、都没传不显示图示；ALL 的图示前端常驻、不吃后台 */
+/* 类别图示：日／夜 × 选中／未选中 四张；12/02 她定：没有预设图示、四张不互相代用，哪张没传那个状态就不显示图示；ALL 的图示前端常驻、不吃后台 */
 function catIconHtml(c, sel){
-  var order = frontDark ? (sel ? ['nightOn','dayOn','night','day'] : ['night','day']) : (sel ? ['dayOn','day'] : ['day']);
+  var order = frontDark ? (sel ? ['nightOn'] : ['night']) : (sel ? ['dayOn'] : ['day']);
   var key = {day:'iconDay', dayOn:'iconDayOn', night:'iconNight', nightOn:'iconNightOn'};
   for (var i = 0; i < order.length; i++) if (c[key[order[i]]]) return '<i class="h5-cat__ico'+(order[i].indexOf('night')===0 ? ' h5-cat__ico--n' : '')+(order[i].slice(-2)==='On' ? ' h5-cat__ico--on' : '')+'"></i>';
-  return '';   // 11/30 她定：四张都没传只显示名称，没有预设图示（以前端为主）
+  return '';   // 12/02 她定：那个状态没传就只显示名称，没有预设图示（以前端为主）
 }
 
 /* 卡片在奖励页看不看得到：照既有 showActivityByDate（后端盘点 2.3）
