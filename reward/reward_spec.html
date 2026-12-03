@@ -301,6 +301,7 @@ body{margin:0;font-family:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino San
 .pc-pick{flex:0 0 calc((100% - 48px) / 4);min-width:0;background:#EAF1FF;border-radius:12px;padding:10px 10px;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 2px 8px rgba(13,34,69,.06);}
 .pc-pick__img{width:56px;height:56px;border-radius:10px;background:radial-gradient(70% 70% at 50% 60%,var(--pk,#9CC3FF) 0%,#fff 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .pc-pick__img svg{width:32px;height:32px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));}
+.pc-pick{position:relative;} .pc-pick .h5-pick__dot{top:6px;right:6px;}
 .pc-pick--0{--pk:#7FA8FF;} .pc-pick--1{--pk:#FF9ED1;} .pc-pick--2{--pk:#FF8A8A;} .pc-pick--3{--pk:#FFD36B;}
 .pc-pick__t{min-width:0;} .pc-pick__name{font-size:16px;font-weight:700;color:#1F5BFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pc-pick__date{font-size:12px;color:#5B6B85;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px;}
@@ -315,6 +316,7 @@ body{margin:0;font-family:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino San
 .h5-pick::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 60%,var(--pk,#9CC3FF) 0%,transparent 100%);opacity:.55;}
 .h5-pick--0{--pk:#7FA8FF;} .h5-pick--1{--pk:#FF9ED1;} .h5-pick--2{--pk:#FF8A8A;} .h5-pick--3{--pk:#FFD36B;}
 .h5-pick svg{position:relative;width:46px;height:46px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));}
+.h5-pick__dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#F53F3F;z-index:1;}   /* 12/03 她定：小精选有可领显示红点（只有红点、没数字） */
 /* 活动类别 tab（活动类别）：药丸按钮；选中＝蓝底白字；All 固定格子图示；其余＝后台「图示」栏上传的小图，没上传吃预设日历图示（11/03 她定） */
 .h5-cats{display:flex;gap:10px;padding:0 10px 12px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;background:#F5F7FB;padding-top:8px;}   /* 11/30 她定：滚动时吸顶 */
 .h5-cats::-webkit-scrollbar{display:none;}
@@ -957,7 +959,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
         <article class="panel" id="p-f3">
           <div class="panel__head"><span class="panel__num">3.3</span><h2 class="panel__title">前台 · 小精选</h2></div>
           <p class="intro">大精选下方一排 4 格正方形，一格一个活动，图＝该活动的首页浮窗图：H5 用 H5 图、PC 用 PC 图。</p>
-          <div class="blk"><div class="blk__t">规则</div><div class="rule"><div class="rule__row"><div class="rule__k">显示哪些</div><div class="rule__v">2.1 列表小精选开启，且照 3.6 第一条会显示的活动。素材只看 H5 那条。</div></div><div class="rule__row"><div class="rule__k">顺序</div><div class="rule__v">奖励页排序数字越大越前面。</div></div><div class="rule__row"><div class="rule__k">数量</div><div class="rule__v">后台最多开 4 个（2.1）；不在显示期的不显示，有几个显示几个。<span class="chg">12/02 调整：1～3 个整排置中，格子大小不变；PC 版一样。</span>0 个整排不显示。</div></div><div class="rule__row"><div class="rule__k">点击</div><div class="rule__v">和活动卡一样，进该活动的既有活动详情页；在详情页点返回，回到奖励页。</div></div><div class="rule__row"><div class="rule__k">PC 版</div><div class="rule__v">图用 PC 首页浮窗图；图＋活动名称＋活动日期，各 1 行，超出「…」。</div></div></div></div>
+          <div class="blk"><div class="blk__t">规则</div><div class="rule"><div class="rule__row"><div class="rule__k">显示哪些</div><div class="rule__v">2.1 列表小精选开启，且照 3.6 第一条会显示的活动。素材只看 H5 那条。</div></div><div class="rule__row"><div class="rule__k">顺序</div><div class="rule__v">奖励页排序数字越大越前面。</div></div><div class="rule__row"><div class="rule__k">数量</div><div class="rule__v">后台最多开 4 个（2.1）；不在显示期的不显示，有几个显示几个。<span class="chg">12/02 调整：1～3 个整排置中，格子大小不变；PC 版一样。</span>0 个整排不显示。</div></div><div class="rule__row"><div class="rule__k">红点</div><div class="rule__v"><span class="chg">12/03 新增：这格的活动算得出可领（第 4 节有礼物钮的那些）且可领数大于 0，格子右上角显示红点，只有红点、没数字；0 或算不出不显示，未登录不显示。同一个活动同时在小精选和活动卡出现，底部 Rewards 角标只算 1 次，不重复加。位置、样式照设计稿。</span></div></div><div class="rule__row"><div class="rule__k">点击</div><div class="rule__v">和活动卡一样，进该活动的既有活动详情页；在详情页点返回，回到奖励页。</div></div><div class="rule__row"><div class="rule__k">PC 版</div><div class="rule__v">图用 PC 首页浮窗图；图＋活动名称＋活动日期，各 1 行，超出「…」。</div></div></div></div>
         </article>
 
         <article class="panel" id="p-f4">
@@ -972,20 +974,20 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           <div class="panel__head"><span class="panel__num">3.5</span><h2 class="panel__title">前台 · 活动卡</h2></div>
           <p class="intro">整张卡＝后台上传的奖励列表图；前台只叠标签、倒数、按钮。</p>
           <p class="pv">点一个看：<button type="button" class="pv__btn" data-view="in" data-pv='{"proto":"h5","login":true,"anchor":".h5-list"}'>已登录</button><button type="button" class="pv__btn" data-view="out" data-pv='{"proto":"h5","login":false,"anchor":".h5-list"}'>未登录</button></p>
-          <div class="blk"><div class="blk__t">规则</div><div class="rule"><div class="rule__row"><div class="rule__k">图</div><div class="rule__v">整张填满，不裁切；尺寸照设计稿。</div></div><div class="rule__row"><div class="rule__k">标签</div><div class="rule__v">左上角金色角标＝「设定标签」选的那个，按语系翻译；没选不显示；1 行最长 20 字。</div></div><div class="rule__row"><div class="rule__k">倒数</div><div class="rule__v"><span class="chip chip--mod">修改</span>右下、按钮上方。只有周期性活动显示，倒数到下次重置；哪些算周期性见 3.6。</div></div><div class="rule__row" data-view-of="in"><div class="rule__k">按钮</div><div class="rule__v">右下角，见下表。礼物钮带呼吸动效（放大缩小循环）。</div></div><div class="rule__row" data-view-of="out"><div class="rule__k">按钮</div><div class="rule__v">右下角，蓝底箭头。</div></div><div class="rule__row" data-view-of="in"><div class="rule__k">点击</div><div class="rule__v">点卡片或按钮 → 该活动的既有活动详情页，领取在详情页里做；在详情页点返回，回到奖励页。</div></div><div class="rule__row" data-view-of="out"><div class="rule__k">点击</div><div class="rule__v">照既有：进详情或要求登录。</div></div><div class="rule__row"><div class="rule__k">没有活动</div><div class="rule__v">「No promotions」。</div></div><div class="rule__row" data-view-of="in"><div class="rule__k">底部 Rewards 角标</div><div class="rule__v"><span class="chip chip--mod">修改</span>位置照既有。数字改成有礼物钮的卡片张数，一张算 1，3 张就是 3；原本是活动可领数加任务中心未领数，任务中心已不在此页，不再加。没有礼物钮的卡片就没有角标。</div></div><div class="rule__row" data-view-of="out"><div class="rule__k">底部 Rewards 角标</div><div class="rule__v">未登录没有角标。</div></div></div></div>
+          <div class="blk"><div class="blk__t">规则</div><div class="rule"><div class="rule__row"><div class="rule__k">图</div><div class="rule__v">整张填满，不裁切；尺寸照设计稿。</div></div><div class="rule__row"><div class="rule__k">标签</div><div class="rule__v">左上角金色角标＝「设定标签」选的那个，按语系翻译；没选不显示；1 行最长 20 字。</div></div><div class="rule__row"><div class="rule__k">倒数</div><div class="rule__v"><span class="chip chip--mod">修改</span>右下、按钮上方。只有周期性活动显示，倒数到下次重置；哪些算周期性见 3.6。<span class="chg">12/03 调整：倒数这期先不做，活动卡上不显示「Ends …」倒数；规则保留，之后开放再做。</span></div></div><div class="rule__row" data-view-of="in"><div class="rule__k">按钮</div><div class="rule__v">右下角，见下表。礼物钮带呼吸动效（放大缩小循环）。</div></div><div class="rule__row" data-view-of="out"><div class="rule__k">按钮</div><div class="rule__v">右下角，蓝底箭头。</div></div><div class="rule__row" data-view-of="in"><div class="rule__k">点击</div><div class="rule__v">点卡片或按钮 → 该活动的既有活动详情页，领取在详情页里做；在详情页点返回，回到奖励页。</div></div><div class="rule__row" data-view-of="out"><div class="rule__k">点击</div><div class="rule__v">照既有：进详情或要求登录。</div></div><div class="rule__row"><div class="rule__k">没有活动</div><div class="rule__v">「No promotions」。</div></div><div class="rule__row" data-view-of="in"><div class="rule__k">底部 Rewards 角标</div><div class="rule__v"><span class="chip chip--mod">修改</span>位置照既有。数字改成有礼物钮的卡片张数，一张算 1，3 张就是 3；原本是活动可领数加任务中心未领数，任务中心已不在此页，不再加。没有礼物钮的卡片就没有角标。<span class="chg">12/03 新增：一个活动只算 1 次；同一个活动同时在小精选（3.3）和活动卡出现，不重复加。</span></div></div><div class="rule__row" data-view-of="out"><div class="rule__k">底部 Rewards 角标</div><div class="rule__v">未登录没有角标。</div></div></div></div>
           <div class="blk" data-view-of="in"><div class="blk__t">按钮判断表</div><div class="tbl-scroll"><table class="t"><thead><tr><th class="nw">登录</th><th class="nw">可领数</th><th>按钮</th></tr></thead><tbody><tr><td class="nw">已登录</td><td class="nw">大于 0</td><td>金底礼物钮，呼吸动效（取代原本的红色数字）；底部 Rewards 角标这张算 1</td></tr><tr><td class="nw">已登录</td><td class="nw">0 或算不出</td><td>蓝底箭头</td></tr></tbody></table></div></div>
           <p class="lazy__one" data-view-of="in">哪些活动算得出可领，见第 4 节；算不出的显示箭头。</p>
         </article>
 
         <article class="panel" id="p-f6">
           <div class="panel__head"><span class="panel__num">3.6</span><h2 class="panel__title">前台 · 活动卡什么时候出现、怎么排、何时倒数</h2></div>
-          <p class="intro">三条规则，都照既有，只有倒数有改。小精选也用同一套「出不出现」的规则；大精选另外看 2.7「显不显示」的表。</p>
+          <p class="intro">三条规则，都照既有，只有倒数有改。小精选也用同一套「出不出现」的规则；大精选另外看 2.7「显不显示」的表。<span class="chg">12/03 调整：第三条「何时倒数」这期先不做，活动卡不显示倒数；规则保留，之后开放再做。</span></p>
 
           <div class="blk"><div class="blk__t">一、出不出现</div><div class="rule"><div class="rule__row"><div class="rule__k">活动状态关闭</div><div class="rule__v">不显示。</div></div><div class="rule__row"><div class="rule__k">有设显示时间</div><div class="rule__v">只看显示时间：在显示开始～显示结束之间才显示；只设一端，另一端不限。</div></div><div class="rule__row"><div class="rule__k">没设显示时间</div><div class="rule__v">看活动时间：在活动开始～活动结束之间才显示；都没设就一直显示。</div></div><div class="rule__row"><div class="rule__k">没传奖励列表图</div><div class="rule__v">不显示。</div></div><div class="rule__row rule__row--plain"><div class="rule__v"><span class="chg">12/02 调整：活动配置(新) 的「活动状态」＝活动列表那颗开启／关闭开关，和专项活动一样（原「＝步骤 2 的奖励页列表设置开关」）。奖励页列表设置另外算：活动开着但它关了，一样不进奖励页。</span></div></div></div></div>
 
           <div class="blk"><div class="blk__t">二、怎么排</div><div class="rule"><div class="rule__row"><div class="rule__k">已登录</div><div class="rule__v">有可领的排最前；其余按奖励页排序，数字越大越前面。</div></div><div class="rule__row"><div class="rule__k">未登录</div><div class="rule__v">只按奖励页排序。</div></div><div class="rule__row rule__row--plain"><div class="rule__v">已结束但还在显示期的，不特别往后排。</div></div></div></div>
 
-          <div class="blk"><div class="blk__t">三、何时倒数</div><div class="rule"><div class="rule__row"><div class="rule__k">谁有倒数</div><div class="rule__v"><span class="chip chip--mod">修改</span>只有周期性活动（后台有每日／每周／每月重置的）才显示倒数；只有活动起迄日期的不显示。</div></div><div class="rule__row"><div class="rule__k">倒数到哪</div><div class="rule__v">到本周期的重置时间，重置点照各模组既有；归零接着倒数下一周期。</div></div><div class="rule__row"><div class="rule__k">活动结束</div><div class="rule__v">过了活动结束时间就不倒数；显不显示照第一条。</div></div><div class="rule__row"><div class="rule__k">一句话</div><div class="rule__v">倒数的基准是活动里的周期（每日／每周的重置点），不是活动起迄时间；起迄时间只决定倒数什么时候开始、什么时候停。</div></div><div class="rule__row"><div class="rule__k">举例</div><div class="rule__v">周活动 10/30～12/31，每周一 00:00 重置。11/6（周四）显示的是倒到 11/10（周一）00:00 的剩余时间；归零后接着倒到 11/17；12/31 活动结束后不再倒数，不会倒到 1/5。</div></div><div class="rule__row"><div class="rule__k">样式</div><div class="rule__v">照设计稿；原型先用「Ends hh:mm:ss」示意。</div></div></div></div>
+          <div class="blk"><div class="blk__t">三、何时倒数</div><div class="rule"><div class="rule__row"><div class="rule__k">谁有倒数</div><div class="rule__v"><span class="chip chip--mod">修改</span>只有周期性活动（后台有每日／每周／每月重置的）才显示倒数；只有活动起迄日期的不显示。</div></div><div class="rule__row"><div class="rule__k">倒数到哪</div><div class="rule__v">到本周期的重置时间，重置点照各模组既有；归零接着倒数下一周期。</div></div><div class="rule__row"><div class="rule__k">活动结束</div><div class="rule__v">过了活动结束时间就不倒数；显不显示照第一条。</div></div><div class="rule__row"><div class="rule__k">一句话</div><div class="rule__v">倒数的基准是活动里的周期（每日／每周的重置点），不是活动起迄时间；起迄时间只决定倒数什么时候开始、什么时候停。</div></div><div class="rule__row"><div class="rule__k">举例</div><div class="rule__v">周活动 10/30～12/31，每周一 00:00 重置。11/6（周四）显示的是倒到 11/10（周一）00:00 的剩余时间；归零后接着倒到 11/17；12/31 活动结束后不再倒数，不会倒到 1/5。</div></div><div class="rule__row"><div class="rule__k">样式</div><div class="rule__v">照设计稿。</div></div></div></div>
           <div class="blk"><div class="blk__t">哪些算周期性<span class="blk__hint">照后台既有周期栏位推的，请开发复核（第 5 节）</span></div><div class="rule"><div class="rule__row"><div class="rule__k">有倒数</div><div class="rule__v">每日首充活动、每日存款活动、每日特别返水、消费活动（每日）、盈利活动（照发放周期）、Okbet排行榜（日榜、周榜）。</div></div><div class="rule__row"><div class="rule__k">不倒数</div><div class="rule__v">素材、充值活动、新用户首充活动、游戏挑战赛、预约活动、Okbet排行榜（自定义）。</div></div><div class="rule__row"><div class="rule__k">待确认</div><div class="rule__v">大奖池活动、vip返水加码活动、周卡活动、每日挑战活动。</div></div></div></div>
 
           <div class="blk"><div class="blk__t">加载中、没资料</div><div class="rule"><div class="rule__row rule__row--plain"><div class="rule__v">加载中、没网络、加载失败：照既有的显示和重试方式。</div></div><div class="rule__row rule__row--plain"><div class="rule__v">没有任何活动卡：活动类别 tab 照常，列表显示「No promotions」。大精选、小精选、活动类别 tab 没资料就整块不显示，下方往上补。</div></div></div></div>
@@ -1003,7 +1005,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <div class="rule__row"><div class="rule__k">顶部导航角标</div><div class="rule__v">顶部导航「Rewards」右上角数字角标＝有礼物钮的卡片张数，一张算 1（同 3.5 底部 Rewards 角标的算法）；0 张不显示，未登录不显示。</div></div>
             <div class="rule__row"><div class="rule__k">左侧边栏</div><div class="rule__v">照站内既有（英文版），可收合。PC 侧边栏「Rewards」这一列加红点，只有红点、没数字（数字在顶部导航的角标；H5 底部导航的角标才带数字）：数字角标大于 0 就显示，没有就不显示，未登录不显示。<span class="chg">11/30 调整：红点在整列的右上角（距上 1、距右 3），不是在 icon 右上；收合后只剩 icon，红点一样在这列的右上角（以前端为主）。</span></div></div>
             <div class="rule__row"><div class="rule__k">大精选</div><div class="rule__v">图用 PC 大精选图（2.7，必填）。<span class="chg">11/30 调整：PC 图改必填，不再有「没传 PC 图就不显示」。</span>显不显示、多块照排序往下排、关卡卡片、顺序、Claim All 都同 H5（3.2）。</div></div>
-            <div class="rule__row"><div class="rule__k">小精选</div><div class="rule__v">图用 PC 首页浮窗图；每格＝图＋活动名称＋活动日期（3.3）。</div></div>
+            <div class="rule__row"><div class="rule__k">小精选</div><div class="rule__v">图用 PC 首页浮窗图；每格＝图＋活动名称＋活动日期（3.3）。<span class="chg">12/03 新增：有可领的格子右上角红点，同 3.3；顶部导航「Rewards」数字角标一个活动只算 1 次，小精选和活动卡重复的不重复加。</span></div></div>
             <div class="rule__row"><div class="rule__k">活动卡</div><div class="rule__v">两栏；图用 PC 奖励列表图；叠的标签、倒数、按钮同 3.5。</div></div>
             <div class="rule__row"><div class="rule__k">底部</div><div class="rule__v">没有底部导航；可领提示改在顶部导航「Rewards」的数字角标和左侧边栏「Rewards」那一列右上的红点（没数字）。</div></div>
             <div class="rule__row"><div class="rule__k">其余</div><div class="rule__v">活动类别 tab、出不出现、排序、倒数、未登录差别都同 3.4～3.6。<span class="chg">11/30 新增：类别 tab 滚动时吸顶，同 3.4。</span></div></div>
@@ -1025,7 +1027,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
         <article class="panel" id="p-todo">
           <div class="panel__head"><span class="panel__num">5</span><h2 class="panel__title">待确认事项</h2></div>
           <p class="intro">已定的：图片尺寸、夜间配色照设计稿；标签清单见 2.4；现有活动图重出；礼物钮见第 4 节；前台英文以规格书为准。还没定的一项。</p>
-          <div class="blk"><div class="blk__t">还没定</div><div class="rule"><div class="rule__row"><div class="rule__k">倒数周期（开发）</div><div class="rule__v">3.6「哪些算周期性」是推的，请逐一复核；大奖池活动、vip返水加码活动、周卡活动、每日挑战活动尤其要回。</div></div></div></div>
+          <div class="blk"><div class="blk__t">还没定</div><div class="rule"><div class="rule__row"><div class="rule__k">倒数周期（开发）</div><div class="rule__v">3.6「哪些算周期性」是推的，请逐一复核；大奖池活动、vip返水加码活动、周卡活动、每日挑战活动尤其要回。<span class="chg">12/03 备注：倒数这期先不做，这项等之后开放再回。</span></div></div></div></div>
         </article>
 
       </main>
@@ -1543,7 +1545,7 @@ var items = [
   {id:3,  src:'每日特别返水', lang:'-',  def:'-',  title:'每日特别返水',         sub:'',                        start:'2026-01-01 00:00:00', end:'2026-10-19 23:59:59', showEnd:'2027-05-31 00:00:00', on:true,  sort:9998,  feat:false, pending:true, pendingN:2},   // 11/03 示范：结束日＝原型「今天」，前台第一张卡显示 Ends 倒数,
   {id:16, src:'素材', dev:'PC', lang:'英语', def:'否', title:'每日返水加码活动',     sub:'Daily Rebate',            end:'-',                  showEnd:'-',                  on:true,  sort:9999,  feat:false},
   {id:20, src:'大奖池',     lang:'-',    def:'-',  title:'Gold Draw dev',        sub:'',                        start:'2026-05-03 00:00:00', end:'2026-12-28 15:59:59', showEnd:'2026-12-28 15:59:59', on:true,  sort:9997,  feat:false, pick:true, fsort:3},
-  {id:4,  src:'游戏挑战赛', lang:'-',    def:'-',  title:'Game Challenge',       sub:'',                        start:'2026-09-01 00:00:00', end:'2026-10-31 00:00:00', showEnd:'2026-10-31 00:00:00', on:true,  sort:999,   feat:true, pick:true, fsort:2},
+  {id:4,  src:'游戏挑战赛', lang:'-',    def:'-',  title:'Game Challenge',       sub:'',                        start:'2026-09-01 00:00:00', end:'2026-10-31 00:00:00', showEnd:'2026-10-31 00:00:00', on:true,  sort:999,   feat:true, pick:true, fsort:2, pending:true},   // 12/03 示意：小精选里有可领 → 格子红点；角标只算这活动 1 次
   {id:5,  src:'VIP返水加码', lang:'-',   def:'-',  title:'vip返水加码',          sub:'',                        end:'-',                  showEnd:'-',                  on:true,  sort:88,    feat:false, noFloatImg:true},   // 示范：有首页浮窗设置但还没传图 → 列表小精选开关反灰
   {id:6,  src:'充值活动',   lang:'-',    def:'-',  title:'Deposit Activity',     sub:'',                        start:'2025-10-17 00:00:00', end:'2028-01-01 00:00:00', showEnd:'-',                  on:true,  sort:8,     feat:false, auto:true},
   {id:7,  src:'负盈利活动', lang:'-',    def:'-',  title:'负盈利-手动领-自动到', sub:'负盈利活动-内容标题文字', start:'2026-10-01 00:00:00', end:'2027-10-30 23:59:59', showEnd:'-',                  on:true,  sort:1,     feat:false, pending:true},
@@ -2318,7 +2320,9 @@ function pad(x){ return (x < 10 ? '0' : '') + x; }
 /* 色带只有一种：活动结束当天（最后一天，00:00 起）挂玫红「Ends in」倒数；已结束／永久／还没到最后一天都不挂（10/29 她定，取代原本「剩 ≤24h」）
    2.3.4 的「Claim within 领取截止倒数」「Activity Ended」色带 10/21 她定先不做（要各来源回领取截止，逻辑复杂）；
    有可领只靠既有可领数：按钮变礼物图示＋排最前 */
+var SHOW_CD = false;   // 12/03 她定：倒数这期先不做，活动卡不显示「Ends …」；规则和程式保留，之后开放改 true
 function badgeOf(it){
+  if (!SHOW_CD) return null;
   /* 11/05 她定：只有周期性活动（每日／每周／每月重置）倒数到下次重置；日期区间活动不倒数。cycle 照各来源的既有周期设定（CYCLE_OF） */
   var e = tms(it.end), n = nowMs();
   if (e && e <= n) return null;   // 活动本身已结束：不倒数
@@ -2379,7 +2383,7 @@ function heroCards(act, hr){
 function renderFront(){
   var box = document.getElementById('h5'); if (!box) return;
   var vis = items.filter(function(x){ return onDev(x, 'H5'); }).filter(visibleNow).sort(function(a,b){ return ((frontLogin&&b.pending)?1:0) - ((frontLogin&&a.pending)?1:0) || b.sort - a.sort; });   // 照既有：可领最前，其余照奖励页排序；已结束的不特别往后排
-  var giftCount = frontLogin ? vis.filter(function(x){ return x.pending; }).length : 0;   // 11/05 她定：底部 Rewards 角标＝有礼物钮的卡片张数，一张算 1
+  var giftCount = frontLogin ? vis.filter(function(x){ return x.pending; }).length : 0;   // 11/05 她定：底部 Rewards 角标＝有礼物钮的卡片张数，一张算 1；12/03 她定：一个活动只算 1 次，小精选里重复出现的不再加（vis 一个活动一笔，天然去重）
   var catsOn = cats.filter(function(c){ return c.on; }).sort(function(a,b){ return b.sort - a.sort; });   // 活动类别 tab＝「是否开启」的类别；全关就整排不显示
   if (frontCat && !catsOn.some(function(c){ return c.name === frontCat; })) frontCat = '';   // 选中的类别被关掉／改名：回到 All
   var list = vis.filter(function(x){ return !frontCat || itemCats(x).indexOf(frontCat) > -1; });
@@ -2395,7 +2399,7 @@ function renderFront(){
     h += '<div class="h5-hero" data-front-hero="'+hr.id+'"><div class="h5-hero__bn" data-front-open="'+hero.id+'" title="'+esc(hero.title)+'">'+[[22,40],[58,120],[300,60],[318,120],[200,30],[140,70]].map(function(c){ return '<i class="h5-hero__coin" style="left:'+c[0]+'px;top:'+c[1]+'px"></i>'; }).join('')+'</div>'+heroCards(hero, hr)+'</div>'; });
   // 奖励页小精选：2.1 列表开了「小精选」的（最多 4 个），一格一个、显示其首页浮窗图（H5 图片），照奖励页排序；一个都没有整排不出
   var picks = pickList('H5');
-  if (picks.length) h += '<div class="h5-picks">'+picks.map(function(it, i){ return '<div class="h5-pick h5-pick--'+(i%4)+'" data-front-open="'+it.id+'" title="'+esc(it.title)+'">'+ICO.pick[i%4]+'</div>'; }).join('')+'</div>';
+  if (picks.length) h += '<div class="h5-picks">'+picks.map(function(it, i){ return '<div class="h5-pick h5-pick--'+(i%4)+'" data-front-open="'+it.id+'" title="'+esc(it.title)+'">'+ICO.pick[i%4]+(frontLogin && it.pending ? '<i class="h5-pick__dot"></i>' : '')+'</div>'; }).join('')+'</div>';
   // 活动类别 tab：药丸按钮，All 在最前（固定格子图示），其余＝后台开启的类别：有上传「图示」用上传的，没有吃预设日历图示
   if (catsOn.length) h += '<div class="h5-cats"><div class="h5-cat'+(!frontCat?' is-on':'')+'" data-front-cat="">'+ICO.grid+'<div class="h5-cat__name">ALL</div></div>'+catsOn.map(function(c){ return '<div class="h5-cat'+(frontCat===c.name?' is-on':'')+'" data-front-cat="'+esc(c.name)+'">'+catIconHtml(c, frontCat===c.name)+'<div class="h5-cat__name">'+esc(langName(c))+'</div></div>'; }).join('')+'</div>';
   // 活动卡＝整张奖励列表图，叠 标签／Ends 倒数／右下按钮。整张卡、按钮都进详情页（既有逻辑：列表只是入口，领取在详情页）
@@ -2427,7 +2431,7 @@ function renderPC(){
     h += '<div class="pc-hero" data-front-hero="'+hr.id+'"><div class="h5-hero__bn" data-front-open="'+hero.id+'" title="'+esc(hero.title)+'">'+[[60,50],[180,120],[520,70],[900,100],[1050,60],[700,160]].map(function(c){ return '<i class="h5-hero__coin" style="left:'+c[0]+'px;top:'+c[1]+'px"></i>'; }).join('')+
       '</div>'+heroCards(hero, hr)+'</div>'; });   // 11/06 她定：PC 跟 H5 统一，关卡卡片直接外显
   var picks = pickList('PC');
-  if (picks.length) h += '<div class="pc-picks">'+picks.map(function(it, i){ return '<div class="pc-pick pc-pick--'+(i%4)+'" data-front-open="'+it.id+'"><div class="pc-pick__img">'+ICO.pick[i%4]+'</div><div class="pc-pick__t"><div class="pc-pick__name">'+esc(it.title)+'</div><div class="pc-pick__date">'+esc(pcDate(it))+'</div></div></div>'; }).join('')+'</div>';
+  if (picks.length) h += '<div class="pc-picks">'+picks.map(function(it, i){ return '<div class="pc-pick pc-pick--'+(i%4)+'" data-front-open="'+it.id+'">'+(frontLogin && it.pending ? '<i class="h5-pick__dot"></i>' : '')+'<div class="pc-pick__img">'+ICO.pick[i%4]+'</div><div class="pc-pick__t"><div class="pc-pick__name">'+esc(it.title)+'</div><div class="pc-pick__date">'+esc(pcDate(it))+'</div></div></div>'; }).join('')+'</div>';
   h += '<div class="pc-body">';
   if (catsOn.length) h += '<div class="pc-cats"><div class="h5-cat'+(!frontCat?' is-on':'')+'" data-front-cat="">'+ICO.grid+'<div class="h5-cat__name">ALL</div></div>'+catsOn.map(function(c){ return '<div class="h5-cat'+(frontCat===c.name?' is-on':'')+'" data-front-cat="'+esc(c.name)+'">'+catIconHtml(c, frontCat===c.name)+'<div class="h5-cat__name">'+esc(langName(c))+'</div></div>'; }).join('')+'</div>';
   h += '<div class="pc-list">'+(list.length ? list.map(function(it, i){
