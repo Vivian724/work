@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Bag（原 My Voucher）规格书</title>
+<!-- 后台示意用 Element UI 的样式，跟线上后台同一套 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/element-ui@2.15.14/lib/theme-chalk/index.css">
+
+<style>
+/* ==========================================================================
+   原型样式（前台 H5 ＋ 后台）。规格书模式下整块隐藏，由左栏用 ?proto=1 载入
+   ========================================================================== */
+
+/* === 设计变数（前台 H5） === */
+:root{
+  --h5-blue: #1a5fe8;        /* 按钮蓝、选中页签 */
+  --h5-red: #f5364a;         /* 日期红字、面额红字 */
+  --h5-red-bg: #ffe9ea;      /* 日期红字的淡底 */
+  --h5-text: #1c2a4a;        /* 主要文字 */
+  --h5-grey: #7a849c;        /* 次要文字 */
+  --h5-off: #9fabc9;         /* 置灰按钮 */
+  --h5-bg: #eeeff1;          /* 页面底色 */
+  --h5-card: #f8f8f9;        /* 卡片底色 */
+  --mark-new: #F56C6C;       /* 后台「新增」红框 */
+  --mark-mod: #E6A23C;       /* 后台「修改」橘框 */
+}
+
+html:not(.spec-mode) body{ margin:0; padding:16px; background:#e9ecf1; font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+
+/* === 单独开原型时上方的切换条（规格书左栏里不显示） === */
+.demo-bar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 16px; font-size:15px; }
+.demo-bar__t{ color:#606266; font-weight:600; }
+.demo-bar button{ padding:6px 14px; border:1px solid #c0c4cc; border-radius:4px; background:#fff; font:inherit; cursor:pointer; }
+.demo-bar button.on{ background:#3b7cf6; border-color:#3b7cf6; color:#fff; }
+
+.scr{ display:none; }
+.scr.is-on{ display:block; }
+
+/* === 手机外框 === */
+.phone{ position:relative; width:390px; max-width:100%; height:760px; max-height:calc(100vh - 32px); margin:0 auto; background:var(--h5-bg); border-radius:14px; overflow:hidden; box-shadow:0 2px 14px rgba(0,0,0,.16); display:flex; flex-direction:column; font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif; color:var(--h5-text); }
+.phone button{ font-family:inherit; cursor:pointer; }
+
+/* === 顶栏 === */
+.h5-top{ display:flex; align-items:center; justify-content:space-between; height:48px; padding:0 14px; background:#fff; flex:none; }
+.h5-top__back{ font-size:26px; line-height:1; color:var(--h5-text); background:none; border:0; padding:0 6px 4px 0; }
+.h5-top__title{ margin:0; font-size:17px; font-weight:600; }
+.h5-top__rules{ font-size:15px; color:var(--h5-blue); background:none; border:0; padding:0; }
+
+/* === 状态页签 === */
+.h5-tabs{ display:flex; justify-content:space-around; background:#fff; border-top:1px solid #f0f1f3; flex:none; }
+.h5-tabs__b{ flex:1; padding:10px 0 9px; font-size:13px; color:var(--h5-grey); background:none; border:0; border-bottom:2px solid transparent; white-space:nowrap; }
+.h5-tabs__b.is-on{ color:var(--h5-blue); font-weight:600; border-bottom-color:var(--h5-blue); }
+
+/* === 类型标签（新增） === */
+.h5-types{ display:flex; gap:8px; padding:10px 12px; overflow-x:auto; background:var(--h5-bg); flex:none; scrollbar-width:none; }
+.h5-types::-webkit-scrollbar{ display:none; }
+.h5-types__b{ flex:none; padding:6px 14px; font-size:13px; color:var(--h5-text); background:#fff; border:1px solid #dfe3ec; border-radius:8px; white-space:nowrap; }
+.h5-types__b.is-on{ background:var(--h5-blue); border-color:var(--h5-blue); color:#fff; font-weight:600; }
+
+/* === 列表 === */
+.h5-list{ flex:1; min-height:0; overflow-y:auto; padding:2px 12px 16px; }
+.h5-empty{ padding:90px 0; text-align:center; color:#a6adbd; font-size:13px; }
+.h5-empty__ico{ font-size:54px; opacity:.5; }
+
+/* === 道具卡片 === */
+.card{ display:flex; gap:8px; align-items:stretch; margin:0 0 10px; padding:12px 10px; background:var(--h5-card); border-radius:10px; cursor:pointer; }
+.card__img{ flex:none; }
+.card__body{ flex:1; min-width:0; }
+.card__top{ display:flex; align-items:center; gap:6px; margin-bottom:3px; }
+.card__link{ display:inline-block; margin-top:5px; padding:0; font-size:13px; color:var(--h5-blue); background:none; border:0; }
+.card__name{ flex:0 1 auto; min-width:0; font-size:15px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card__sub{ font-size:12px; color:var(--h5-grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card__line{ display:table; margin-top:2px; padding:0 2px; font-size:12px; line-height:1.5; white-space:nowrap; letter-spacing:-.2px; color:var(--h5-red); background:var(--h5-red-bg); }
+.card__side{ flex:none; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:5px; min-width:74px; }
+.card__val{ font-size:18px; font-weight:700; color:var(--h5-red); line-height:1.1; }
+.card__cat{ font-size:12px; color:#9aa5c0; text-align:center; line-height:1.2; }
+.btn{ width:100%; padding:7px 0; font-size:13px; font-weight:600; color:#fff; background:var(--h5-blue); border:0; border-radius:6px; white-space:nowrap; }
+.btn--off{ background:var(--h5-off); cursor:default; }
+.btn--lg{ padding:11px 0; font-size:16px; border-radius:8px; }
+
+/* 类型小标（新增）：跟上方筛选标签同名 */
+.ttag{ flex:none; padding:1px 7px; font-size:12px; line-height:1.5; border-radius:10px; white-space:nowrap; background:#e3edff; color:#2f5bb7; }
+.ttag--bet{ background:#e3edff; color:#2f5bb7; }
+.ttag--dep{ background:#ffe6e6; color:#c8323f; }
+.ttag--loss{ background:#efe6ff; color:#6b3fc4; }
+.ttag--win{ background:#fff0d9; color:#a15c00; }
+
+/* 券图：线上是图片，这里用色块示意 */
+.art{ position:relative; width:66px; }
+.art__pic{ display:flex; align-items:center; justify-content:center; width:66px; height:58px; border-radius:8px 8px 0 0; color:#fff; font-size:13px; font-weight:800; line-height:1.05; text-align:center; letter-spacing:.5px; }
+.art__firm{ display:block; padding:1px 2px; border-radius:0 0 8px 8px; font-size:12px; color:#fff; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.art__x{ position:absolute; top:-4px; right:-4px; padding:0 5px; border-radius:4px; background:#7a4ff0; color:#fff; font-size:12px; font-weight:600; }
+.art--spin .art__pic{ background:linear-gradient(160deg,#ffb04a,#f26a1b); } .art--spin .art__firm{ background:#f47f1f; }
+.art--bet .art__pic{ background:linear-gradient(160deg,#d68cff,#8a3df0); }  .art--bet .art__firm{ background:#8a3df0; }
+.art--feat .art__pic{ background:linear-gradient(160deg,#7fd4ff,#2f8df0); } .art--feat .art__firm{ background:#2f9df0; }
+.art--sport .art__pic{ background:linear-gradient(160deg,#ffd257,#f59a1b); border-radius:8px; height:66px; }
+
+/* === 道具详情：底部弹层（新增） === */
+.mask{ position:absolute; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-end; z-index:5; }
+.mask.is-open{ display:flex; }
+.sheet{ position:relative; width:100%; max-height:88%; overflow-y:auto; padding:8px 14px 18px; background:#fff; border-radius:16px 16px 0 0; }
+.sheet__bar{ width:44px; height:4px; margin:2px auto 10px; border-radius:2px; background:#d5d9e2; }
+.sheet__x{ position:absolute; top:12px; right:12px; width:30px; height:30px; font-size:24px; line-height:1; color:var(--h5-text); background:none; border:0; }
+.sheet__head{ display:flex; gap:12px; align-items:center; margin:6px 30px 12px 0; }
+.sheet__name{ font-size:16px; font-weight:600; line-height:1.3; margin-bottom:4px; }
+.sheet__h{ margin:16px 0 8px; font-size:15px; font-weight:600; }
+.dl{ margin:0; border:1px solid #e6e9f0; border-radius:10px; }
+.dl__row{ display:flex; gap:10px; padding:9px 12px; border-top:1px solid #eef0f4; font-size:13px; line-height:1.5; }
+.dl__row:first-child{ border-top:0; }
+.dl__k{ flex:0 0 44%; color:var(--h5-grey); margin:0; }
+.dl__v{ flex:1; margin:0; color:var(--h5-text); overflow-wrap:anywhere; }
+.pill{ display:inline-block; padding:0 10px; border-radius:10px; font-size:13px; background:#e2f6e7; color:#1f8a3d; }
+.pill--grey{ background:#eceef2; color:#6b7385; }
+.terms{ border:1px solid #e6e9f0; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.6; color:#4a546b; }
+.terms__t{ margin:0 0 4px; font-size:15px; font-weight:600; color:var(--h5-text); }
+.terms p{ margin:0; }
+
+/* === 后台示意 === */
+.adm{ max-width:1180px; margin:0 auto; padding:16px 20px 28px; background:#fff; border-radius:6px; font-size:14px; color:#606266; }
+.adm__crumb{ margin:0 0 12px; color:#303133; }
+.adm__bar{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:14px 0; }
+.adm__sel{ width:180px; }
+.adm__inp{ width:220px; }
+.adm .el-table{ border:1px solid #ebeef5; }
+.adm .el-table th, .adm .el-table td{ text-align:center; padding:12px 0; overflow:visible; }
+.adm .el-table .cell{ white-space:nowrap; overflow:visible; }
+.adm__link{ color:#409EFF; cursor:pointer; margin:0 4px; }
+.adm__sort{ width:110px; }
+.adm__foot{ margin-top:16px; text-align:center; }
+/* 本次改动的标示：新增＝红框，修改＝橘框 */
+.mk{ position:relative; outline:2px solid var(--mark-new); outline-offset:3px; border-radius:3px; }
+.mk::before{ content:'新增'; position:absolute; top:-12px; left:-3px; padding:0 6px; font-size:12px; line-height:18px; color:#fff; background:var(--mark-new); border-radius:3px; z-index:3; white-space:nowrap; }
+.mk--mod{ outline-color:var(--mark-mod); }
+.mk--mod::before{ content:'修改'; background:var(--mark-mod); }
+.mk--inline{ display:inline-block; padding:0 6px; line-height:22px; }
+.mk--inline::before{ top:-19px; }
+.adm__newbox{ margin-top:22px; padding:12px; }
+</style>
+
+<style>
+/* ==========================================================================
+   规格书样式（全部挂在 html.spec-mode／#specShell 底下，不影响原型）。样式沿用 reward/reward_spec.html
+   ========================================================================== */
+/* ==========================================================================
+   规格书样式（全部挂在 html.spec-mode／#specShell 底下，不影响原型）
+   ========================================================================== */
+/* ==========================================================================
+   Design Token
+   ========================================================================== */
+html.spec-mode{
+  --c-primary:      #3b7cf6;
+  --c-primary-dark: #2f6ae0;
+  --c-primary-soft: #ecf3ff;
+  --c-bg:           #f2f4f7;
+  --c-surface:      #ffffff;
+  --c-border:       #dcdfe6;
+  --c-border-light: #ebeef5;
+  --c-text:         #303133;
+  --c-text-2:       #606266;
+  --c-text-3:       #909399;
+  --c-danger:       #d84b4b;
+  --c-warning:      #b3730c;
+  --c-warning-bg:   #fdf6ec;
+  --c-success:      #3e8e41;
+  --c-success-bg:   #f0f9eb;
+
+  --tag-new-bg:    #e7f6ec;  --tag-new-text:    #256b34;
+  --tag-change-bg: #fdf2e3;  --tag-change-text: #8a5a08;
+  --tag-same-bg:   #eef0f3;  --tag-same-text:   #5c6068;
+  --tag-diff-bg:   #eaf1fe;  --tag-diff-text:   #2f5bb7;
+  --tag-none-bg:   #f4eef0;  --tag-none-text:   #8a4a58;
+
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px;
+  --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+
+  --radius: 4px;  --radius-lg: 8px;
+
+  /* 以 root 18px 换算。这份文件会被长时间阅读，字不能小 */
+  --fs-xs:   0.889rem;   /* 16px —— 标签、补充说明（11/04 她说整份字要再大，注记不小于 16） */
+  --fs-sm:   0.944rem;   /* 17px —— 表格内文 */
+  --fs-base: 1rem;       /* 18px —— 正文 */
+  --fs-md:   1.111rem;   /* 20px —— 小节标题 */
+  --fs-lg:   1.278rem;   /* 23px */
+  --fs-xl:   1.5rem;     /* 27px —— 章标题 */
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+html.spec-mode{ font-size: 18px; height: 100%; }
+#specShell *{ box-sizing: border-box; }
+html.spec-mode body{
+  margin: 0; height: 100%;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+}
+#specShell h1, #specShell h2, #specShell h3, #specShell h4{ margin: 0; font-weight: 600; }
+#specShell :focus-visible{ outline: 2px solid var(--c-primary); outline-offset: 2px; }
+#specShell code{
+  background: #eef1f5; padding: 1px 5px; border-radius: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em;
+}
+#specShell pre{
+  background: #f6f8fa; padding: var(--sp-3); border-radius: var(--radius-lg);
+  overflow-x: auto; font-size: var(--fs-sm); margin: 0 0 var(--sp-4);
+}
+
+/* ==========================================================================
+   两栏版面
+   ========================================================================== */
+#specShell{ display: flex; height: 100vh; overflow: hidden; }
+#specShell .pane{ display: flex; flex-direction: column; min-width: 0; }
+#specShell{ --proto-w: 58%; }   /* 左栏宽：拖分隔条会改这个值 */
+#specShell .pane--proto{ flex: 0 0 var(--proto-w); min-width: 360px; max-width: calc(100% - 420px); background: var(--c-bg); }
+#specShell .pane--spec{ flex: 1 1 auto; min-width: 420px; background: var(--c-surface); }
+#specShell .splitter{ flex: 0 0 7px; cursor: col-resize; background: var(--c-border); position: relative; z-index: 2; }
+#specShell .splitter::after{ content:''; position:absolute; left:2px; top:50%; width:3px; height:36px; margin-top:-18px; border-radius:2px; background:#b8bfca; }
+#specShell .splitter:hover, #specShell.is-dragging .splitter{ background: var(--c-primary); }
+#specShell.is-dragging{ cursor: col-resize; user-select: none; }
+#specShell.is-dragging iframe{ pointer-events: none; }   /* 拖的时候滑鼠进 iframe 事件会被吃掉 */
+#specShell .spec-rail{ display:none; flex: 0 0 44px; background:#2b2f38; align-items:flex-start; justify-content:center; padding-top: var(--sp-3); }
+#specShell .spec-rail__btn{ writing-mode: vertical-rl; padding: var(--sp-3) 4px; background:#3a3f4a; border:0; border-radius: var(--radius); color:#e8eaed; font: inherit; font-size: var(--fs-sm); letter-spacing: .1em; cursor:pointer; }
+#specShell .spec-rail__btn:hover{ background:#474d5a; }
+#specShell.is-wide .pane--proto{ flex: 1 1 auto; max-width:none; }
+#specShell.is-wide .pane--spec, #specShell.is-wide .splitter{ display:none; }
+#specShell.is-wide .spec-rail{ display:flex; }
+#specShell .pane-bar__btn--wide{ background: var(--c-primary); }
+#specShell .pane-bar__btn--wide:hover{ background: #2a66d8; }
+
+#specShell .pane-bar{
+  display: flex; align-items: center; gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: #2b2f38; color: #e8eaed;
+  font-size: var(--fs-sm);
+  flex: 0 0 auto;
+}
+#specShell .pane-bar__title{ font-weight: 600; white-space: nowrap; }
+#specShell .pane-bar__hint{ color: #a9aeb8; font-size: var(--fs-xs); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#specShell .pane-bar__spacer{ flex: 1 1 auto; }
+#specShell .pane-bar__btn{
+  padding: 2px var(--sp-3);
+  background: #3a3f4a; border: 1px solid transparent; border-radius: var(--radius);
+  color: #e8eaed; font: inherit; font-size: var(--fs-xs);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+#specShell .pane-bar__btn:hover{ background: #474d5a; }
+#specShell .pane-bar__check{ display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-xs); cursor: pointer; white-space: nowrap; }
+
+/* 后台／前台切换：两颗并排的小钮，选中的那颗填主色 */
+#specShell .side-switch{ display: inline-flex; border: 1px solid #4a505c; border-radius: var(--radius); overflow: hidden; flex: none; }
+#specShell .side-switch__btn{
+  padding: 2px var(--sp-3); border: 0; background: #3a3f4a;
+  color: #c7ccd4; font: inherit; font-size: var(--fs-xs); cursor: pointer; white-space: nowrap;
+}
+#specShell .side-switch__btn + .side-switch__btn{ border-left: 1px solid #4a505c; }
+#specShell .side-switch__btn:hover{ background: #474d5a; }
+#specShell .side-switch__btn[aria-pressed="true"]{ background: var(--c-primary); color: #fff; font-weight: 600; }
+#specShell .pane-bar__check input{ margin: 0; accent-color: var(--c-primary); }
+
+#specShell .proto-box{ position: relative; flex: 1 1 auto; min-height: 0; }
+#specShell .proto-box iframe{ width: 100%; height: 100%; border: 0; display: block; background: var(--c-bg); }
+#specShell .proto-fallback{
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-3);
+  padding: var(--sp-5); background: var(--c-surface); text-align: center;
+  color: var(--c-text-2); font-size: var(--fs-base);
+}
+#specShell .proto-fallback.hidden{ display: none; }
+
+/* ==========================================================================
+   规格栏：导览 + 内文
+   ========================================================================== */
+#specShell .spec-inner{ display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+
+/* 目录放在内文上方（11/04 她：分类放上方，规格书宽一点）
+   第一列＝大章页签（蓝字＋底线），第二列＝该章的小节圆片；点大章跳该章第一节。 */
+#specShell .spec-nav{
+  flex: 0 0 auto; padding: 0 var(--sp-5);
+  background: #fff; border-bottom: 1px solid var(--c-border-light);
+}
+#specShell .spec-nav__chs{ display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); overflow-x: auto; scrollbar-width: none; }   /* 11/24：页签变 7 个，放不下就换行，不然最后一个会被挤到画面外 */
+#specShell .spec-nav__ch{
+  display: inline-flex; align-items: baseline; gap: 6px;
+  padding: var(--sp-3) 2px var(--sp-2);
+  background: none; border: 0; border-bottom: 3px solid transparent;
+  font: inherit; font-size: var(--fs-base); font-weight: 600; color: var(--c-text-2);
+  cursor: pointer; white-space: nowrap;
+}
+#specShell .spec-nav__ch:hover{ color: var(--c-primary); }
+#specShell .spec-nav__ch[aria-current="true"]{ color: var(--c-primary); border-bottom-color: var(--c-primary); }
+#specShell .spec-nav__subs{ display: none; flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-2) 0 var(--sp-3); }
+#specShell .spec-nav__subs.is-on{ display: flex; }
+#specShell .spec-nav__item{
+  display: inline-flex; align-items: baseline; gap: 6px;
+  padding: 3px 12px; border: 1px solid var(--c-border-light); border-radius: 999px;
+  background: #f6f8fb; font: inherit; font-size: var(--fs-sm); color: var(--c-text-2);
+  cursor: pointer; white-space: nowrap;
+}
+#specShell .spec-nav__item:hover{ border-color: var(--c-primary); color: var(--c-primary); }
+#specShell .spec-nav__item[aria-current="true"]{ background: var(--c-primary); border-color: var(--c-primary); color: #fff; font-weight: 600; }
+#specShell .spec-nav__n{ font-weight: 600; font-variant-numeric: tabular-nums; opacity: .75; }
+#specShell .spec-nav__item[aria-current="true"] .spec-nav__n{ opacity: .9; }
+
+#specShell .spec-scroll{
+  flex: 1 1 auto; overflow-y: auto; padding: var(--sp-5); min-width: 0;
+}
+
+#specShell .panel{ display: none; }
+#specShell .panel.is-on{ display: block; }
+#specShell .panel__head{
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
+  padding-bottom: var(--sp-3); margin-bottom: var(--sp-4);
+  border-bottom: 2px solid var(--c-primary);
+}
+#specShell .panel__num{ color: var(--c-primary); font-size: var(--fs-xl); font-weight: 700; }
+#specShell .panel__title{ font-size: var(--fs-xl); }
+
+#specShell h3.sub{ margin: var(--sp-5) 0 var(--sp-2); font-size: var(--fs-md); color: var(--c-text); }
+/* 每章开头一句话讲完这一区在干嘛 */
+#specShell .lede{
+  margin: calc(var(--sp-2) * -1) 0 var(--sp-4);
+  padding-left: var(--sp-3);
+  border-left: 3px solid var(--c-primary);
+  color: var(--c-text-2); line-height: 1.8;
+}
+/* 子章节底下再分一层（例如某一节里的「配置范例」），比 h3 小半级、灰一点 */
+#specShell h4.sub{ margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-base); color: var(--c-text-2); }
+#specShell h3.sub:first-of-type{ margin-top: 0; }
+#specShell p{ margin: 0 0 var(--sp-4); line-height: 1.85; }
+#specShell ul, #specShell ol{ margin: 0 0 var(--sp-4); padding-left: 1.5em; line-height: 1.85; }
+#specShell li{ margin-bottom: var(--sp-2); }
+
+/* ==========================================================================
+   表格
+   ========================================================================== */
+#specShell .tbl-scroll{ overflow-x: auto; margin-bottom: var(--sp-4); }
+#specShell table.t{ width: 100%; border-collapse: collapse; font-size: var(--fs-sm); line-height: 1.75; }
+#specShell table.t th, #specShell table.t td{
+  padding: var(--sp-3);
+  border: 1px solid var(--c-border-light);
+  text-align: left; vertical-align: top;
+}
+/* 表头不再一律「不换行」——长标题被迫撑宽会把说明栏挤成一条 */
+#specShell table.t th{ background: #fafbfc; color: var(--c-text-2); font-weight: 600; }
+#specShell table.t tbody tr:hover{ background: #fafcff; }
+/* .nw 只给「真的很短」的标签用；内容一长就不该加，否则会挤爆隔壁栏 */
+#specShell table.t .nw{ white-space: nowrap; }
+/* 说明栏（每张表的最后一栏）优先吃掉剩下的宽度 */
+#specShell table.t th:last-child, #specShell table.t td:last-child{ width: auto; }
+
+/* ==========================================================================
+   标注
+   ========================================================================== */
+#specShell .tag{
+  display: inline-block; padding: 1px var(--sp-2); border-radius: 10px;
+  font-size: var(--fs-xs); font-weight: 600; line-height: 1.6; white-space: nowrap;
+}
+#specShell .tag--new{ background: var(--tag-new-bg);    color: var(--tag-new-text); }
+#specShell .tag--change{ background: var(--tag-change-bg); color: var(--tag-change-text); }
+#specShell .tag--same{ background: var(--tag-same-bg);   color: var(--tag-same-text); }
+#specShell .tag--diff{ background: var(--tag-diff-bg);   color: var(--tag-diff-text); }
+#specShell .tag--none{ background: var(--tag-none-bg);   color: var(--tag-none-text); }
+#specShell .tag--del{ background: #fef0f0;              color: #b33; }
+#specShell .tag--tbd{ background: #f3effa;              color: #6b4fbb; }
+/* 核心规则＝强调用，不是「本次新增」，所以不会被摘要算进异动 */
+#specShell .tag--key{ background: var(--c-primary-soft); color: var(--c-primary); }
+
+/* ── 本次异动摘要（自动生成，资料来自各章标签）───────────── */
+#specShell .sum{ border: 1px solid var(--c-border-light); border-radius: var(--radius-lg); padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-5); }
+#specShell .sum__h{ display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+#specShell .sum__t{ font-weight: 700; }
+#specShell .sum__note{ color: var(--c-text-3); font-size: var(--fs-xs); }
+#specShell .sum__list{ display: grid; gap: 2px; }
+#specShell .sum__row{
+  display: flex; align-items: baseline; gap: var(--sp-2); width: 100%;
+  padding: var(--sp-1) var(--sp-2); border: 0; border-radius: var(--radius);
+  background: none; font: inherit; font-size: var(--fs-sm); color: var(--c-text-2);
+  text-align: left; cursor: pointer;
+}
+#specShell .sum__row:hover{ background: var(--c-primary-soft); color: var(--c-primary); }
+#specShell .sum__n{ flex: 0 0 34px; font-weight: 600; color: var(--c-text-3); font-variant-numeric: tabular-nums; }
+#specShell .sum__row:hover .sum__n{ color: var(--c-primary); }
+#specShell .sum__x{ flex: 0 0 auto; }
+#specShell .sum__same{ margin-top: var(--sp-2); padding-top: var(--sp-2); border-top: 1px dashed var(--c-border-light);
+             font-size: var(--fs-sm); color: var(--c-text-3); line-height: 1.7; }
+
+#specShell .box{
+  padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-lg);
+  margin-bottom: var(--sp-4); font-size: var(--fs-sm); line-height: 1.7;
+}
+#specShell .box--info{ background: #f4f4f5; border-left: 4px solid var(--c-text-3); }
+#specShell .box--warn{ background: var(--c-warning-bg); border-left: 4px solid var(--c-warning); color: var(--c-warning); }
+#specShell .box--ok{ background: var(--c-success-bg); border-left: 4px solid var(--c-success); color: var(--c-success); }
+#specShell .box--stop{ background: #fef0f0; border-left: 4px solid var(--c-danger); color: var(--c-danger); }
+#specShell .box__t{ display: block; font-weight: 700; margin-bottom: var(--sp-1); }
+/* 总览最上方的重点提醒（按钮行为照既有） */
+#specShell .box--key{ background: var(--c-primary-soft); border-left: 4px solid var(--c-primary); color: var(--c-text); font-size: var(--fs-base); }
+#specShell .box--key .box__t{ color: var(--c-primary); }
+
+/* 懒人包：第 1 章最上面的重点整理，一格一个主题 */
+#specShell .lazy{ border: 1px solid var(--c-border-light); border-radius: var(--radius-lg); padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-5); }
+#specShell .lazy__h{ font-weight: 700; margin-bottom: var(--sp-1); }
+#specShell .lazy__one{ font-size: var(--fs-sm); color: var(--c-text-2); margin: 0 0 var(--sp-3); line-height: 1.7; }
+#specShell .lazy__grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-3); }
+#specShell .lazy__card{ background: #f7f8fa; border-radius: var(--radius); padding: var(--sp-2) var(--sp-3); font-size: var(--fs-sm); line-height: 1.7; }
+#specShell .lazy__card b.lazy__t{ display: block; color: var(--c-text); margin-bottom: 2px; }
+#specShell .lazy__card--todo{ background: #f3effa; }
+#specShell .lazy__card b.lazy__t{ font-size: var(--fs-base); padding-bottom: var(--sp-2); margin-bottom: var(--sp-2); border-bottom: 1px solid var(--c-border-light); }
+#specShell .lazy__list{ list-style: none; margin: 0; padding: 0; line-height: 1.6; }
+#specShell .lazy__list li{ display: grid; grid-template-columns: 6.5em 1fr auto; gap: var(--sp-3); margin: 0; padding: 6px 0; border-top: 1px dashed var(--c-border-light); }
+#specShell .lazy__list li:first-child{ border-top: 0; }
+#specShell .lazy__list li b{ color: var(--c-text); }
+#specShell .lazy__sub{ display: block; font-size: var(--fs-xs); font-weight: 700; color: var(--c-primary); margin: var(--sp-2) 0 2px; }
+#specShell .lazy__sub:first-of-type{ margin-top: 0; }
+#specShell .lazy__ref{ white-space: nowrap; font-size: var(--fs-xs); color: var(--c-text-3); }
+
+/* 本次修订表：放在懒人包下面 */
+#specShell .revlog{ border: 1px solid var(--c-border-light); border-radius: var(--radius-lg); padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-5); }
+#specShell .revlog .tbl-scroll{ margin-bottom: 0; }
+#specShell .revlog__note{ font-weight: 400; font-size: var(--fs-xs); color: var(--c-text-3); margin-left: var(--sp-2); }
+#specShell .revlog table.t{ table-layout: fixed; }
+#specShell .revlog table.t th:nth-child(1){ width: 4.5em; }
+#specShell .revlog table.t th:nth-child(2){ width: 7em; }
+#specShell .revlog table.t td{ white-space: normal; word-break: break-word; }
+#specShell .cmp table.t th:nth-child(1){ width: 8.5em; }
+#specShell .cmp table.t th:nth-child(2){ width: auto; }
+#specShell .cmp table.t td .chip{ margin-right: 4px; }
+#specShell .cmp table.t td .lazy__ref{ margin-left: 4px; }
+
+/* 10/1 修订：红字只标这次变动的句子 */
+#specShell .rev{ color: var(--c-danger); }
+#specShell .revd{font-style:normal;font-size:.75em;color:var(--c-text-3);margin-left:4px;white-space:nowrap;vertical-align:1px;}
+#specShell .rev b, #specShell .rev code{ color: inherit; }
+#specShell .sub.rev, #specShell [id^="p-f"] h4.sub.rev{ color: var(--c-danger); }
+
+/* 表格底下的补充说明。灰字、比内文小一号，但仍在规范的 12px 底限之上。 */
+#specShell .hint{
+  margin: calc(var(--sp-2) * -1) 0 var(--sp-4);
+  font-size: var(--fs-sm); color: var(--c-text-2); line-height: 1.7;
+}
+
+/* ==========================================================================
+   第 4 章（前台规则）专用：放宽的阅读版面
+   --------------------------------------------------------------------------
+   这一章的「长什么样」看左栏的前台原型（daily_front.html）就好，
+   规格这一栏只放文字与表格，整栏宽度都留给内容。
+   ========================================================================== */
+/* 这一章只调间距，字级一律沿用全站 token，不要自己长一号 */
+#specShell [id^="p-f"] h3.sub{ margin-top: var(--sp-6); }
+#specShell [id^="p-f"] h4.sub{ color: var(--c-text); margin-top: var(--sp-5); }
+
+/* ==========================================================================
+   响应式：窄屏幕改成上下堆叠
+   ========================================================================== */
+@media (max-width: 1024px){
+  #specShell { flex-direction: column; height: auto; overflow: visible; }
+  #specShell .pane--proto { flex: none; height: 70vh; border-right: 0; border-bottom: 1px solid var(--c-border); }
+  #specShell .pane--spec  { flex: none; }
+  #specShell .spec-scroll { overflow: visible; }
+}
+@media (max-width: 768px) {
+  html.spec-mode{ font-size: 17px; }
+  #specShell .spec-scroll{ padding: var(--sp-4); }
+}
+
+/* ==========================================================================
+   本文件补充
+   ========================================================================== */
+/* 色卡小方块 */
+#specShell .sw{ display: inline-block; width: 26px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: var(--sp-2); }
+/* 表格格子里的参考小字 */
+#specShell .pv{ margin: calc(var(--sp-2) * -1) 0 var(--sp-4); font-size: var(--fs-sm); color: var(--c-text-3); }
+#specShell .pv__btn{ margin-left: var(--sp-2); padding: 2px var(--sp-3); border: 1px solid var(--c-primary); border-radius: var(--radius); background: var(--c-surface); color: var(--c-primary); font: inherit; cursor: pointer; }
+#specShell .pv__btn:hover{ background: var(--c-primary-soft); }
+#specShell .hint-in{ display: inline-block; margin-top: var(--sp-1); font-size: var(--fs-xs); color: var(--c-text-3); line-height: 1.6; }
+
+
+/* 模式切换：直接开档＝规格书（左示意右规格）；网址带 ?proto 或在 iframe 里＝只显示原型 */
+html.spec-mode #protoRoot{display:none!important;}
+/* 右栏表格：栏位多时在框里横向卷，不要每格一个字地折行 */
+
+/* ---------- 11/04 右栏重排：区块化、两栏规则、标签色片 ---------- */
+#specShell .spec-scroll{ padding: var(--sp-5) var(--sp-6) 80px; }
+#specShell .panel__head{ display:flex; align-items:center; gap: var(--sp-3); margin-bottom: var(--sp-4); padding-bottom: var(--sp-3); border-bottom: 2px solid var(--c-primary); }
+#specShell .panel__num{ display:inline-flex; align-items:center; justify-content:center; min-width: 2.6em; height: 1.7em; padding: 0 .5em; border-radius: 999px; background: var(--c-primary); color:#fff; font-size: var(--fs-md); font-weight:700; }
+#specShell .panel__title{ font-size: var(--fs-lg); font-weight:700; margin:0; }
+#specShell .intro{ margin: 0 0 var(--sp-4); padding: var(--sp-3) var(--sp-4); background: var(--c-primary-soft); border-radius: var(--radius-lg); color: var(--c-text); line-height:1.75; }
+#specShell .intro--list{ display:grid; gap: var(--sp-2); }
+#specShell .intro__row{ display:flex; gap: var(--sp-3); align-items:flex-start; }
+#specShell .intro__row b{ flex:0 0 3em; color: var(--c-primary); font-weight:800; white-space:nowrap; }
+#specShell .intro__row span{ flex:1; }
+#specShell .pv{ margin: 0 0 var(--sp-4); display:flex; flex-wrap:wrap; align-items:center; gap: var(--sp-2); }
+#specShell .pv__btn{ margin:0; }
+#specShell .pv__btn[aria-pressed="true"]{ background: var(--c-primary); color: #fff; }
+#specShell [data-view-of]:not(.is-on){ display:none !important; }
+#specShell .pg-tabs{ display:flex; flex-wrap:wrap; gap: var(--sp-2); margin: 0 0 var(--sp-3); }
+#specShell .pg-tab{ padding: 2px var(--sp-3); border: 1px solid var(--c-primary); border-radius: var(--radius); background: var(--c-surface); color: var(--c-primary); font: inherit; cursor: pointer; }
+#specShell .pg-tab:hover{ background: var(--c-primary-soft); }
+#specShell .pg-tab[aria-pressed="true"]{ background: var(--c-primary); color: #fff; }
+#specShell .pg-pane{ display:none; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-surface); }
+#specShell .pg-pane.is-on{ display:block; }
+#specShell .pg-pane__t{ font-weight:700; margin: 0 0 var(--sp-2); }
+#specShell .blk{ margin: 0 0 var(--sp-5); }
+#specShell .blk__t{ display:flex; align-items:baseline; gap: var(--sp-3); margin: 0 0 var(--sp-2); padding-left: var(--sp-3); border-left: 4px solid var(--c-primary); font-size: var(--fs-md); font-weight:700; color: var(--c-text); line-height:1.3; }
+#specShell .blk__hint{ font-size: var(--fs-xs); font-weight:400; color: var(--c-text-3); }
+#specShell .rule{ border: 1px solid var(--c-border-light); border-radius: var(--radius-lg); overflow:hidden; }
+#specShell .rule__row{ display:grid; grid-template-columns: 9em 1fr; border-top: 1px solid var(--c-border-light); }
+#specShell .rule__row:first-child{ border-top:0; }
+#specShell .rule__row:nth-child(even){ background:#fafbfc; }
+#specShell .rule__k{ padding: var(--sp-2) var(--sp-3); font-weight:700; color: var(--c-text); background:#f3f6fb; border-right: 1px solid var(--c-border-light); line-height:1.7; }
+#specShell .rule__v{ padding: var(--sp-2) var(--sp-3); color: var(--c-text); line-height:1.8; }
+#specShell .rule__row.rule__row--plain{ grid-template-columns: 1fr; }
+#specShell .rule__row--plain .rule__v{ color: var(--c-text-2); }
+/* 例子：一行一步，方块＝一张卡／一项 */
+#specShell .ex{ display:grid; gap:8px; }
+#specShell .ex__row{ display:grid; grid-template-columns:7em 1fr; align-items:start; gap:6px; }
+#specShell .ex__v{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+#specShell .ex__row--sep{ margin-top:4px; padding-top:8px; border-top:1px dashed var(--c-border-light); }
+#specShell .ex__l{ color:var(--c-text-2); font-weight:600; padding-top:4px; }
+#specShell .ex__c{ display:inline-flex; flex-direction:column; align-items:center; padding:3px 12px; border:1px solid var(--c-border-light); border-radius:8px; background:#fff; line-height:1.4; font-weight:600; }
+#specShell .ex__c small{ font-size:.78em; font-weight:400; color:var(--c-text-2); }
+#specShell .ex__c--g{ border-color:#9fb3d8; background:#f3f6fb; }
+#specShell .ex__c--off{ opacity:.4; text-decoration:line-through; }
+#specShell .ex__n{ color:var(--c-text-2); }
+#specShell ol.steps{ margin:0; padding: 0 0 0 1.6em; line-height:1.9; }
+#specShell ol.steps li{ margin: 2px 0; }
+#specShell table.t{ min-width:0; table-layout:auto; }
+#specShell table.t th{ background:#f3f6fb; color: var(--c-text); }
+#specShell table.t td{ line-height:1.75; }
+#specShell table.t .nw{ white-space:nowrap; }
+#p-i18n table.t{ font-size:.78rem; line-height:1.5; }
+#p-i18n table.t td, #p-i18n table.t th{ padding:6px 8px; vertical-align:top; }
+#p-i18n table.t td:first-child{ min-width:7em; }
+#p-i18n table.t td small{ display:block; color:var(--c-text-3); font-size:.68rem; line-height:1.4; margin-top:2px; }
+#specShell .rule__note{ margin: var(--sp-2) 0 0; color: var(--c-text-2); font-size: var(--fs-sm); }
+#specShell .chip{ display:inline-block; min-width: 3.6em; text-align:center; padding: 0 .5em; border-radius: 4px; font-size: var(--fs-xs); font-weight:700; line-height:1.7; white-space:nowrap; }
+#specShell .chip--new{ background:#fde8e8; color:#c62828; }
+#specShell .chip--rename{ background:#fff3d6; color:#a15c00; }
+#specShell .chip--mod{ background:#fff3d6; color:#a15c00; }
+#specShell .chip--same{ background:#eef0f3; color:#5c6068; }
+/* 1.1 对照图：前台一块 ← 后台哪里设 */
+#specShell .map{ display:flex; flex-direction:column; gap: var(--sp-3); }
+#specShell .map__row{ display:grid; grid-template-columns: 9.5em 1.6em 1fr; gap: var(--sp-2); align-items:stretch; }
+#specShell .map__f{ background: var(--c-primary); color:#fff; border-radius: var(--radius-lg); padding: var(--sp-2) var(--sp-3); font-weight:700; display:flex; flex-direction:column; justify-content:center; }
+#specShell .map__f small{ display:block; font-weight:400; opacity:.85; font-size: var(--fs-xs); margin-top:2px; }
+#specShell .map__arr{ display:flex; align-items:center; justify-content:center; color: var(--c-primary); font-weight:700; font-size: 1.2em; }
+#specShell .map__b{ border:1px solid var(--c-border-light); border-radius: var(--radius-lg); background:#fff; padding: var(--sp-2) var(--sp-3); display:flex; flex-direction:column; gap:4px; }
+#specShell .map__src{ font-weight:700; }
+#specShell .map__src em{ font-style:normal; color: var(--c-primary); font-weight:600; margin-left:.4em; font-size: var(--fs-sm); }
+#specShell .map__note{ color: var(--c-text-2); font-size: var(--fs-sm); line-height:1.7; }
+#specShell .steps3{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: var(--sp-3); }
+#specShell .step3{ border:1px solid var(--c-border-light); border-radius: var(--radius-lg); background:#fff; padding: var(--sp-3); }
+#specShell .step3__n{ display:inline-flex; width:1.8em; height:1.8em; border-radius:50%; background: var(--c-primary); color:#fff; align-items:center; justify-content:center; font-weight:700; margin-right:.5em; }
+#specShell .step3__t{ font-weight:700; margin-bottom: var(--sp-1); }
+#specShell .step3 ul{ margin:0; padding-left:1.2em; line-height:1.8; color: var(--c-text-2); font-size: var(--fs-sm); }
+@media (max-width:1440px){ #specShell .map__row{ grid-template-columns: 8em 1.4em 1fr; } }
+#specShell .scope{ display:grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: var(--sp-3); }
+#specShell .scope__card{ border: 1px solid var(--c-border-light); border-radius: var(--radius-lg); padding: var(--sp-2) var(--sp-3) var(--sp-3); background:#fff; }
+#specShell .scope__h{ display:flex; align-items:center; gap: var(--sp-2); font-weight:700; margin-bottom: var(--sp-2); padding-bottom: var(--sp-1); border-bottom: 1px solid var(--c-border-light); }
+#specShell .scope__n{ color: var(--c-primary); }
+#specShell .scope__row{ display:grid; grid-template-columns: auto 1fr; gap: var(--sp-2); align-items:start; margin: 4px 0; font-size: var(--fs-sm); line-height:1.7; }
+#specShell .scope__row .chip{ margin-top: .25em; }
+#specShell .t--pages td:last-child{ padding-top: 6px; padding-bottom: 6px; }
+#specShell .t--pages td:first-child, #specShell .t--pages th:first-child{ white-space:nowrap; width:1%; }
+#specShell .lazy{ border:0; padding:0; margin-bottom: var(--sp-5); }
+#specShell .lazy__grid{ grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+#specShell .lazy__card{ background:#fff; border: 1px solid var(--c-border-light); }
+#specShell .lazy__list li{ grid-template-columns: 7em 1fr auto; }
+#specShell .lazy__one{ margin-top: var(--sp-3); }
+#specShell .t--lazy td:first-child{ font-weight:700; color: var(--c-text); }
+#specShell .t--lazy td:last-child{ color: var(--c-text-3); font-size: var(--fs-xs); text-align:right; }
+#specShell .t--lazy thead th:last-child{ text-align:right; }
+#specShell .t__grp th{ background: var(--c-primary-soft); color: var(--c-primary); font-weight:700; text-align:left; }
+#specShell .box--key{ border-radius: var(--radius-lg); }
+
+#specShell .tbl-scroll{overflow-x:auto;}
+/* 笔电（1680 以下）：示意左栏要放整张后台表，分多一点给它；目录窄一点、字级略降；卡片改单栏不挤 */
+@media (max-width:1680px){
+  html.spec-mode{ font-size: 17px; }
+  #specShell{ --proto-w: 60%; }
+  #specShell .spec-scroll{ padding: var(--sp-4) var(--sp-5) 80px; }
+  #specShell .scope, #specShell .lazy__grid{ grid-template-columns: 1fr; }
+}
+@media (max-width:1440px){
+  html.spec-mode{ font-size: 16px; }
+  #specShell .spec-nav{ padding: 0 var(--sp-4); }
+  #specShell .rule__row{ grid-template-columns: 7.5em 1fr; }
+  #specShell .lazy__list li{ grid-template-columns: 6em 1fr auto; }
+  #specShell .pane-bar__hint{ display:none; }
+}
+html:not(.spec-mode) #specShell{display:none!important;}
+
+#specShell .chip--tbd{ background:#f3effa; color:#6b4fbb; }
+#specShell .chip--style{ background:#e6f7f1; color:#0f7b5f; }
+html.spec-mode body{ display:block; padding:0; min-height:0; }
+html.spec-mode #wrap{ display:none!important; }
+
+/* ============ 规格书 5 动画演示（11/24）：样式都以 fxd- 开头，不跟原型／规格书其他样式撞名 ============ */
+/* ===== 画面：底图＋一层一层叠上去的特效 ===== */
+.fxd-stage{position:relative;width:430px;max-width:100%;aspect-ratio:1074/1708;overflow:hidden;border-radius:18px;box-shadow:0 12px 40px rgba(20,40,80,.25);flex:none}
+.fxd-stage>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fxd-fx{position:absolute;pointer-events:none}
+
+/* 1. 扫光：一条斜的白光从左扫到右，只照在抠出来的形状上 */
+.fxd-sweep{overflow:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.fxd-sweep::before{content:"";position:absolute;top:-20%;left:0;width:38%;height:140%;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.25) 30%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.25) 70%,rgba(255,255,255,0) 100%);
+  transform:translateX(-160%) skewX(-22deg);animation:fxd-sweep 3.6s ease-in-out infinite}
+@keyframes fxd-sweep{0%{transform:translateX(-160%) skewX(-22deg)}42%,100%{transform:translateX(330%) skewX(-22deg)}}
+/* 标题扫光：她嫌 3.6 秒太慢，改 2.4 秒一轮（11/24） */
+.fxd-sweep--logo::before{animation-duration:2.4s}
+.fxd-sweep--logo{left:20.950%;top:1.756%;width:57.728%;height:21.370%;-webkit-mask-image:url(data:image/png;base64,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);mask-image:url(data:image/png;base64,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)}
+
+/* 开关：关掉哪一种就藏哪一层 */
+.fxd-off-sweep .fxd-sweep{display:none}
+
+/* ===== 入口卡：两座岛上下漂浮，一上一下错开 ===== */
+.fxd-banner{position:relative;width:430px;max-width:100%;aspect-ratio:884/408;overflow:hidden;border-radius:14px;box-shadow:0 12px 40px rgba(20,40,80,.25);flex:none;background:var(--img-playground_banner_bg) center/100% 100% no-repeat}
+.fxd-isle{position:absolute;display:block;animation:fxd-float 3.2s ease-in-out infinite;will-change:transform}
+.fxd-isle--box{left:0.000%;top:8.824%;width:47.511%;height:80.882%}
+.fxd-isle--oki{left:53.507%;top:0.980%;width:46.493%;height:94.853%;animation-delay:-1.6s}
+@keyframes fxd-float{0%,100%{transform:translateY(2%)}50%{transform:translateY(-2%)}}
+.fxd-off-float .fxd-isle{animation:none}
+
+/* ===== Mystery Box 页：四颗方块左右摇晃（以底部为支点），四颗各差一点时间 ===== */
+.fxd-mbox{position:relative;width:430px;max-width:100%;aspect-ratio:867/1784;overflow:hidden;border-radius:18px;box-shadow:0 12px 40px rgba(20,40,80,.25);flex:none;background:var(--img-mysterybox_bg) center/100% 100% no-repeat}
+.fxd-cube{position:absolute;display:block;transform-origin:50% 86%;animation:fxd-cubewobble 1.9s linear infinite;will-change:transform}
+.fxd-cube--c1{left:40.600%;top:43.330%;width:20.300%;height:8.857%;animation-delay:0s}
+.fxd-cube--c2{left:7.843%;top:65.527%;width:13.841%;height:7.399%;animation-delay:-1.267s}
+.fxd-cube--c3{left:43.599%;top:65.527%;width:14.533%;height:7.567%;animation-delay:-0.633s}
+.fxd-cube--c4{left:77.970%;top:65.415%;width:14.072%;height:7.679%;animation-delay:0s}
+/* 四颗左右摇的速度一样（照 50,000 那颗：约 0.13 秒歪到另一边，摇四下约 0.7 秒）；其余三颗摇完停约 1.2 秒 */
+@keyframes fxd-cubewobble{0%{transform:rotate(0)}7%{transform:rotate(-9deg)}14%{transform:rotate(9deg)}21%{transform:rotate(-9deg)}28%{transform:rotate(9deg)}35%,100%{transform:rotate(0)}}
+/* 50,000 那颗：先左右抖四下，再往上跳一下落回原位 */
+.fxd-cube--c1{animation:fxd-cubejump 1.9s linear infinite}
+@keyframes fxd-cubejump{
+  0%{transform:translateY(0) rotate(0)}
+  7%{transform:translateY(0) rotate(-10deg)}
+  14%{transform:translateY(0) rotate(10deg)}
+  21%{transform:translateY(0) rotate(-10deg)}
+  28%{transform:translateY(0) rotate(10deg)}
+  35%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+  50%{transform:translateY(-17%) rotate(0);animation-timing-function:cubic-bezier(.6,0,.8,.3)}
+  63%{transform:translateY(0) rotate(0);animation-timing-function:ease-out}
+  69%{transform:translateY(-4%) rotate(0);animation-timing-function:ease-in}
+  75%,100%{transform:translateY(0) rotate(0)}
+}
+.fxd-off-cube .fxd-cube{animation:none}
+
+/* ===== OKIchiban Draw 页：五块价值牌子扫光；1,000,000 那块改成金黄光一明一暗＋星光 ===== */
+.fxd-ichi{position:relative;width:430px;max-width:100%;aspect-ratio:969/1995;overflow:hidden;border-radius:18px;box-shadow:0 12px 40px rgba(20,40,80,.25);flex:none;background:var(--img-ichiban_bg) center/100% 100% no-repeat}
+.fxd-sgn{border-radius:6px}
+/* 扫光统一：光扫过去都是 1 秒（跟标题一样），只有休息时间不同。牌子一轮 3.2 秒，1 秒＝31% */
+.fxd-sgn::before{animation-name:fxd-sweep-sgn;animation-duration:3.2s}
+@keyframes fxd-sweep-sgn{0%{transform:translateX(-160%) skewX(-22deg)}31%,100%{transform:translateX(330%) skewX(-22deg)}}
+.fxd-sgn--2{left:60.268%;top:30.326%;width:20.846%;height:2.556%}
+.fxd-sgn--2::before{animation-delay:0.00s}
+.fxd-sgn--3{left:13.106%;top:42.506%;width:20.021%;height:2.456%}
+.fxd-sgn--3::before{animation-delay:0.35s}
+.fxd-sgn--4{left:69.143%;top:56.040%;width:17.441%;height:2.155%}
+.fxd-sgn--4::before{animation-delay:0.70s}
+.fxd-sgn--5{left:12.590%;top:69.724%;width:20.124%;height:2.556%}
+.fxd-sgn--5::before{animation-delay:1.05s}
+.fxd-sgn--6{left:63.261%;top:80.852%;width:18.989%;height:2.556%}
+.fxd-sgn--6::before{animation-delay:1.40s}
+/* 1,000,000：牌子四周金黄光一明一暗 */
+.fxd-glow{left:20.330%;top:5.313%;width:24.665%;height:2.657%;border-radius:6px;box-shadow:0 0 6px 2px rgba(255,236,140,1),0 0 14px 5px rgba(255,208,60,.75),0 0 26px 9px rgba(255,190,40,.35),inset 0 0 10px 2px rgba(255,214,80,.8);animation:fxd-glow 1.8s ease-in-out infinite}
+@keyframes fxd-glow{0%,100%{opacity:.15}50%{opacity:1}}
+/* 1,000,000：四角星一闪一闪 */
+.fxd-spark{position:absolute;aspect-ratio:1;pointer-events:none;transform:translate(-50%,-50%) scale(0);
+  background:radial-gradient(closest-side,#fff 0%,rgba(255,255,255,.95) 20%,rgba(255,232,130,.7) 42%,rgba(255,255,255,0) 72%);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+  animation:fxd-twinkle 2.4s ease-in-out infinite}
+@keyframes fxd-twinkle{0%,50%,100%{transform:translate(-50%,-50%) scale(0) rotate(0);opacity:0}75%{transform:translate(-50%,-50%) scale(1) rotate(45deg);opacity:1}}
+.fxd-off-sign .fxd-sgn,.fxd-off-sign .fxd-glow,.fxd-off-sign .fxd-spark{display:none}
+/* 规格书里的排版：左画面、右说明；画面缩成 340 宽 */
+#specShell .fxd-row{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+#specShell .fxd-stage,#specShell .fxd-banner,#specShell .fxd-mbox,#specShell .fxd-ichi{width:340px}
+#specShell .fxd-txt{flex:1;min-width:280px}
+/* 右边说明栏比较窄：标题在上、内容在下，不左右并排 */
+#specShell .fxd-txt .rule__row{grid-template-columns:1fr}
+#specShell .fxd-txt .rule__k{border-right:0}
+#specShell .fxd-sw{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:700;cursor:pointer}
+#specShell .fxd-sw input{width:20px;height:20px;accent-color:var(--c-primary)}
+</style>
+
+<script>
+/* 直接开档＝规格书模式；在 iframe 里或网址带 ?proto＝原型模式（规格书左栏就是这样载入自己的） */
+document.documentElement.classList.toggle('spec-mode', window.parent === window && location.search.indexOf('proto') < 0);
+</script>
+</head>
+<body>
+
+<!-- ===================================================================
+     规格书（直接开档＝左示意右规格；网址带 ?proto=1 或在 iframe 里＝只显示原型）
+     =================================================================== -->
+<div class="wrap" id="specShell">
+
+  <section class="pane pane--proto" aria-label="示意画面">
+    <div class="pane-bar">
+      <span class="pane-bar__title">示意</span>
+      <div class="side-switch" role="group" aria-label="切换前台或后台画面">
+        <button type="button" class="side-switch__btn" data-side="h5" aria-pressed="true">前台 H5</button>
+        <button type="button" class="side-switch__btn" data-side="admin" aria-pressed="false">后台</button>
+      </div>
+      <span class="pane-bar__hint" id="protoMode">载入中…</span>
+      <span class="pane-bar__spacer"></span>
+      <label class="pane-bar__check"><input type="checkbox" id="linkToggle" checked>两边连动</label>
+      <a class="pane-bar__btn" id="btnOpenProto" href="?proto=1" target="_blank" rel="noopener">另开分页 ↗</a>
+      <button type="button" class="pane-bar__btn pane-bar__btn--wide" id="btnWide" title="把规格书收到右边，示意放到整个画面宽">放大示意 ▶</button>
+    </div>
+    <div class="proto-box">
+      <iframe id="protoFrame" title="原型"></iframe>
+      <div class="proto-fallback hidden" id="protoFallback"><p>左栏示意载入不起来。<br>请重新整理页面；若仍失败，请用 Chrome 直接开启本档。</p></div>
+    </div>
+  </section>
+
+  <div class="splitter" id="splitter" title="拖拉调整左右宽度，双击回预设"></div>
+  <aside class="spec-rail" id="specRail"><button type="button" class="spec-rail__btn" id="btnUnwide">◀ 展开规格书</button></aside>
+
+  <section class="pane pane--spec" aria-label="规格文件">
+    <div class="pane-bar">
+      <span class="pane-bar__title">规格书</span>
+      <span class="pane-bar__hint">My Bag（原 My Voucher）· v1</span>
+      <span class="pane-bar__spacer"></span>
+      <button class="pane-bar__btn" id="btnGoto" hidden>◀ 左侧跳到这一节</button>
+    </div>
+    <div class="spec-inner">
+      <nav class="spec-nav" id="specNav" aria-label="规格章节"></nav>
+      <main class="spec-scroll" id="specScroll">
+
+        <!-- ============ 1 总览 ============ -->
+        <article class="panel" id="p-map">
+          <div class="panel__head"><span class="panel__num">1</span><h2 class="panel__title">总览</h2></div>
+          <div class="intro intro--list">
+            <div class="intro__row"><b>目的</b><span>会员在 My Voucher 页分不出手上的券是哪一种、怎么用。<br>这次把页面改名 My Bag，加上类型标签、道具详情、到期倒计时。</span></div>
+            <div class="intro__row"><b>前台</b><span>卡片维持线上的样子，加类型标签和「View details」。<br>点卡片从底部弹出道具详情。<br>未使用的券，到期时间改成倒计时。</span></div>
+            <div class="intro__row"><b>后台</b><span>新增「类型标签」排序设置。<br>优惠券类别「存送比例券」改名「存款券」。</span></div>
+            <div class="intro__row"><b>不改</b><span>发券、用券、过期、流水、Rules 弹窗，全部照既有。<br>前台显示的内容都来自后台既有的配置栏位，后台不为详情新增栏位。</span></div>
+          </div>
+
+          <div class="blk"><div class="blk__t">怎么读</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">左右两栏</div><div class="rule__v">左边是示意画面，右边是规则。<br>点右边的章节，左边跳到对应画面。</div></div>
+            <div class="rule__row"><div class="rule__k">标记</div><div class="rule__v"><span class="chip chip--new">新增</span>线上没有，这次加的。<br><span class="chip chip--mod">修改</span>线上有，这次改了内容或逻辑。<br><span class="chip chip--same">既有</span>线上有，这次不动。</div></div>
+            <div class="rule__row"><div class="rule__k">示意的范围</div><div class="rule__v">前台只画 H5。PC 版等 H5 定案后再补（见第 5 节）。<br>券图在线上是图片，示意用色块代替。</div></div>
+          </div></div>
+
+          <div class="blk"><div class="blk__t">这次改什么</div><div class="tbl-scroll"><table class="t">
+            <thead><tr><th class="nw">位置</th><th>改什么</th><th class="nw">看哪节</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">前台 · 页面名称</td><td><span class="chip chip--mod">修改</span>My Voucher 改成 My Bag</td><td class="nw">2.1</td></tr>
+              <tr><td class="nw">前台 · 类型标签</td><td><span class="chip chip--new">新增</span>状态页签下面一排类型标签，可以筛选</td><td class="nw">2.2</td></tr>
+              <tr><td class="nw">前台 · 道具卡片</td><td><span class="chip chip--new">新增</span>类型小标、「View details」<br><span class="chip chip--mod">修改</span>到期时间改倒计时、按钮文字依道具不同</td><td class="nw">2.3</td></tr>
+              <tr><td class="nw">前台 · 道具详情</td><td><span class="chip chip--new">新增</span>底部弹层，7 种道具各自的栏位</td><td class="nw">2.4</td></tr>
+              <tr><td class="nw">后台 · 类型标签设置</td><td><span class="chip chip--new">新增</span>设置前台类型标签的排序</td><td class="nw">3.1</td></tr>
+              <tr><td class="nw">后台 · 优惠券类别</td><td><span class="chip chip--mod">修改</span>「存送比例券」改名「存款券」</td><td class="nw">3.2</td></tr>
+            </tbody>
+          </table></div></div>
+
+          <div class="blk"><div class="blk__t">7 种道具一览</div><div class="blk__hint" style="margin:0 0 8px 16px">后台在哪里配、前台放在哪个类型标签、按钮叫什么</div><div class="tbl-scroll"><table class="t">
+            <thead><tr><th class="nw">道具</th><th>后台在哪里配</th><th class="nw">类型标签</th><th class="nw">按钮</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">免费旋转</td><td>免费旋转管理，免费类型＝免费旋转</td><td class="nw">Free Spins</td><td class="nw">Play Now</td></tr>
+              <tr><td class="nw">道具卡</td><td>免费旋转管理，免费类型＝道具卡</td><td class="nw">Free Spins</td><td class="nw">Play Now</td></tr>
+              <tr><td class="nw">免费投注</td><td>免费旋转管理，免费类型＝免费投注</td><td class="nw">Free Bets</td><td class="nw">Play Now</td></tr>
+              <tr><td class="nw">体育投注券</td><td>优惠券管理，优惠券类别＝体育投注券</td><td class="nw">Free Bets</td><td class="nw">Play Now</td></tr>
+              <tr><td class="nw">存款券</td><td>优惠券管理，优惠券类别＝存款券（原「存送比例券」）</td><td class="nw">Deposit</td><td class="nw">Deposit Now</td></tr>
+              <tr><td class="nw">输返券</td><td>优惠券管理，优惠券类别＝输返券</td><td class="nw">Loss Rebate</td><td class="nw">Use Now</td></tr>
+              <tr><td class="nw">中奖加奖券</td><td>优惠券管理，优惠券类别＝中奖加奖券</td><td class="nw">Winning Bonus</td><td class="nw">Use Now</td></tr>
+            </tbody>
+          </table></div></div>
+        </article>
+
+        <!-- ============ 2.1 页面名称与状态页签 ============ -->
+        <article class="panel" id="p-f1">
+          <div class="panel__head"><span class="panel__num">2.1</span><h2 class="panel__title">前台 · 页面名称与状态页签</h2></div>
+          <p class="intro">就是线上的 My voucher 页。<br>这次只改名称，页面的进入方式、四个状态页签都不变。</p>
+
+          <div class="blk"><div class="blk__t">页面名称</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">名称</div><div class="rule__v"><span class="chip chip--mod">修改</span>页面标题「My voucher」改成「My Bag」。</div></div>
+            <div class="rule__row"><div class="rule__k">入口名称</div><div class="rule__v"><span class="chip chip--mod">修改</span>前台所有写「My Voucher」的入口文字，一起改成「My Bag」。<br>入口的位置、点了去哪里不变。</div></div>
+            <div class="rule__row"><div class="rule__k">返回、Rules</div><div class="rule__v"><span class="chip chip--same">既有</span>左上返回、右上 Rules 弹窗照既有。</div></div>
+          </div></div>
+
+          <div class="blk"><div class="blk__t">状态页签</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">四个页签</div><div class="rule__v"><span class="chip chip--same">既有</span>Unused、Unsettled、Used、Expired，括号里是张数。<br>哪张券算哪个状态，照既有。</div></div>
+            <div class="rule__row"><div class="rule__k">张数</div><div class="rule__v"><span class="chip chip--same">既有</span>括号里是这个状态全部类型的张数。<br>选了类型标签（2.2），张数不跟着变。</div></div>
+            <div class="rule__row"><div class="rule__k">没有资料</div><div class="rule__v"><span class="chip chip--same">既有</span>显示既有的空状态图和「There does not have any content.」。</div></div>
+          </div></div>
+        </article>
+
+        <!-- ============ 2.2 类型标签 ============ -->
+        <article class="panel" id="p-f2">
+          <div class="panel__head"><span class="panel__num">2.2</span><h2 class="panel__title">前台 · 类型标签</h2></div>
+          <p class="intro">状态页签下面新增一排类型标签。<br>会员先选状态，再选类型，两个一起筛选。</p>
+          <p class="pv">点一个看：<button type="button" class="pv__btn" data-view="all" data-pv='{"proto":"h5","status":"unused","type":"all","anchor":".h5-types"}'>All</button><button type="button" class="pv__btn" data-view="one" data-pv='{"proto":"h5","status":"unused","type":"bet","anchor":".h5-types"}'>选 Free Bets</button><button type="button" class="pv__btn" data-view="none" data-pv='{"proto":"h5","status":"unsettled","type":"dep","anchor":".h5-types"}'>筛选后没有资料</button></p>
+
+          <div class="blk"><div class="blk__t">标签</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">有哪些</div><div class="rule__v"><span class="chip chip--new">新增</span>All、Free Spins、Free Bets、Deposit、Loss Rebate、Winning Bonus，共 6 个。</div></div>
+            <div class="rule__row"><div class="rule__k">顺序</div><div class="rule__v">All 固定第一个。<br>其余 5 个照后台「类型标签设置」的排序（3.1）。</div></div>
+            <div class="rule__row"><div class="rule__k">一排放不下</div><div class="rule__v">可以左右滑动，不换行。</div></div>
+            <div class="rule__row"><div class="rule__k">没券的类型</div><div class="rule__v">标签照样显示，点了是空状态。</div></div>
+          </div></div>
+
+          <div class="blk"><div class="blk__t">每个标签包含哪些道具</div><div class="tbl-scroll"><table class="t">
+            <thead><tr><th class="nw">类型标签</th><th>包含的道具（后台名称）</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">All</td><td>全部 7 种</td></tr>
+              <tr><td class="nw">Free Spins</td><td>免费旋转、道具卡</td></tr>
+              <tr><td class="nw">Free Bets</td><td>免费投注、体育投注券</td></tr>
+              <tr><td class="nw">Deposit</td><td>存款券</td></tr>
+              <tr><td class="nw">Loss Rebate</td><td>输返券</td></tr>
+              <tr><td class="nw">Winning Bonus</td><td>中奖加奖券</td></tr>
+            </tbody>
+          </table></div></div>
+
+          <div class="blk"><div class="blk__t">筛选</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">预设</div><div class="rule__v">进页面预设选 All。</div></div>
+            <div class="rule__row"><div class="rule__k">点标签</div><div class="rule__v">列表只显示「目前状态页签」里属于这个类型的券。<br>一次只能选一个。</div></div>
+            <div class="rule__row"><div class="rule__k">切换状态页签</div><div class="rule__v">已选的类型标签保留，不跳回 All。</div></div>
+            <div class="rule__row"><div class="rule__k">筛选后没有券</div><div class="rule__v">显示既有的空状态。</div></div>
+            <div class="rule__row"><div class="rule__k">列表顺序</div><div class="rule__v"><span class="chip chip--same">既有</span>筛选后券的先后顺序照既有。</div></div>
+          </div></div>
+        </article>
+
+        <!-- ============ 2.3 道具卡片 ============ -->
+        <article class="panel" id="p-f3">
+          <div class="panel__head"><span class="panel__num">2.3</span><h2 class="panel__title">前台 · 道具卡片</h2></div>
+          <p class="intro">卡片维持线上的样子。<br>这次加类型小标和「View details」，到期时间改倒计时，按钮文字依道具不同。</p>
+          <p class="pv">点一个看：<button type="button" class="pv__btn" data-view="unused" data-pv='{"proto":"h5","status":"unused","type":"all"}'>Unused</button><button type="button" class="pv__btn" data-view="used" data-pv='{"proto":"h5","status":"used","type":"all"}'>Used</button><button type="button" class="pv__btn" data-view="expired" data-pv='{"proto":"h5","status":"expired","type":"all"}'>Expired</button></p>
+
+          <div class="blk"><div class="blk__t">卡片上的内容</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">既有内容</div><div class="rule__v"><span class="chip chip--same">既有</span>券图、厂商名、次数角标、券名、Issued Date、流水说明、右侧的面额或比例，全部照既有。</div></div>
+            <div class="rule__row"><div class="rule__k">类型小标</div><div class="rule__v"><span class="chip chip--new">新增</span>券名右边显示这张券的类型，文字跟类型标签一样（2.2 的表）。<br>券名和小标一行放不下时，券名用「…」省略，小标完整显示。</div></div>
+            <div class="rule__row"><div class="rule__k">View details</div><div class="rule__v"><span class="chip chip--new">新增</span>卡片文字最下面加「View details ›」。<br>点它或点卡片其他地方，都打开道具详情（2.4）。<br>四个状态页签的卡片都有。</div></div>
+            <div class="rule__row"><div class="rule__k">券名旁的 ⓘ</div><div class="rule__v"><span class="chip chip--mod">修改</span>拿掉。<br>它原本弹出的适用范围，改放在道具详情的 Applicable Game。</div></div>
+            <div class="rule__row"><div class="rule__k">右侧类别小字</div><div class="rule__v"><span class="chip chip--mod">修改</span>存款券的小字跟着后台改名，显示「Deposit Coupon」（原「Deposit coupons」）。<br><span class="chip chip--same">既有</span>其他券的小字不变。</div></div>
+          </div></div>
+
+          <div class="blk" data-view-of="unused"><div class="blk__t">到期倒计时</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">哪些券</div><div class="rule__v"><span class="chip chip--mod">修改</span>Unused 页签的每一张券。</div></div>
+            <div class="rule__row"><div class="rule__k">显示</div><div class="rule__v">原本「Expiry Date: 12/04/2026 13:29:05」那一行，改成「Expires in 2d 23:59:59」。<br>格式：Expires in ｛天｝d ｛时｝:｛分｝:｛秒｝，每秒更新。<br>不足 1 天时天数显示 0d。</div></div>
+            <div class="rule__row"><div class="rule__k">倒数到 0</div><div class="rule__v">这张券照既有的过期处理。</div></div>
+            <div class="rule__row"><div class="rule__k">完整到期日</div><div class="rule__v">在道具详情的 Expiry Date 看（2.4）。</div></div>
+          </div></div>
+
+          <div class="blk" data-view-of="used expired"><div class="blk__t">Unsettled、Used、Expired 的卡片</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">到期时间</div><div class="rule__v"><span class="chip chip--same">既有</span>不倒计时，照既有显示「Expiry Date: 日期」。</div></div>
+            <div class="rule__row"><div class="rule__k">按钮</div><div class="rule__v"><span class="chip chip--same">既有</span>照既有：Used 是灰色「Used」，Expired 是灰色「Expired」，不能点。</div></div>
+          </div></div>
+
+          <div class="blk" data-view-of="unused"><div class="blk__t">Unused 的按钮</div><div class="blk__hint" style="margin:0 0 8px 16px">文字是这次改的；点了去哪里全部照既有</div><div class="tbl-scroll"><table class="t">
+            <thead><tr><th class="nw">道具</th><th class="nw">按钮文字</th><th>点了之后（既有）</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">免费旋转</td><td class="nw"><span class="chip chip--mod">修改</span>Play Now</td><td>弹出「Please select a game」选游戏</td></tr>
+              <tr><td class="nw">道具卡</td><td class="nw"><span class="chip chip--mod">修改</span>Play Now</td><td>弹出「Please select a game」选游戏</td></tr>
+              <tr><td class="nw">免费投注</td><td class="nw"><span class="chip chip--mod">修改</span>Play Now</td><td>弹出「Please select a game」选游戏</td></tr>
+              <tr><td class="nw">体育投注券</td><td class="nw"><span class="chip chip--mod">修改</span>Play Now</td><td>去体育首页</td></tr>
+              <tr><td class="nw">存款券</td><td class="nw"><span class="chip chip--mod">修改</span>Deposit Now</td><td>打开存款页，自动带上这张券</td></tr>
+              <tr><td class="nw">输返券</td><td class="nw"><span class="chip chip--same">既有</span>Use Now</td><td>去注单记录页</td></tr>
+              <tr><td class="nw">中奖加奖券</td><td class="nw"><span class="chip chip--same">既有</span>Use Now</td><td>去体育首页</td></tr>
+            </tbody>
+          </table></div></div>
+        </article>
+
+        <!-- ============ 2.4 道具详情 ============ -->
+        <article class="panel" id="p-f4">
+          <div class="panel__head"><span class="panel__num">2.4</span><h2 class="panel__title">前台 · 道具详情</h2></div>
+          <p class="intro">点卡片，从底部弹出这张券的详情。<br>7 种道具显示的栏位不一样，每个栏位都取后台既有的配置。</p>
+          <p class="pv">点一种道具看：<button type="button" class="pv__btn" data-view="spin" data-pv='{"proto":"h5","status":"unused","type":"all","sheet":"spin"}'>免费旋转</button><button type="button" class="pv__btn" data-view="feat" data-pv='{"proto":"h5","status":"unused","type":"all","sheet":"feat"}'>道具卡</button><button type="button" class="pv__btn" data-view="bet" data-pv='{"proto":"h5","status":"unused","type":"all","sheet":"bet"}'>免费投注</button><button type="button" class="pv__btn" data-view="sport" data-pv='{"proto":"h5","status":"unused","type":"all","sheet":"sport"}'>体育投注券</button><button type="button" class="pv__btn" data-view="dep" data-pv='{"proto":"h5","status":"unused","type":"all","sheet":"dep"}'>存款券</button><button type="button" class="pv__btn" data-view="loss" data-pv='{"proto":"h5","status":"unused","type":"all","sheet":"loss"}'>输返券</button><button type="button" class="pv__btn" data-view="win" data-pv='{"proto":"h5","status":"unused","type":"all","sheet":"win"}'>中奖加奖券</button></p>
+
+          <div class="blk"><div class="blk__t">弹层</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">打开</div><div class="rule__v"><span class="chip chip--new">新增</span>点卡片或「View details ›」，从底部往上弹出。</div></div>
+            <div class="rule__row"><div class="rule__k">关闭</div><div class="rule__v">点右上「×」或弹层外的灰色区域。<br>关闭后回到原本的列表位置。</div></div>
+            <div class="rule__row"><div class="rule__k">内容太长</div><div class="rule__v">弹层内上下滑动。</div></div>
+            <div class="rule__row"><div class="rule__k">由上到下</div><div class="rule__v">1. 券的抬头：券图、券名、Issued Date、Expiry Date（内容同卡片）。<br>2. 按钮。<br>3. Item Details：栏位清单。<br>4. Terms &amp; Conditions：条款。</div></div>
+            <div class="rule__row"><div class="rule__k">券名</div><div class="rule__v">完整显示，可以换行，不省略。</div></div>
+            <div class="rule__row"><div class="rule__k">按钮</div><div class="rule__v">文字、点了去哪里、能不能点，都跟这张券在卡片上的按钮一样（2.3）。</div></div>
+            <div class="rule__row"><div class="rule__k">Expiry Date</div><div class="rule__v">抬头和栏位清单都显示完整日期，不倒计时。</div></div>
+          </div></div>
+
+          <div class="blk"><div class="blk__t">每种道具都有的栏位</div><div class="tbl-scroll"><table class="t">
+            <thead><tr><th class="nw">栏位</th><th>显示什么</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">Status</td><td>这张券的状态：Unused、Unsettled、Used、Expired</td></tr>
+              <tr><td class="nw">Issue Date</td><td>发券时间，格式同卡片</td></tr>
+              <tr><td class="nw">Expiry Date</td><td>到期时间，格式同卡片</td></tr>
+              <tr><td class="nw">Source</td><td>后台发券记录的「活动名称」。<br>没有活动名称的券，这一行不显示。</td></tr>
+            </tbody>
+          </table></div></div>
+
+          <!-- 各道具的专属栏位：点上面哪一种，就只显示那一种 -->
+          <div class="blk" data-view-of="spin feat"><div class="blk__t"><span data-view-of="spin">免费旋转</span><span data-view-of="feat">道具卡</span>的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：免费旋转管理 › 免费项目配置</div><div class="tbl-scroll"><table class="t">
+            <thead><tr><th class="nw">栏位</th><th>取后台哪一栏</th><th>后台没填时</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">Total Spins</td><td>免费旋转/投注次数</td><td>必填，一定有</td></tr>
+              <tr><td class="nw">Spin Value</td><td>单次旋转/投注金额</td><td>这一行不显示</td></tr>
+              <tr><td class="nw">Provider</td><td>厂商</td><td>必填，一定有</td></tr>
+              <tr><td class="nw">Applicable Game</td><td>适用游戏。<br>内容同线上 ⓘ 弹窗的适用范围。</td><td>必填，一定有</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>流水倍数、流水有效期。<br>文字同卡片上的流水说明。</td><td>No Requirement</td></tr>
+              <tr><td class="nw">Max Winning Cap</td><td>中奖上限</td><td>No Requirement</td></tr>
+            </tbody>
+          </table></div><p class="rule__note">有些厂商在后台没有「流水倍数」「中奖上限」这两栏，同样显示 No Requirement。</p></div>
+
+          <div class="blk" data-view-of="bet"><div class="blk__t">免费投注的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：免费旋转管理 › 免费项目配置</div><div class="tbl-scroll"><table class="t">
+            <thead><tr><th class="nw">栏位</th><th>取后台哪一栏</th><th>后台没填时</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">Quantity</td><td>免费旋转/投注次数</td><td>必填，一定有</td></tr>
+              <tr><td class="nw">Free Bet Value</td><td>单次旋转/投注金额</td><td>这一行不显示</td></tr>
+              <tr><td class="nw">Provider</td><td>厂商</td><td>必填，一定有</td></tr>
+              <tr><td class="nw">Applicable Game</td><td>适用游戏；厂商是 ONLIVE 时取「代币类型」。<br>内容同线上 ⓘ 弹窗的适用范围。</td><td>必填，一定有</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>彩金流水倍数、彩金流水稽核效期。<br>文字同卡片上的流水说明。</td><td>No Requirement</td></tr>
+              <tr><td class="nw">Max Winning Cap</td><td>中奖上限</td><td>No Requirement</td></tr>
+            </tbody>
+          </table></div></div>
+
+          <div class="blk" data-view-of="sport"><div class="blk__t">体育投注券的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：优惠券管理 › 优惠券配置</div><div class="tbl-scroll"><table class="t">
+            <thead><tr><th class="nw">栏位</th><th>取后台哪一栏</th><th>后台没填时</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">Free Bet Value</td><td>投注面额</td><td>必填，一定有</td></tr>
+              <tr><td class="nw">Applicable Game</td><td>固定显示卡片上既有的「For Sports Betting」</td><td>—</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>后台没有这一栏</td><td>No Requirement</td></tr>
+            </tbody>
+          </table></div></div>
+
+          <div class="blk" data-view-of="dep"><div class="blk__t">存款券的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：优惠券管理 › 优惠券配置</div><div class="tbl-scroll"><table class="t">
+            <thead><tr><th class="nw">栏位</th><th>取后台哪一栏</th><th>后台没填时</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">Coupon Value</td><td>优惠比例</td><td>必填，一定有</td></tr>
+              <tr><td class="nw">Maximum Bonus</td><td>单笔奖金上限</td><td>No Requirement</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>奖金流水倍数</td><td>No Requirement</td></tr>
+            </tbody>
+          </table></div><p class="rule__note">不显示：Minimum Deposit、Applicable Deposit、固定优惠金额。后台没有这些配置。</p></div>
+
+          <div class="blk" data-view-of="loss"><div class="blk__t">输返券的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：优惠券管理 › 优惠券配置</div><div class="tbl-scroll"><table class="t">
+            <thead><tr><th class="nw">栏位</th><th>取后台哪一栏</th><th>后台没填时</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">Coupon Value</td><td>优惠比例</td><td>必填，一定有</td></tr>
+              <tr><td class="nw">Maximum Rebate</td><td>单笔奖金上限</td><td>No Requirement</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>奖金流水倍数</td><td>No Requirement</td></tr>
+            </tbody>
+          </table></div><p class="rule__note">不显示：Minimum Net Loss、Calculation Basis、固定券面额。后台没有这些配置。<br>不做 Claim 按钮。</p></div>
+
+          <div class="blk" data-view-of="win"><div class="blk__t">中奖加奖券的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：优惠券管理 › 优惠券配置</div><div class="tbl-scroll"><table class="t">
+            <thead><tr><th class="nw">栏位</th><th>取后台哪一栏</th><th>后台没填时</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">Coupon Value</td><td>优惠比例</td><td>必填，一定有</td></tr>
+              <tr><td class="nw">Maximum Bonus</td><td>单笔奖金上限</td><td>No Requirement</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>奖金流水倍数</td><td>No Requirement</td></tr>
+            </tbody>
+          </table></div></div>
+
+          <div class="blk"><div class="blk__t">显示规则</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">栏位顺序</div><div class="rule__v">先放这种道具的专属栏位（照上表由上到下），再放 Status、Issue Date、Expiry Date、Source。</div></div>
+            <div class="rule__row"><div class="rule__k">No Requirement</div><div class="rule__v">上表写「No Requirement」的栏位，后台没填、填 0、或这家厂商没有这一栏时，显示「No Requirement」，不留空白。</div></div>
+            <div class="rule__row"><div class="rule__k">金额、比例</div><div class="rule__v">金额带币别符号，例如 ₱1,000；比例带 %，例如 50%。<br>写法同卡片既有。</div></div>
+            <div class="rule__row"><div class="rule__k">不显示</div><div class="rule__v">剩余次数、剩余金额。<br>用在哪一款游戏（运营在后台「免费项目统计」的绑定游戏看）。</div></div>
+          </div></div>
+
+          <div class="blk"><div class="blk__t">Terms &amp; Conditions</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">显示</div><div class="rule__v"><span class="chip chip--new">新增</span>详情最下面一段条款文字。</div></div>
+            <div class="rule__row"><div class="rule__k">内容</div><div class="rule__v">文字由运营提供。<br>文字太长不省略，在弹层内往下滑。</div></div>
+          </div></div>
+        </article>
+
+        <!-- ============ 3.1 类型标签设置 ============ -->
+        <article class="panel" id="p-b1">
+          <div class="panel__head"><span class="panel__num">3.1</span><h2 class="panel__title">后台 · 类型标签设置</h2></div>
+          <p class="intro">让运营决定前台类型标签的先后顺序。<br>放在「优惠券管理」里，新增一个页签。</p>
+
+          <div class="blk"><div class="blk__t">页签</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">位置</div><div class="rule__v"><span class="chip chip--new">新增</span>优惠券管理 › 「类型标签设置」，排在「优惠券记录」后面。</div></div>
+            <div class="rule__row"><div class="rule__k">权限</div><div class="rule__v">看得到「优惠券管理」的账号就看得到、可以改。</div></div>
+          </div></div>
+
+          <div class="blk"><div class="blk__t">列表</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">资料</div><div class="rule__v">固定 5 条：Free Spins、Free Bets、Deposit、Loss Rebate、Winning Bonus。<br>不能新增、不能删除。<br>All 不在列表里，前台固定排第一个。</div></div>
+            <div class="rule__row"><div class="rule__k">栏位</div><div class="rule__v">类型标签、包含的道具、排序。<br>只有「排序」可以改，其他两栏只显示。</div></div>
+            <div class="rule__row"><div class="rule__k">包含的道具</div><div class="rule__v">固定对应，不能改（对应表见 2.2）。</div></div>
+          </div></div>
+
+          <div class="blk"><div class="blk__t">排序</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">规则</div><div class="rule__v">数字越大，前台越前面。<br>数字一样时，照本页列表由上到下的顺序。</div></div>
+            <div class="rule__row"><div class="rule__k">预设值</div><div class="rule__v">Free Spins 5、Free Bets 4、Deposit 3、Loss Rebate 2、Winning Bonus 1。</div></div>
+            <div class="rule__row"><div class="rule__k">输入限制</div><div class="rule__v">只能输入 0 到 9999 的整数。<br>不可留空。</div></div>
+            <div class="rule__row"><div class="rule__k">保存</div><div class="rule__v">改完按「保存」才生效。<br>成功提示「保存成功」，前台标签照新的顺序排。<br>有留空的格子：不保存，那一格标红，提示「请输入排序」。</div></div>
+          </div></div>
+        </article>
+
+        <!-- ============ 3.2 优惠券类别改名 ============ -->
+        <article class="panel" id="p-b2">
+          <div class="panel__head"><span class="panel__num">3.2</span><h2 class="panel__title">后台 · 优惠券类别改名</h2></div>
+          <p class="intro">优惠券类别「存送比例券」改名「存款券」。<br>只改名称，这种券的配置栏位、发放、使用规则都不变。</p>
+
+          <div class="blk"><div class="blk__t">改名</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">存送比例券</div><div class="rule__v"><span class="chip chip--mod">修改</span>改名「存款券」。</div></div>
+            <div class="rule__row"><div class="rule__k">输返券</div><div class="rule__v"><span class="chip chip--same">既有</span>不改名。</div></div>
+            <div class="rule__row"><div class="rule__k">其他两种</div><div class="rule__v"><span class="chip chip--same">既有</span>中奖加奖券、体育投注券不改名。</div></div>
+          </div></div>
+
+          <div class="blk"><div class="blk__t">哪些地方跟着改</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">后台</div><div class="rule__v">所有显示这个类别名称的地方：<br>优惠券配置的列表、类别筛选下拉、新增与编辑表单的「优惠券类别」；<br>优惠券记录、发券审核里显示类别的栏位与筛选。</div></div>
+            <div class="rule__row"><div class="rule__k">前台</div><div class="rule__v">卡片右侧的类别小字显示「Deposit Coupon」（2.3）。</div></div>
+            <div class="rule__row"><div class="rule__k">已发出的券</div><div class="rule__v">一起显示新名称，不分新旧。</div></div>
+          </div></div>
+        </article>
+
+        <!-- ============ 4 不改的既有 ============ -->
+        <article class="panel" id="p-same">
+          <div class="panel__head"><span class="panel__num">4</span><h2 class="panel__title">不改的既有</h2></div>
+          <p class="intro">下面这些这次都不动，照线上既有。</p>
+
+          <div class="blk"><div class="blk__t">前台</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">券的状态</div><div class="rule__v">什么时候算 Unused、Unsettled、Used、Expired。</div></div>
+            <div class="rule__row"><div class="rule__k">用券流程</div><div class="rule__v">按钮点了之后的跳转、选游戏弹窗、存款页带券。</div></div>
+            <div class="rule__row"><div class="rule__k">Rules 弹窗</div><div class="rule__v">内容与三个页签。</div></div>
+            <div class="rule__row"><div class="rule__k">卡片既有内容</div><div class="rule__v">券图、厂商名、次数角标、流水说明的文字写法。</div></div>
+            <div class="rule__row"><div class="rule__k">未登录</div><div class="rule__v">进这一页的处理。</div></div>
+          </div></div>
+
+          <div class="blk"><div class="blk__t">后台</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">优惠券管理</div><div class="rule__v">四种券的配置栏位、优惠券记录、赠送优惠券、发券审核。</div></div>
+            <div class="rule__row"><div class="rule__k">免费旋转管理</div><div class="rule__v">免费项目配置、记录、统计、发送记录。</div></div>
+          </div></div>
+
+          <div class="blk"><div class="blk__t">这次明确不做</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">抽奖倒计时</div><div class="rule__v">不做。</div></div>
+            <div class="rule__row"><div class="rule__k">Claim 按钮</div><div class="rule__v">输返券不新增领取流程。</div></div>
+            <div class="rule__row"><div class="rule__k">剩余次数</div><div class="rule__v">不显示。</div></div>
+            <div class="rule__row"><div class="rule__k">后台新栏位</div><div class="rule__v">不为最低存款金额、适用存款方式、最低净亏损、计算口径新增配置。</div></div>
+          </div></div>
+        </article>
+
+        <!-- ============ 5 待确认 ============ -->
+        <article class="panel" id="p-todo">
+          <div class="panel__head"><span class="panel__num">5</span><h2 class="panel__title">待确认</h2></div>
+          <p class="intro">下面几项还没定，不影响先看其他章节。</p>
+          <div class="tbl-scroll"><table class="t">
+            <thead><tr><th class="nw">项目</th><th>现在怎么写</th><th class="nw">等谁</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">条款文字</td><td>示意里的条款是占位文字。<br>每种道具的英文条款等运营提供。</td><td class="nw">运营</td></tr>
+              <tr><td class="nw">设计稿</td><td>类型标签、类型小标、详情弹层的样式，照企划书示意图画。<br>正式样式以设计稿为准。</td><td class="nw">设计</td></tr>
+              <tr><td class="nw">PC 版</td><td>还没画。H5 定案后补。</td><td class="nw">PM</td></tr>
+            </tbody>
+          </table></div>
+        </article>
+
+      </main>
+    </div>
+  </section>
+</div>
+
+<!-- ===================================================================
+     原型（前台 H5 ＋ 后台）。规格书模式下隐藏，由左栏 iframe 以 ?proto=1 载入
+     =================================================================== -->
+<div id="wrap">
+  <div class="demo-bar">
+    <span class="demo-bar__t">画面</span>
+    <button type="button" data-scr="h5" class="on">前台 H5 · My Bag</button>
+    <button type="button" data-scr="tags">后台 · 类型标签设置</button>
+    <button type="button" data-scr="coupon">后台 · 优惠券配置</button>
+  </div>
+
+  <!-- ============ 前台 H5 ============ -->
+  <section class="scr is-on" id="scr-h5" aria-label="前台 H5">
+    <div class="phone">
+      <header class="h5-top">
+        <button type="button" class="h5-top__back" aria-label="返回">‹</button>
+        <h1 class="h5-top__title">My Bag</h1>
+        <button type="button" class="h5-top__rules">Rules</button>
+      </header>
+      <nav class="h5-tabs" id="h5Tabs" aria-label="状态页签"></nav>
+      <nav class="h5-types" id="h5Types" aria-label="类型标签"></nav>
+      <main class="h5-list" id="h5List"></main>
+
+      <!-- 道具详情：底部弹层 -->
+      <div class="mask" id="sheetMask">
+        <section class="sheet" id="sheet" role="dialog" aria-label="道具详情"></section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 后台：类型标签设置 ============ -->
+  <section class="scr" id="scr-tags" aria-label="后台 类型标签设置">
+    <div class="adm">
+      <p class="adm__crumb">位置 › 优惠券管理</p>
+      <div class="el-tabs el-tabs--card el-tabs--top adm__tabs"><div class="el-tabs__header is-top"><div class="el-tabs__nav-wrap is-top"><div class="el-tabs__nav-scroll"><div class="el-tabs__nav is-top">
+        <div class="el-tabs__item is-top">优惠券配置</div>
+        <div class="el-tabs__item is-top">优惠券记录</div>
+        <div class="el-tabs__item is-top is-active">类型标签设置</div>
+      </div></div></div></div></div>
+      <div class="mk adm__newbox">
+      <div class="el-table el-table--fit el-table--border el-table--small">
+        <table class="el-table__body" style="width:100%">
+          <thead><tr><th class="is-leaf"><div class="cell">类型标签</div></th><th class="is-leaf"><div class="cell">包含的道具</div></th><th class="is-leaf"><div class="cell">排序</div></th></tr></thead>
+          <tbody id="tagRows"></tbody>
+        </table>
+      </div>
+      <div class="adm__foot"><button type="button" class="el-button el-button--primary el-button--small" id="tagSave">保存</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 后台：优惠券配置（类别改名） ============ -->
+  <section class="scr" id="scr-coupon" aria-label="后台 优惠券配置">
+    <div class="adm">
+      <p class="adm__crumb">位置 › 优惠券管理</p>
+      <div class="el-tabs el-tabs--card el-tabs--top adm__tabs"><div class="el-tabs__header is-top"><div class="el-tabs__nav-wrap is-top"><div class="el-tabs__nav-scroll"><div class="el-tabs__nav is-top">
+        <div class="el-tabs__item is-top is-active">优惠券配置</div>
+        <div class="el-tabs__item is-top">优惠券记录</div>
+        <div class="el-tabs__item is-top">类型标签设置</div>
+      </div></div></div></div></div>
+      <div class="adm__bar">
+        <span>优惠券系统开关</span>
+        <div class="el-switch is-checked"><span class="el-switch__core" style="width:40px;border-color:#409EFF;background-color:#409EFF"></span></div><span style="color:#409EFF">开启</span>
+      </div>
+      <div class="adm__bar">
+        <div class="el-select el-select--small adm__sel"><div class="el-input el-input--small el-input--suffix"><input class="el-input__inner" readonly placeholder="全部币别"><span class="el-input__suffix"><span class="el-input__suffix-inner"><i class="el-select__caret el-input__icon el-icon-arrow-up"></i></span></span></div></div>
+        <div class="el-select el-select--small adm__sel mk mk--mod"><div class="el-input el-input--small el-input--suffix"><input class="el-input__inner" readonly value="存款券"><span class="el-input__suffix"><span class="el-input__suffix-inner"><i class="el-select__caret el-input__icon el-icon-arrow-up"></i></span></span></div></div>
+        <div class="el-input el-input--small adm__inp"><input class="el-input__inner" placeholder="优惠券关键字"></div>
+        <button type="button" class="el-button el-button--primary el-button--small">查询</button>
+        <button type="button" class="el-button el-button--primary el-button--small">新增优惠券</button>
+      </div>
+      <div class="el-table el-table--fit el-table--border el-table--small">
+        <table class="el-table__body" style="width:100%">
+          <thead><tr><th class="is-leaf"><div class="cell">币种</div></th><th class="is-leaf"><div class="cell">优惠券名称</div></th><th class="is-leaf"><div class="cell">优惠券类别</div></th><th class="is-leaf"><div class="cell">操作人</div></th><th class="is-leaf"><div class="cell">创建时间</div></th><th class="is-leaf"><div class="cell">操作</div></th></tr></thead>
+          <tbody>
+            <tr><td><div class="cell">PHP</div></td><td><div class="cell">Deposit Bonus 50%</div></td><td><div class="cell"><span class="mk mk--mod mk--inline">存款券</span></div></td><td><div class="cell">admin01</div></td><td><div class="cell">2026/11/17 14:59:37</div></td><td><div class="cell"><span class="adm__link">编辑</span><span class="adm__link">删除</span></div></td></tr>
+            <tr><td><div class="cell">PHP</div></td><td><div class="cell">Loss Rebate 50%</div></td><td><div class="cell">输返券</div></td><td><div class="cell">admin01</div></td><td><div class="cell">2026/11/17 15:00:05</div></td><td><div class="cell"><span class="adm__link">编辑</span><span class="adm__link">删除</span></div></td></tr>
+            <tr><td><div class="cell">PHP</div></td><td><div class="cell">Winning Bonus 50%</div></td><td><div class="cell">中奖加奖券</div></td><td><div class="cell">admin01</div></td><td><div class="cell">2026/11/17 15:00:24</div></td><td><div class="cell"><span class="adm__link">编辑</span><span class="adm__link">删除</span></div></td></tr>
+            <tr><td><div class="cell">PHP</div></td><td><div class="cell">Sports Voucher</div></td><td><div class="cell">体育投注券</div></td><td><div class="cell">admin01</div></td><td><div class="cell">2026/11/17 15:00:39</div></td><td><div class="cell"><span class="adm__link">编辑</span><span class="adm__link">删除</span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ==========================================================================
+   原型程序（前台 H5 ＋ 后台）
+   ========================================================================== */
+
+/* --- 类型标签：key＝程序用的代号，name＝前台显示的英文，sort＝后台排序（数字越大越前面） --- */
+var TYPES = [
+  { key:'spin', name:'Free Spins',    has:'免费旋转、道具卡',     sort:5, cls:'' },
+  { key:'bet',  name:'Free Bets',     has:'免费投注、体育投注券', sort:4, cls:'ttag--bet' },
+  { key:'dep',  name:'Deposit',       has:'存款券',               sort:3, cls:'ttag--dep' },
+  { key:'loss', name:'Loss Rebate',   has:'输返券',               sort:2, cls:'ttag--loss' },
+  { key:'win',  name:'Winning Bonus', has:'中奖加奖券',           sort:1, cls:'ttag--win' }
+];
+function typeOf(k){ return TYPES.filter(function(t){ return t.key===k; })[0]; }
+function sortedTypes(){ return TYPES.slice().sort(function(a,b){ return b.sort-a.sort; }); }   /* 数字一样时照原本顺序 */
+
+/* --- 示意用的时间：发券时间往回推，到期时间从现在往后推，倒计时才会动 --- */
+var NOW = Date.now(), H = 3600e3, D = 24*H;
+function two(n){ return (n<10?'0':'')+n; }
+function fmtDate(ms){ var d=new Date(ms); return two(d.getMonth()+1)+'/'+two(d.getDate())+'/'+d.getFullYear()+' '+two(d.getHours())+':'+two(d.getMinutes())+':'+two(d.getSeconds()); }
+function fmtLeft(ms){ var s=Math.max(0,Math.floor((ms-Date.now())/1000)); return 'Expires in '+Math.floor(s/86400)+'d '+two(Math.floor(s%86400/3600))+':'+two(Math.floor(s%3600/60))+':'+two(s%60); }
+
+/* --- 条款：正式文字等运营提供，这里是占位 --- */
+var TERMS = {
+  spin:'These free spins are valid only for the specified game and provider. The free spins will expire automatically after the validity period and cannot be exchanged for cash or other rewards.',
+  other:'Terms and conditions for this item will be provided by Operations.'
+};
+
+/* --- 示意资料：id 同时是规格书 2.4 分页用的代号。rows＝这种道具的专属栏位 --- */
+var ITEMS = [
+  { id:'spin', type:'spin', st:'unused', art:'spin', pic:'FREE<br>SPIN', firm:'ACEWIN', x:'X10', name:'ACEWIN Free Spin', issued:NOW-2*H, exp:NOW+2*D+23*H+3599e3, btn:'Play Now', src:'Daily Check-in',
+    rows:[['Total Spins','10'],['Spin Value','₱100'],['Provider','ACEWIN'],['Applicable Game','Super Bar, Super Acewin 1000, Lucky Riches'],['Turnover Requirement','No Requirement'],['Max Winning Cap','No Requirement']] },
+  { id:'feat', type:'spin', st:'unused', art:'feat', pic:'FREE<br>FEATURE', firm:'Vertex Play', x:'X10', name:'Feature Card', issued:NOW-5*H, exp:NOW+19*H, btn:'Play Now', src:'',
+    rows:[['Total Spins','10'],['Spin Value','₱10'],['Provider','Vertex Play'],['Applicable Game','All Vertex Play games'],['Turnover Requirement','No Requirement'],['Max Winning Cap','₱500']] },
+  { id:'bet', type:'bet', st:'unused', art:'bet', pic:'FREE<br>BET', firm:'ONLIVE', x:'X31', name:'Baccarat Free Bet', issued:NOW-1*D, exp:NOW+6*D, btn:'Play Now', src:'Weekly Card', wager:'*31x bonus wagering, 1-day limit',
+    rows:[['Quantity','31'],['Free Bet Value','₱31'],['Provider','ONLIVE'],['Applicable Game','Baccarat'],['Turnover Requirement','31x bonus wagering, 1-day limit'],['Max Winning Cap','No Requirement']] },
+  { id:'sport', type:'bet', st:'unused', art:'sport', pic:'SPORTS', name:'Sports Voucher', sub:'For Sports Betting', val:'₱100', cat:'SportsVoucher', issued:NOW-1*D, exp:NOW+2*D, btn:'Play Now', src:'Recharge Bonus',
+    rows:[['Free Bet Value','₱100'],['Applicable Game','For Sports Betting'],['Turnover Requirement','No Requirement']] },
+  { id:'dep', type:'dep', st:'unused', name:'Deposit Bonus 50%', sub:'Single reward limit ₱1,000,2x turnover requirement', val:'50%', cat:'Deposit Coupon', issued:NOW-1*D, exp:NOW+2*D, btn:'Deposit Now', src:'Task Reward',
+    rows:[['Coupon Value','50%'],['Maximum Bonus','₱1,000'],['Turnover Requirement','2x turnover requirement']] },
+  { id:'loss', type:'loss', st:'unused', name:'Loss Rebate 50%', sub:'Single reward limit ₱1,000,2x turnover requirement', val:'50%', cat:'Rebate Coupon', issued:NOW-1*D, exp:NOW+2*D, btn:'Use Now', src:'',
+    rows:[['Coupon Value','50%'],['Maximum Rebate','₱1,000'],['Turnover Requirement','2x turnover requirement']] },
+  { id:'win', type:'win', st:'unused', name:'Winning Bonus 50%', sub:'Single reward limit ₱1,000,2x turnover requirement', val:'50%', cat:'Bonus Coupon', issued:NOW-1*D, exp:NOW+2*D, btn:'Use Now', src:'Invite Friends',
+    rows:[['Coupon Value','50%'],['Maximum Bonus','₱1,000'],['Turnover Requirement','No Requirement']] },
+
+  { id:'u1', type:'spin', st:'used', art:'spin', pic:'FREE<br>SPIN', firm:'JILI', x:'X10', name:'JILI Free Spin', issued:NOW-9*D, exp:NOW-2*D, src:'',
+    rows:[['Total Spins','10'],['Provider','JILI'],['Applicable Game','Super Ace, Golden Empire'],['Turnover Requirement','No Requirement'],['Max Winning Cap','No Requirement']] },
+  { id:'u2', type:'bet', st:'used', art:'sport', pic:'SPORTS', name:'Sports Voucher', sub:'For Sports Betting', val:'₱100', cat:'SportsVoucher', issued:NOW-3*D, exp:NOW+1*D, src:'Recharge Bonus',
+    rows:[['Free Bet Value','₱100'],['Applicable Game','For Sports Betting'],['Turnover Requirement','No Requirement']] },
+  { id:'u3', type:'dep', st:'used', name:'Deposit Bonus 10%', sub:'Single reward limit ₱100,5x turnover requirement', val:'10%', cat:'Deposit Coupon', issued:NOW-12*D, exp:NOW-2*D, src:'',
+    rows:[['Coupon Value','10%'],['Maximum Bonus','₱100'],['Turnover Requirement','5x turnover requirement']] },
+
+  { id:'e1', type:'bet', st:'expired', art:'bet', pic:'FREE<br>BET', firm:'ONLIVE', x:'X44', name:'SicBo Free Bet', issued:NOW-30*D, exp:NOW-20*D, src:'', wager:'*44x bonus wagering, 11-day limit',
+    rows:[['Quantity','44'],['Free Bet Value','₱44'],['Provider','ONLIVE'],['Applicable Game','SicBo'],['Turnover Requirement','44x bonus wagering, 11-day limit'],['Max Winning Cap','No Requirement']] },
+  { id:'e2', type:'loss', st:'expired', name:'Loss Rebate 10%', sub:'Single reward limit ₱100,5x turnover requirement', val:'10%', cat:'Rebate Coupon', issued:NOW-40*D, exp:NOW-30*D, src:'',
+    rows:[['Coupon Value','10%'],['Maximum Rebate','₱100'],['Turnover Requirement','5x turnover requirement']] }
+];
+var STATUS = [ { key:'unused', name:'Unused' }, { key:'unsettled', name:'Unsettled' }, { key:'used', name:'Used' }, { key:'expired', name:'Expired' } ];
+var curStatus = 'unused', curType = 'all';
+function itemOf(id){ return ITEMS.filter(function(i){ return i.id===id; })[0]; }
+
+/* --- 画面片段 --- */
+function artHtml(i){
+  if(!i.art) return '';
+  return '<div class="card__img"><div class="art art--'+i.art+'"><div class="art__pic">'+i.pic+'</div>'
+    + (i.firm ? '<span class="art__firm">'+i.firm+'</span>' : '') + (i.x ? '<span class="art__x">'+i.x+'</span>' : '') + '</div></div>';
+}
+function tagHtml(i){ var t = typeOf(i.type); return '<span class="ttag '+t.cls+'">'+t.name+'</span>'; }
+/* 按钮：未使用＝各道具自己的文字；其他状态＝灰色的状态名（照既有） */
+function btnHtml(i, big){
+  var off = i.st !== 'unused', txt = off ? STATUS.filter(function(s){ return s.key===i.st; })[0].name : i.btn;
+  return '<button type="button" class="btn'+(off?' btn--off':'')+(big?' btn--lg':'')+'"'+(off?' disabled':'')+' onclick="event.stopPropagation()">'+txt+'</button>';
+}
+/* 到期那一行：未使用＝倒计时（data-exp 让计时器每秒更新）；其他＝日期 */
+function expLine(i){
+  return i.st === 'unused' ? '<span class="card__line" data-exp="'+i.exp+'">'+fmtLeft(i.exp)+'</span>'
+                           : '<span class="card__line">Expiry Date: '+fmtDate(i.exp)+'</span>';
+}
+function cardHtml(i){
+  return '<article class="card" data-id="'+i.id+'" onclick="openSheet(\''+i.id+'\')">' + artHtml(i)
+    + '<div class="card__body"><div class="card__top"><span class="card__name">'+i.name+'</span>'+tagHtml(i)+'</div>'
+    + (i.sub ? '<div class="card__sub">'+i.sub+'</div>' : '')
+    + '<span class="card__line">Issued Date: '+fmtDate(i.issued)+'</span>' + expLine(i)
+    + (i.wager ? '<span class="card__line">'+i.wager+'</span>' : '')
+    + '<button type="button" class="card__link">View details ›</button></div>'
+    + '<div class="card__side">' + (i.val ? '<span class="card__val">'+i.val+'</span><span class="card__cat">'+i.cat+'</span>' : '')
+    + btnHtml(i) + '</div></article>';
+}
+
+/* --- 重画前台 --- */
+function renderH5(){
+  document.getElementById('h5Tabs').innerHTML = STATUS.map(function(s){
+    var n = ITEMS.filter(function(i){ return i.st===s.key; }).length;      /* 张数＝这个状态全部类型，不随类型筛选变 */
+    return '<button type="button" class="h5-tabs__b'+(s.key===curStatus?' is-on':'')+'" onclick="setStatus(\''+s.key+'\')">'+s.name+'('+n+')</button>';
+  }).join('');
+  document.getElementById('h5Types').innerHTML = [{ key:'all', name:'All' }].concat(sortedTypes()).map(function(t){
+    return '<button type="button" class="h5-types__b'+(t.key===curType?' is-on':'')+'" onclick="setType(\''+t.key+'\')">'+t.name+'</button>';
+  }).join('');
+  var list = ITEMS.filter(function(i){ return i.st===curStatus && (curType==='all' || i.type===curType); });
+  document.getElementById('h5List').innerHTML = list.length ? list.map(cardHtml).join('')
+    : '<div class="h5-empty"><div class="h5-empty__ico">🗂️</div>There does not have any content.</div>';
+}
+function setStatus(k){ curStatus = k; renderH5(); }      /* 切状态：类型标签保留 */
+function setType(k){ curType = k; renderH5(); }
+
+/* --- 道具详情 --- */
+function openSheet(id){
+  var i = itemOf(id); if(!i) return;
+  var st = STATUS.filter(function(s){ return s.key===i.st; })[0].name;
+  var rows = i.rows.concat([
+    ['Status', '<span class="pill'+(i.st==='unused'?'':' pill--grey')+'">'+st+'</span>'],
+    ['Issue Date', fmtDate(i.issued)], ['Expiry Date', fmtDate(i.exp)]
+  ]);
+  if(i.src) rows.push(['Source', i.src]);                /* 没有活动名称就不显示这一行 */
+  document.getElementById('sheet').innerHTML = '<div class="sheet__bar"></div><button type="button" class="sheet__x" aria-label="关闭" onclick="closeSheet()">×</button>'
+    + '<div class="sheet__head">' + artHtml(i) + '<div><div class="sheet__name">'+i.name+'</div>'
+    + '<span class="card__line">Issued Date: '+fmtDate(i.issued)+'</span><span class="card__line">Expiry Date: '+fmtDate(i.exp)+'</span></div></div>'
+    + btnHtml(i, true)
+    + '<h2 class="sheet__h">Item Details</h2><dl class="dl">'
+    + rows.map(function(r){ return '<div class="dl__row"><dt class="dl__k">'+r[0]+'</dt><dd class="dl__v">'+r[1]+'</dd></div>'; }).join('') + '</dl>'
+    + '<div class="terms" style="margin-top:14px"><h2 class="terms__t">Terms &amp; Conditions</h2><p>'+(i.type==='spin'?TERMS.spin:TERMS.other)+'</p></div>';
+  document.getElementById('sheetMask').classList.add('is-open');
+}
+function closeSheet(){ document.getElementById('sheetMask').classList.remove('is-open'); }
+document.getElementById('sheetMask').addEventListener('click', function(e){ if(e.target === this) closeSheet(); });
+
+/* --- 倒计时：每秒更新所有未使用的卡片 --- */
+setInterval(function(){ document.querySelectorAll('[data-exp]').forEach(function(el){ el.textContent = fmtLeft(Number(el.dataset.exp)); }); }, 1000);
+
+/* --- 后台：类型标签设置 --- */
+function renderTags(){
+  document.getElementById('tagRows').innerHTML = TYPES.map(function(t){
+    return '<tr><td><div class="cell">'+t.name+'</div></td><td><div class="cell">'+t.has+'</div></td>'
+      + '<td><div class="cell"><div class="el-input el-input--small adm__sort"><input class="el-input__inner" inputmode="numeric" maxlength="4" data-type="'+t.key+'" value="'+t.sort+'" aria-label="'+t.name+' 排序"></div></div></td></tr>';
+  }).join('');
+}
+/* 保存：有留空就标红不保存；都有值就存起来，前台标签照新顺序排 */
+document.getElementById('tagSave').addEventListener('click', function(){
+  var ok = true, inputs = document.querySelectorAll('#tagRows input');
+  inputs.forEach(function(inp){ var bad = !/^\d{1,4}$/.test(inp.value.trim()); inp.style.borderColor = bad ? '#F56C6C' : ''; if(bad) ok = false; });
+  if(!ok){ toast('请输入排序', 'error'); return; }
+  inputs.forEach(function(inp){ typeOf(inp.dataset.type).sort = Number(inp.value); });
+  renderH5(); toast('保存成功', 'success');
+});
+function toast(msg, kind){
+  var el = document.createElement('div'); el.className = 'el-message el-message--'+kind; el.style.cssText = 'top:20px;z-index:3000';
+  el.innerHTML = '<i class="el-message__icon el-icon-'+kind+'"></i><p class="el-message__content">'+msg+'</p>';
+  document.body.appendChild(el); setTimeout(function(){ el.remove(); }, 1800);
+}
+
+/* --- 切换画面（h5／tags／coupon） --- */
+function go(name){
+  document.querySelectorAll('.scr').forEach(function(s){ s.classList.toggle('is-on', s.id === 'scr-'+name); });
+  document.querySelectorAll('.demo-bar button').forEach(function(b){ b.classList.toggle('on', b.dataset.scr === name); });
+}
+document.querySelectorAll('.demo-bar button').forEach(function(b){ b.addEventListener('click', function(){ go(b.dataset.scr); }); });
+
+renderH5(); renderTags();
+</script>
+
+<script>
+/* ==========================================================================
+   规格书控制程序：左栏 iframe 载入本档自己（?proto=1）；右栏目录；两边连动。只在规格书模式跑
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (!document.documentElement.classList.contains('spec-mode')) return;
+
+  var CHAPTERS = [
+    { num: '1', title: '总览' },
+    { num: '2', title: '前台：看到什么' },
+    { num: '3', title: '后台：怎么配' },
+    { num: '4', title: '不改的既有' },
+    { num: '5', title: '待确认' }
+  ];
+  var PANELS = [
+    { id: 'p-map',  chap: '1', nav: '总览' },
+    { id: 'p-f1',   chap: '2', num: '2.1', nav: '页面名称与状态页签', proto: 'h5', status: 'unused', type: 'all', anchor: '.h5-top' },
+    { id: 'p-f2',   chap: '2', num: '2.2', nav: '类型标签',           proto: 'h5', status: 'unused', type: 'all', anchor: '.h5-types' },
+    { id: 'p-f3',   chap: '2', num: '2.3', nav: '道具卡片',           proto: 'h5', status: 'unused', type: 'all' },
+    { id: 'p-f4',   chap: '2', num: '2.4', nav: '道具详情',           proto: 'h5', status: 'unused', type: 'all', sheet: 'spin' },
+    { id: 'p-b1',   chap: '3', num: '3.1', nav: '类型标签设置',       proto: 'admin', go: 'tags' },
+    { id: 'p-b2',   chap: '3', num: '3.2', nav: '优惠券类别改名',     proto: 'admin', go: 'coupon' },
+    { id: 'p-same', chap: '4', nav: '不改的既有' },
+    { id: 'p-todo', chap: '5', nav: '待确认' }
+  ];
+
+  var side = 'h5';
+  var lastPanel = { admin: 'p-b1', h5: 'p-f1' };
+  var byId = {}; PANELS.forEach(function (p) { byId[p.id] = p; });
+  var frame = document.getElementById('protoFrame'), fallback = document.getElementById('protoFallback'), modeLabel = document.getElementById('protoMode');
+  var linkToggle = document.getElementById('linkToggle'), nav = document.getElementById('specNav'), specScroll = document.getElementById('specScroll'), btnGoto = document.getElementById('btnGoto');
+  var current = PANELS[0].id, pending = null, protoReady = false, giveUpTimer;
+  function hasProto(p) { return !!(p && p.proto); }
+  function setSide(next) { if (!next || next === side) return; side = next; document.querySelectorAll('.side-switch__btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.side === side)); }); }
+  document.querySelectorAll('.side-switch__btn').forEach(function (b) { b.addEventListener('click', function () { setSide(b.dataset.side); if (linkToggle.checked) showPanel(lastPanel[side], true); send(byId[lastPanel[side]]); }); });
+
+  /* 目录：第一列大章，第二列只摊开当前章的小节 */
+  function navRow(cls, num, text, targetId, extra, box) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = cls + (extra ? ' ' + extra : '');
+    b.innerHTML = '<span class="spec-nav__n"></span><span class="spec-nav__t"></span>';
+    b.firstChild.textContent = num; b.lastChild.textContent = text; b.dataset.target = targetId;
+    b.addEventListener('click', function () { showPanel(targetId, false); }); box.appendChild(b); return b;
+  }
+  var chRow = document.createElement('div'); chRow.className = 'spec-nav__chs'; nav.appendChild(chRow);
+  CHAPTERS.forEach(function (c) {
+    var kids = PANELS.filter(function (p) { return p.chap === c.num; }), subs = kids.filter(function (p) { return p.num; });
+    var row = navRow('spec-nav__ch', c.num, c.title, kids[0].id, subs.length ? '' : 'is-leaf', chRow); row.dataset.chap = c.num;
+    if (!subs.length) return;
+    var subRow = document.createElement('div'); subRow.className = 'spec-nav__subs'; subRow.dataset.chap = c.num; nav.appendChild(subRow);
+    subs.forEach(function (p) { navRow('spec-nav__item', p.num, p.nav, p.id, '', subRow); });
+  });
+
+  function showPanel(id, fromProto) {
+    var p = byId[id]; if (!p) return;
+    current = id;
+    document.querySelectorAll('.panel').forEach(function (el) { el.classList.toggle('is-on', el.id === id); });
+    nav.querySelectorAll('.spec-nav__item').forEach(function (b) { b.setAttribute('aria-current', String(b.dataset.target === id)); });
+    nav.querySelectorAll('.spec-nav__ch').forEach(function (b) { b.setAttribute('aria-current', String(b.dataset.chap === p.chap)); });
+    nav.querySelectorAll('.spec-nav__subs').forEach(function (r) { r.classList.toggle('is-on', r.dataset.chap === p.chap); });
+    if (p.proto) lastPanel[p.proto] = id;
+    btnGoto.hidden = !hasProto(p);
+    specScroll.scrollTop = 0;
+    if (fromProto || !linkToggle.checked || !hasProto(p)) return;
+    setSide(p.proto);
+    /* 这一节有分页钮时，送出目前选中的那一颗（例如 2.4 选了哪种道具） */
+    var on = document.querySelector('#' + id + ' .pv__btn[aria-pressed="true"]');
+    send(on ? JSON.parse(on.dataset.pv) : p);
+  }
+  function send(p) {
+    if (!p) return;
+    if (!protoReady) { pending = p; return; }
+    var d = { src: 'spec' }; for (var k in p) if (k !== 'id' && k !== 'chap' && k !== 'num' && k !== 'nav') d[k] = p[k];
+    frame.contentWindow.postMessage(d, '*');
+  }
+  btnGoto.addEventListener('click', function () { send(byId[current]); });
+
+  /* 中间分隔条可拖；「放大示意」把规格书收起来 */
+  var shell = document.getElementById('specShell'), splitter = document.getElementById('splitter');
+  try { var savedW = localStorage.getItem('bagSpec.protoW'); if (savedW) shell.style.setProperty('--proto-w', savedW); } catch (e) {}
+  splitter.addEventListener('mousedown', function (e) {
+    e.preventDefault(); shell.classList.add('is-dragging');
+    function move(ev) { var w = Math.round(ev.clientX - shell.getBoundingClientRect().left); shell.style.setProperty('--proto-w', w + 'px'); }
+    function up() { shell.classList.remove('is-dragging'); document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); try { localStorage.setItem('bagSpec.protoW', shell.style.getPropertyValue('--proto-w')); } catch (e) {} }
+    document.addEventListener('mousemove', move); document.addEventListener('mouseup', up);
+  });
+  splitter.addEventListener('dblclick', function () { shell.style.removeProperty('--proto-w'); try { localStorage.removeItem('bagSpec.protoW'); } catch (e) {} });
+  function setWide(on) { shell.classList.toggle('is-wide', on); try { localStorage.setItem('bagSpec.wide', on ? '1' : ''); } catch (e) {} }
+  document.getElementById('btnWide').addEventListener('click', function () { setWide(true); });
+  document.getElementById('btnUnwide').addEventListener('click', function () { setWide(false); });
+  try { if (localStorage.getItem('bagSpec.wide') === '1') setWide(true); } catch (e) {}
+
+  /* 同一节里多个画面：按钮当分页，data-view-of 的区块只在选中时显示 */
+  function selectView(b) {
+    var panel = b.closest('.panel'), v = b.dataset.view; if (!panel || !v) return;
+    b.closest('.pv').querySelectorAll('.pv__btn[data-view]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    panel.querySelectorAll('[data-view-of]').forEach(function (el) { el.classList.toggle('is-on', el.dataset.viewOf.split(' ').indexOf(v) > -1); });
+  }
+  document.querySelectorAll('.pv').forEach(function (pv) { var first = pv.querySelector('.pv__btn[data-view]'); if (first) selectView(first); });
+  document.querySelectorAll('.pv__btn').forEach(function (b) { b.addEventListener('click', function () { selectView(b); var q = JSON.parse(b.dataset.pv); setSide(q.proto); send(q); }); });
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {}; if (d.src !== 'proto') return;
+    if (d.type === 'ready') {
+      protoReady = true; clearTimeout(giveUpTimer); fallback.classList.add('hidden');
+      modeLabel.textContent = ''; modeLabel.hidden = true;
+      if (pending) { var q = pending; pending = null; send(q); }
+    }
+  });
+
+  function load() {
+    protoReady = false; fallback.classList.add('hidden'); modeLabel.hidden = false; modeLabel.textContent = '载入中…';
+    frame.src = location.href.split(/[?#]/)[0] + '?proto=1';
+    giveUpTimer = setTimeout(function () { if (!protoReady) { fallback.classList.remove('hidden'); modeLabel.hidden = false; modeLabel.textContent = '原型载入失败'; } }, 4000);
+  }
+  load();
+  showPanel(PANELS[0].id, true);
+})();
+</script>
+
+<script>
+/* ===== 桥接程序（规格书左栏连动用）=====
+   单独开启原型时（window.parent === window）完全不作用。⚠ 请勿删除，删了规格书就不会连动。 */
+(function(){
+  if (window.parent === window) return;
+  var css = document.createElement('style');
+  css.textContent = '.spec-hl{outline:3px solid #3b7cf6!important;outline-offset:-3px;}'
+    + '.demo-bar{display:none!important;}body{padding:12px!important;}.phone{max-height:calc(100vh - 24px);}';   /* 左栏不放切换条：画面由右栏章节带 */
+  document.head.appendChild(css);
+  function tell(d){ d.src = 'proto'; window.parent.postMessage(d, '*'); }
+  function flash(sel){
+    document.querySelectorAll('.spec-hl').forEach(function(x){ x.classList.remove('spec-hl'); });
+    var el = sel && document.querySelector(sel); if (el) el.classList.add('spec-hl');
+  }
+  window.addEventListener('message', function(e){
+    var d = e.data || {}; if (d.src !== 'spec') return;
+    closeSheet(); flash(null);
+    if (d.proto === 'admin') { go(d.go || 'tags'); window.scrollTo(0, 0); return; }
+    go('h5');
+    curStatus = d.status || 'unused'; curType = d.type || 'all'; renderH5();
+    document.getElementById('h5List').scrollTop = 0;
+    if (d.sheet) openSheet(d.sheet);
+    if (d.anchor) flash(d.anchor);
+  });
+  tell({type:'ready'});
+})();
+</script>
+</body>
+</html>
