@@ -95,6 +95,8 @@ html:not(.spec-mode) body{ margin:0; padding:16px; background:#e9ecf1; font-fami
 .art--bet .art__pic{ background:linear-gradient(160deg,#d68cff,#8a3df0); }  .art--bet .art__firm{ background:#8a3df0; }
 .art--feat .art__pic{ background:linear-gradient(160deg,#7fd4ff,#2f8df0); } .art--feat .art__firm{ background:#2f9df0; }
 .art--sport .art__pic{ background:linear-gradient(160deg,#ffd257,#f59a1b); border-radius:8px; height:66px; }
+/* 还没有设计稿的券图：灰色虚线框，写明「示意图 待设计」 */
+.art--todo .art__pic{ height:66px; border-radius:8px; background:#f3f4f6; border:1.5px dashed #9aa3b2; color:#5b6472; font-size:12px; font-weight:600; line-height:1.35; letter-spacing:0; box-sizing:border-box; }
 
 /* === 道具详情：底部弹层（新增） === */
 .mask{ position:absolute; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-end; z-index:5; }
@@ -533,6 +535,13 @@ html.spec-mode #protoRoot{display:none!important;}
 #specShell table.t th{ background:#f3f6fb; color: var(--c-text); }
 #specShell table.t td{ line-height:1.75; }
 #specShell table.t .nw{ white-space:nowrap; }
+/* 2.4 的四栏表：栏宽固定分配、字一律可换行，窗口再窄也不会被切掉（要放在上面几条后面才盖得过） */
+#specShell table.t.t--4{ table-layout:fixed; width:100%; }
+#specShell table.t.t--4 th, #specShell table.t.t--4 td{ white-space:normal; overflow-wrap:anywhere; word-break:break-word; }
+#specShell table.t.t--4 th:nth-child(1){ width:22%; }
+#specShell table.t.t--4 th:nth-child(2){ width:26%; }
+#specShell table.t.t--4 th:nth-child(3){ width:27%; }
+#specShell table.t.t--4 th:nth-child(4){ width:25%; }
 #p-i18n table.t{ font-size:.78rem; line-height:1.5; }
 #p-i18n table.t td, #p-i18n table.t th{ padding:6px 8px; vertical-align:top; }
 #p-i18n table.t td:first-child{ min-width:7em; }
@@ -747,7 +756,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           <div class="blk"><div class="blk__t">怎么读</div><div class="rule">
             <div class="rule__row"><div class="rule__k">左右两栏</div><div class="rule__v">左边是示意画面，右边是规则。<br>点右边的章节，左边跳到对应画面。</div></div>
             <div class="rule__row"><div class="rule__k">标记</div><div class="rule__v"><span class="chip chip--new">新增</span>线上没有，这次加的。<br><span class="chip chip--mod">修改</span>线上有，这次改了内容或逻辑。<br><span class="chip chip--same">既有</span>线上有，这次不动。</div></div>
-            <div class="rule__row"><div class="rule__k">示意的范围</div><div class="rule__v">前台只画 H5。PC 版等 H5 定案后再补（见第 5 节）。<br>券图在线上是图片，示意用色块代替。</div></div>
+            <div class="rule__row"><div class="rule__k">示意的范围</div><div class="rule__v">前台只画 H5。PC 版等 H5 定案后再补（见第 5 节）。<br>线上已有的券图是图片，示意用色块代替。<br>还没有设计稿的券图，用灰色虚线框标「示意图 待设计」。</div></div>
           </div></div>
 
           <div class="blk"><div class="blk__t">这次改什么</div><div class="tbl-scroll"><table class="t">
@@ -755,7 +764,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <tbody>
               <tr><td class="nw">前台 · 页面名称</td><td><span class="chip chip--mod">修改</span>My Voucher 改成 My Bag</td><td class="nw">2.1</td></tr>
               <tr><td class="nw">前台 · 类型标签</td><td><span class="chip chip--new">新增</span>状态页签下面一排类型标签，可以筛选</td><td class="nw">2.2</td></tr>
-              <tr><td class="nw">前台 · 道具卡片</td><td><span class="chip chip--new">新增</span>类型小标、「View details」<br><span class="chip chip--mod">修改</span>到期时间改倒计时、按钮文字依道具不同</td><td class="nw">2.3</td></tr>
+              <tr><td class="nw">前台 · 道具卡片</td><td><span class="chip chip--new">新增</span>类型小标、「View details」、存款券／输返券／中奖加奖券的券图<br><span class="chip chip--mod">修改</span>到期时间改倒计时、按钮文字依道具不同</td><td class="nw">2.3</td></tr>
               <tr><td class="nw">前台 · 道具详情</td><td><span class="chip chip--new">新增</span>底部弹层，7 种道具各自的栏位</td><td class="nw">2.4</td></tr>
               <tr><td class="nw">后台 · 类型标签设置</td><td><span class="chip chip--new">新增</span>设置前台类型标签的排序</td><td class="nw">3.1</td></tr>
               <tr><td class="nw">后台 · 优惠券类别</td><td><span class="chip chip--mod">修改</span>「存送比例券」改名「存款券」</td><td class="nw">3.2</td></tr>
@@ -831,11 +840,12 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
         <!-- ============ 2.3 道具卡片 ============ -->
         <article class="panel" id="p-f3">
           <div class="panel__head"><span class="panel__num">2.3</span><h2 class="panel__title">前台 · 道具卡片</h2></div>
-          <p class="intro">卡片维持线上的样子。<br>这次加类型小标和「View details」，到期时间改倒计时，按钮文字依道具不同。</p>
+          <p class="intro">卡片维持线上的样子。<br>这次加类型小标和「View details」，三种券补上券图，到期时间改倒计时，按钮文字依道具不同。</p>
           <p class="pv">点一个看：<button type="button" class="pv__btn" data-view="unused" data-pv='{"proto":"h5","status":"unused","type":"all"}'>Unused</button><button type="button" class="pv__btn" data-view="used" data-pv='{"proto":"h5","status":"used","type":"all"}'>Used</button><button type="button" class="pv__btn" data-view="expired" data-pv='{"proto":"h5","status":"expired","type":"all"}'>Expired</button></p>
 
           <div class="blk"><div class="blk__t">卡片上的内容</div><div class="rule">
             <div class="rule__row"><div class="rule__k">既有内容</div><div class="rule__v"><span class="chip chip--same">既有</span>券图、厂商名、次数角标、券名、Issued Date、流水说明、右侧的面额或比例，全部照既有。</div></div>
+            <div class="rule__row"><div class="rule__k">新的券图</div><div class="rule__v"><span class="chip chip--new">新增</span>存款券、输返券、中奖加奖券线上没有券图，这次加上，位置同其他券的券图。<br>图还没有设计稿，示意画成灰色虚线框「示意图 待设计」（见第 5 节）。<br>右侧的比例、类别小字照既有，不变。</div></div>
             <div class="rule__row"><div class="rule__k">类型小标</div><div class="rule__v"><span class="chip chip--new">新增</span>券名右边显示这张券的类型，文字跟类型标签一样（2.2 的表）。<br>券名和小标一行放不下时，券名用「…」省略，小标完整显示。</div></div>
             <div class="rule__row"><div class="rule__k">View details</div><div class="rule__v"><span class="chip chip--new">新增</span>卡片文字最下面加「View details ›」。<br>点它或点卡片其他地方，都打开道具详情（2.4）。<br>四个状态页签的卡片都有。</div></div>
             <div class="rule__row"><div class="rule__k">券名旁的 ⓘ</div><div class="rule__v"><span class="chip chip--mod">修改</span>拿掉。<br>它原本弹出的适用范围，改放在道具详情的 Applicable Game。</div></div>
@@ -845,7 +855,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           <div class="blk" data-view-of="unused"><div class="blk__t">到期倒计时</div><div class="rule">
             <div class="rule__row"><div class="rule__k">哪些券</div><div class="rule__v"><span class="chip chip--mod">修改</span>Unused 页签的每一张券。</div></div>
             <div class="rule__row"><div class="rule__k">显示</div><div class="rule__v">原本「Expiry Date: 12/04/2026 13:29:05」那一行，改成「Expires in 2d 23:59:59」。<br>格式：Expires in ｛天｝d ｛时｝:｛分｝:｛秒｝，每秒更新。<br>不足 1 天时天数显示 0d。</div></div>
-            <div class="rule__row"><div class="rule__k">倒数到 0</div><div class="rule__v">这张券照既有的过期处理。</div></div>
+            <div class="rule__row"><div class="rule__k">倒数到 0</div><div class="rule__v">停在「Expires in 0d 00:00:00」，不出现负数。<br>这张券什么时候移到 Expired 页签，照既有的过期处理。</div></div>
             <div class="rule__row"><div class="rule__k">完整到期日</div><div class="rule__v">在道具详情的 Expiry Date 看（2.4）。</div></div>
           </div></div>
 
@@ -857,9 +867,9 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           <div class="blk" data-view-of="unused"><div class="blk__t">Unused 的按钮</div><div class="blk__hint" style="margin:0 0 8px 16px">文字是这次改的；点了去哪里全部照既有</div><div class="tbl-scroll"><table class="t">
             <thead><tr><th class="nw">道具</th><th class="nw">按钮文字</th><th>点了之后（既有）</th></tr></thead>
             <tbody>
-              <tr><td class="nw">免费旋转</td><td class="nw"><span class="chip chip--mod">修改</span>Play Now</td><td>弹出「Please select a game」选游戏</td></tr>
-              <tr><td class="nw">道具卡</td><td class="nw"><span class="chip chip--mod">修改</span>Play Now</td><td>弹出「Please select a game」选游戏</td></tr>
-              <tr><td class="nw">免费投注</td><td class="nw"><span class="chip chip--mod">修改</span>Play Now</td><td>弹出「Please select a game」选游戏</td></tr>
+              <tr><td class="nw">免费旋转</td><td class="nw"><span class="chip chip--mod">修改</span>Play Now</td><td>进游戏；适用游戏不只一款时，先弹出「Please select a game」</td></tr>
+              <tr><td class="nw">道具卡</td><td class="nw"><span class="chip chip--mod">修改</span>Play Now</td><td>进游戏；适用游戏不只一款时，先弹出「Please select a game」</td></tr>
+              <tr><td class="nw">免费投注</td><td class="nw"><span class="chip chip--mod">修改</span>Play Now</td><td>进游戏；适用游戏不只一款时，先弹出「Please select a game」</td></tr>
               <tr><td class="nw">体育投注券</td><td class="nw"><span class="chip chip--mod">修改</span>Play Now</td><td>去体育首页</td></tr>
               <tr><td class="nw">存款券</td><td class="nw"><span class="chip chip--mod">修改</span>Deposit Now</td><td>打开存款页，自动带上这张券</td></tr>
               <tr><td class="nw">输返券</td><td class="nw"><span class="chip chip--same">既有</span>Use Now</td><td>去注单记录页</td></tr>
@@ -878,7 +888,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <div class="rule__row"><div class="rule__k">打开</div><div class="rule__v"><span class="chip chip--new">新增</span>点卡片或「View details ›」，从底部往上弹出。</div></div>
             <div class="rule__row"><div class="rule__k">关闭</div><div class="rule__v">点右上「×」或弹层外的灰色区域。<br>关闭后回到原本的列表位置。</div></div>
             <div class="rule__row"><div class="rule__k">内容太长</div><div class="rule__v">弹层内上下滑动。</div></div>
-            <div class="rule__row"><div class="rule__k">由上到下</div><div class="rule__v">1. 券的抬头：券图、券名、Issued Date、Expiry Date（内容同卡片）。<br>2. 按钮。<br>3. Item Details：栏位清单。<br>4. Terms &amp; Conditions：条款。</div></div>
+            <div class="rule__row"><div class="rule__k">由上到下</div><div class="rule__v">1. 券的抬头：券图（同卡片）、券名、Issued Date、Expiry Date（内容同卡片）。<br>2. 按钮。<br>3. Item Details：栏位清单。<br>4. Terms &amp; Conditions：条款。</div></div>
             <div class="rule__row"><div class="rule__k">券名</div><div class="rule__v">完整显示，可以换行，不省略。</div></div>
             <div class="rule__row"><div class="rule__k">按钮</div><div class="rule__v">文字、点了去哪里、能不能点，都跟这张券在卡片上的按钮一样（2.3）。</div></div>
             <div class="rule__row"><div class="rule__k">Expiry Date</div><div class="rule__v">抬头和栏位清单都显示完整日期，不倒计时。</div></div>
@@ -895,69 +905,81 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           </table></div></div>
 
           <!-- 各道具的专属栏位：点上面哪一种，就只显示那一种 -->
-          <div class="blk" data-view-of="spin feat"><div class="blk__t"><span data-view-of="spin">免费旋转</span><span data-view-of="feat">道具卡</span>的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：免费旋转管理 › 免费项目配置</div><div class="tbl-scroll"><table class="t">
-            <thead><tr><th class="nw">栏位</th><th>取后台哪一栏</th><th>后台没填时</th></tr></thead>
+          <div class="blk" data-view-of="spin"><div class="blk__t">免费旋转的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：免费旋转管理 › 免费项目配置</div><div class="tbl-scroll"><table class="t t--4">
+            <thead><tr><th>栏位</th><th>取后台哪一栏</th><th>后台必填吗</th><th>没有值时</th></tr></thead>
             <tbody>
-              <tr><td class="nw">Total Spins</td><td>免费旋转/投注次数</td><td>必填，一定有</td></tr>
-              <tr><td class="nw">Spin Value</td><td>单次旋转/投注金额</td><td>这一行不显示</td></tr>
-              <tr><td class="nw">Provider</td><td>厂商</td><td>必填，一定有</td></tr>
-              <tr><td class="nw">Applicable Game</td><td>适用游戏。<br>内容同线上 ⓘ 弹窗的适用范围。</td><td>必填，一定有</td></tr>
-              <tr><td class="nw">Turnover Requirement</td><td>流水倍数、流水有效期。<br>文字同卡片上的流水说明。</td><td>No Requirement</td></tr>
-              <tr><td class="nw">Max Winning Cap</td><td>中奖上限</td><td>No Requirement</td></tr>
+              <tr><td class="nw">Total Spins</td><td>免费旋转/投注次数</td><td>必填</td><td>一定有值</td></tr>
+              <tr><td class="nw">Spin Value</td><td>单次旋转/投注金额</td><td>非必填。<br>Playtech、Playtech_S 没有这一栏。</td><td>没填、或这家厂商没有这一栏：这一行不显示</td></tr>
+              <tr><td class="nw">Provider</td><td>厂商选择</td><td>必填</td><td>一定有值</td></tr>
+              <tr><td class="nw">Applicable Game</td><td>适用游戏。<br>内容同线上 ⓘ 弹窗的适用范围。</td><td>必填</td><td>一定有值</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>流水倍数、流水有效期。<br>文字同卡片上的流水说明。</td><td>只有 ACEWIN 的「Freespin类型」选 SpinBonus 时才有这两栏，有就是必填。<br>其他情况后台没有这两栏。</td><td>后台没有这两栏：显示 No Requirement</td></tr>
+              <tr><td class="nw">Max Winning Cap</td><td>中奖上限</td><td>非必填。<br>只有 Yellow Bat、Jumbo_S、Vertex Play_S 有这一栏。</td><td>没填、或这家厂商没有这一栏：显示 No Requirement</td></tr>
             </tbody>
-          </table></div><p class="rule__note">有些厂商在后台没有「流水倍数」「中奖上限」这两栏，同样显示 No Requirement。</p></div>
+          </table></div><p class="rule__note">免费旋转共 26 家厂商，上表没点名的厂商：有「单次旋转/投注金额」，没有流水、没有中奖上限。</p></div>
 
-          <div class="blk" data-view-of="bet"><div class="blk__t">免费投注的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：免费旋转管理 › 免费项目配置</div><div class="tbl-scroll"><table class="t">
-            <thead><tr><th class="nw">栏位</th><th>取后台哪一栏</th><th>后台没填时</th></tr></thead>
+          <div class="blk" data-view-of="feat"><div class="blk__t">道具卡的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：免费旋转管理 › 免费项目配置</div><div class="tbl-scroll"><table class="t t--4">
+            <thead><tr><th>栏位</th><th>取后台哪一栏</th><th>后台必填吗</th><th>没有值时</th></tr></thead>
             <tbody>
-              <tr><td class="nw">Quantity</td><td>免费旋转/投注次数</td><td>必填，一定有</td></tr>
-              <tr><td class="nw">Free Bet Value</td><td>单次旋转/投注金额</td><td>这一行不显示</td></tr>
-              <tr><td class="nw">Provider</td><td>厂商</td><td>必填，一定有</td></tr>
-              <tr><td class="nw">Applicable Game</td><td>适用游戏；厂商是 ONLIVE 时取「代币类型」。<br>内容同线上 ⓘ 弹窗的适用范围。</td><td>必填，一定有</td></tr>
-              <tr><td class="nw">Turnover Requirement</td><td>彩金流水倍数、彩金流水稽核效期。<br>文字同卡片上的流水说明。</td><td>No Requirement</td></tr>
-              <tr><td class="nw">Max Winning Cap</td><td>中奖上限</td><td>No Requirement</td></tr>
-            </tbody>
-          </table></div></div>
-
-          <div class="blk" data-view-of="sport"><div class="blk__t">体育投注券的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：优惠券管理 › 优惠券配置</div><div class="tbl-scroll"><table class="t">
-            <thead><tr><th class="nw">栏位</th><th>取后台哪一栏</th><th>后台没填时</th></tr></thead>
-            <tbody>
-              <tr><td class="nw">Free Bet Value</td><td>投注面额</td><td>必填，一定有</td></tr>
-              <tr><td class="nw">Applicable Game</td><td>固定显示卡片上既有的「For Sports Betting」</td><td>—</td></tr>
-              <tr><td class="nw">Turnover Requirement</td><td>后台没有这一栏</td><td>No Requirement</td></tr>
+              <tr><td class="nw">Total Spins</td><td>免费旋转/投注次数</td><td>必填</td><td>一定有值</td></tr>
+              <tr><td class="nw">Spin Value</td><td>单次旋转/投注金额</td><td>非必填</td><td>没填：这一行不显示</td></tr>
+              <tr><td class="nw">Provider</td><td>厂商选择（目前只有 Vertex Play）</td><td>必填</td><td>一定有值</td></tr>
+              <tr><td class="nw">Applicable Game</td><td>后台没有「适用游戏」栏，配的是「卡类型」（必填）。<br>显示的内容同线上既有的适用范围。</td><td>—</td><td>一定有值</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>后台没有这一栏</td><td>—</td><td>显示 No Requirement</td></tr>
+              <tr><td class="nw">Max Winning Cap</td><td>后台没有这一栏</td><td>—</td><td>显示 No Requirement</td></tr>
             </tbody>
           </table></div></div>
 
-          <div class="blk" data-view-of="dep"><div class="blk__t">存款券的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：优惠券管理 › 优惠券配置</div><div class="tbl-scroll"><table class="t">
-            <thead><tr><th class="nw">栏位</th><th>取后台哪一栏</th><th>后台没填时</th></tr></thead>
+          <div class="blk" data-view-of="bet"><div class="blk__t">免费投注的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：免费旋转管理 › 免费项目配置</div><div class="tbl-scroll"><table class="t t--4">
+            <thead><tr><th>栏位</th><th>取后台哪一栏</th><th>后台必填吗</th><th>没有值时</th></tr></thead>
             <tbody>
-              <tr><td class="nw">Coupon Value</td><td>优惠比例</td><td>必填，一定有</td></tr>
-              <tr><td class="nw">Maximum Bonus</td><td>单笔奖金上限</td><td>No Requirement</td></tr>
-              <tr><td class="nw">Turnover Requirement</td><td>奖金流水倍数</td><td>No Requirement</td></tr>
+              <tr><td class="nw">Quantity</td><td>免费旋转/投注次数</td><td>必填</td><td>一定有值</td></tr>
+              <tr><td class="nw">Free Bet Value</td><td>单次旋转/投注金额</td><td>非必填</td><td>没填：这一行不显示</td></tr>
+              <tr><td class="nw">Provider</td><td>厂商选择</td><td>必填</td><td>一定有值</td></tr>
+              <tr><td class="nw">Applicable Game</td><td>适用游戏；厂商是 ONLIVE 时取「代币类型」。<br>内容同线上 ⓘ 弹窗的适用范围。</td><td>必填（适用游戏、代币类型都是）</td><td>一定有值</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>彩金流水倍数、彩金流水稽核效期。<br>文字同卡片上的流水说明。</td><td>非必填。<br>只有 ONLIVE 有这两栏。</td><td>没填、或这家厂商没有这两栏：显示 No Requirement</td></tr>
+              <tr><td class="nw">Max Winning Cap</td><td>后台没有这一栏</td><td>—</td><td>显示 No Requirement</td></tr>
+            </tbody>
+          </table></div><p class="rule__note">免费投注共 4 家厂商：Playtech、Playtech_S、Mini Games、ONLIVE。</p></div>
+
+          <div class="blk" data-view-of="sport"><div class="blk__t">体育投注券的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：优惠券管理 › 优惠券配置</div><div class="tbl-scroll"><table class="t t--4">
+            <thead><tr><th>栏位</th><th>取后台哪一栏</th><th>后台必填吗</th><th>没有值时</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">Free Bet Value</td><td>投注面额</td><td>必填</td><td>一定有值</td></tr>
+              <tr><td class="nw">Applicable Game</td><td>固定显示卡片上既有的「For Sports Betting」</td><td>—</td><td>一定有值</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>后台没有这一栏</td><td>—</td><td>显示 No Requirement</td></tr>
+            </tbody>
+          </table></div></div>
+
+          <div class="blk" data-view-of="dep"><div class="blk__t">存款券的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：优惠券管理 › 优惠券配置</div><div class="tbl-scroll"><table class="t t--4">
+            <thead><tr><th>栏位</th><th>取后台哪一栏</th><th>后台必填吗</th><th>没有值时</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">Coupon Value</td><td>优惠比例</td><td>必填</td><td>一定有值</td></tr>
+              <tr><td class="nw">Maximum Bonus</td><td>单笔奖金上限</td><td>必填，可以填 0</td><td>填 0：显示 No Requirement</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>奖金流水倍数。<br>文字同卡片上的流水说明。</td><td>必填，可以填 0</td><td>填 0：显示 No Requirement</td></tr>
             </tbody>
           </table></div><p class="rule__note">不显示：Minimum Deposit、Applicable Deposit、固定优惠金额。后台没有这些配置。</p></div>
 
-          <div class="blk" data-view-of="loss"><div class="blk__t">输返券的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：优惠券管理 › 优惠券配置</div><div class="tbl-scroll"><table class="t">
-            <thead><tr><th class="nw">栏位</th><th>取后台哪一栏</th><th>后台没填时</th></tr></thead>
+          <div class="blk" data-view-of="loss"><div class="blk__t">输返券的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：优惠券管理 › 优惠券配置</div><div class="tbl-scroll"><table class="t t--4">
+            <thead><tr><th>栏位</th><th>取后台哪一栏</th><th>后台必填吗</th><th>没有值时</th></tr></thead>
             <tbody>
-              <tr><td class="nw">Coupon Value</td><td>优惠比例</td><td>必填，一定有</td></tr>
-              <tr><td class="nw">Maximum Rebate</td><td>单笔奖金上限</td><td>No Requirement</td></tr>
-              <tr><td class="nw">Turnover Requirement</td><td>奖金流水倍数</td><td>No Requirement</td></tr>
+              <tr><td class="nw">Coupon Value</td><td>优惠比例</td><td>必填</td><td>一定有值</td></tr>
+              <tr><td class="nw">Maximum Rebate</td><td>单笔奖金上限</td><td>必填，可以填 0</td><td>填 0：显示 No Requirement</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>奖金流水倍数。<br>文字同卡片上的流水说明。</td><td>必填，可以填 0</td><td>填 0：显示 No Requirement</td></tr>
             </tbody>
           </table></div><p class="rule__note">不显示：Minimum Net Loss、Calculation Basis、固定券面额。后台没有这些配置。<br>不做 Claim 按钮。</p></div>
 
-          <div class="blk" data-view-of="win"><div class="blk__t">中奖加奖券的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：优惠券管理 › 优惠券配置</div><div class="tbl-scroll"><table class="t">
-            <thead><tr><th class="nw">栏位</th><th>取后台哪一栏</th><th>后台没填时</th></tr></thead>
+          <div class="blk" data-view-of="win"><div class="blk__t">中奖加奖券的栏位</div><div class="blk__hint" style="margin:0 0 8px 16px">后台：优惠券管理 › 优惠券配置</div><div class="tbl-scroll"><table class="t t--4">
+            <thead><tr><th>栏位</th><th>取后台哪一栏</th><th>后台必填吗</th><th>没有值时</th></tr></thead>
             <tbody>
-              <tr><td class="nw">Coupon Value</td><td>优惠比例</td><td>必填，一定有</td></tr>
-              <tr><td class="nw">Maximum Bonus</td><td>单笔奖金上限</td><td>No Requirement</td></tr>
-              <tr><td class="nw">Turnover Requirement</td><td>奖金流水倍数</td><td>No Requirement</td></tr>
+              <tr><td class="nw">Coupon Value</td><td>优惠比例</td><td>必填</td><td>一定有值</td></tr>
+              <tr><td class="nw">Maximum Bonus</td><td>单笔奖金上限</td><td>必填，可以填 0</td><td>填 0：显示 No Requirement</td></tr>
+              <tr><td class="nw">Turnover Requirement</td><td>奖金流水倍数。<br>文字同卡片上的流水说明。</td><td>必填，可以填 0</td><td>填 0：显示 No Requirement</td></tr>
             </tbody>
           </table></div></div>
 
           <div class="blk"><div class="blk__t">显示规则</div><div class="rule">
             <div class="rule__row"><div class="rule__k">栏位顺序</div><div class="rule__v">先放这种道具的专属栏位（照上表由上到下），再放 Status、Issue Date、Expiry Date、Source。</div></div>
-            <div class="rule__row"><div class="rule__k">No Requirement</div><div class="rule__v">上表写「No Requirement」的栏位，后台没填、填 0、或这家厂商没有这一栏时，显示「No Requirement」，不留空白。</div></div>
+            <div class="rule__row"><div class="rule__k">No Requirement</div><div class="rule__v">上表「没有值时」写 No Requirement 的栏位：后台没填、填 0、或后台没有这一栏，都显示「No Requirement」，不留空白。</div></div>
             <div class="rule__row"><div class="rule__k">金额、比例</div><div class="rule__v">金额带币别符号，例如 ₱1,000；比例带 %，例如 50%。<br>写法同卡片既有。</div></div>
             <div class="rule__row"><div class="rule__k">不显示</div><div class="rule__v">剩余次数、剩余金额。<br>用在哪一款游戏（运营在后台「免费项目统计」的绑定游戏看）。</div></div>
           </div></div>
@@ -971,11 +993,11 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
         <!-- ============ 3.1 类型标签设置 ============ -->
         <article class="panel" id="p-b1">
           <div class="panel__head"><span class="panel__num">3.1</span><h2 class="panel__title">后台 · 类型标签设置</h2></div>
-          <p class="intro">让运营决定前台类型标签的先后顺序。<br>放在「优惠券管理」里，新增一个页签。</p>
+          <p class="intro">让运营决定前台类型标签的先后顺序。<br>类型标签同时管到「优惠券管理」和「免费旋转管理」两边的道具，所以独立一页，不放进其中一边。</p>
 
-          <div class="blk"><div class="blk__t">页签</div><div class="rule">
-            <div class="rule__row"><div class="rule__k">位置</div><div class="rule__v"><span class="chip chip--new">新增</span>优惠券管理 › 「类型标签设置」，排在「优惠券记录」后面。</div></div>
-            <div class="rule__row"><div class="rule__k">权限</div><div class="rule__v">看得到「优惠券管理」的账号就看得到、可以改。</div></div>
+          <div class="blk"><div class="blk__t">页面</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">位置</div><div class="rule__v"><span class="chip chip--new">新增</span>左侧选单「积分商城」底下新增一页「类型标签设置」。<br>跟「优惠券管理」「免费旋转管理」同一层，排在「免费旋转管理」下面、「黑名单设置」上面。</div></div>
+            <div class="rule__row"><div class="rule__k">权限</div><div class="rule__v">照既有选单权限的做法，可以单独开给账号。</div></div>
           </div></div>
 
           <div class="blk"><div class="blk__t">列表</div><div class="rule">
@@ -985,7 +1007,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           </div></div>
 
           <div class="blk"><div class="blk__t">排序</div><div class="rule">
-            <div class="rule__row"><div class="rule__k">规则</div><div class="rule__v">数字越大，前台越前面。<br>数字一样时，照本页列表由上到下的顺序。</div></div>
+            <div class="rule__row"><div class="rule__k">规则</div><div class="rule__v">数字越大，前台越前面。<br>数字一样时，照本页列表由上到下的顺序。<br>本页列表的顺序固定是 Free Spins、Free Bets、Deposit、Loss Rebate、Winning Bonus，不跟着排序数字变。</div></div>
             <div class="rule__row"><div class="rule__k">预设值</div><div class="rule__v">Free Spins 5、Free Bets 4、Deposit 3、Loss Rebate 2、Winning Bonus 1。</div></div>
             <div class="rule__row"><div class="rule__k">输入限制</div><div class="rule__v">只能输入 0 到 9999 的整数。<br>不可留空。</div></div>
             <div class="rule__row"><div class="rule__k">保存</div><div class="rule__v">改完按「保存」才生效。<br>成功提示「保存成功」，前台标签照新的顺序排。<br>有留空的格子：不保存，那一格标红，提示「请输入排序」。</div></div>
@@ -1004,7 +1026,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           </div></div>
 
           <div class="blk"><div class="blk__t">哪些地方跟着改</div><div class="rule">
-            <div class="rule__row"><div class="rule__k">后台</div><div class="rule__v">所有显示这个类别名称的地方：<br>优惠券配置的列表、类别筛选下拉、新增与编辑表单的「优惠券类别」；<br>优惠券记录、发券审核里显示类别的栏位与筛选。</div></div>
+            <div class="rule__row"><div class="rule__k">后台</div><div class="rule__v">优惠券配置：列表的「优惠券类别」栏、类别筛选下拉、新增与编辑表单的「优惠券类别」。<br>优惠券记录：列表的「优惠券类别」栏、类别筛选下拉。<br>发券审核不用改：那一页的「券类型」只分 优惠券／免费旋转/投注／体育投注券，没有显示这个名称。</div></div>
             <div class="rule__row"><div class="rule__k">前台</div><div class="rule__v">卡片右侧的类别小字显示「Deposit Coupon」（2.3）。</div></div>
             <div class="rule__row"><div class="rule__k">已发出的券</div><div class="rule__v">一起显示新名称，不分新旧。</div></div>
           </div></div>
@@ -1044,7 +1066,9 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <thead><tr><th class="nw">项目</th><th>现在怎么写</th><th class="nw">等谁</th></tr></thead>
             <tbody>
               <tr><td class="nw">条款文字</td><td>示意里的条款是占位文字。<br>每种道具的英文条款等运营提供。</td><td class="nw">运营</td></tr>
+              <tr><td class="nw">券图</td><td>存款券、输返券、中奖加奖券的券图还没出。<br>示意里画成灰色虚线框「示意图 待设计」，出稿后换上。</td><td class="nw">设计</td></tr>
               <tr><td class="nw">设计稿</td><td>类型标签、类型小标、详情弹层的样式，照企划书示意图画。<br>正式样式以设计稿为准。</td><td class="nw">设计</td></tr>
+              <tr><td class="nw">多语系</td><td>前台有英文以外的语言（例如菲律宾语）。<br>本文件的前台文字只写英文。<br>这次新增、修改的文字（My Bag、类型标签、View details、按钮、详情栏位名称、No Requirement），其他语言的翻译等运营提供，做法照既有多语系。</td><td class="nw">运营</td></tr>
               <tr><td class="nw">PC 版</td><td>还没画。H5 定案后补。</td><td class="nw">PM</td></tr>
             </tbody>
           </table></div>
@@ -1088,12 +1112,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
   <!-- ============ 后台：类型标签设置 ============ -->
   <section class="scr" id="scr-tags" aria-label="后台 类型标签设置">
     <div class="adm">
-      <p class="adm__crumb">位置 › 优惠券管理</p>
-      <div class="el-tabs el-tabs--card el-tabs--top adm__tabs"><div class="el-tabs__header is-top"><div class="el-tabs__nav-wrap is-top"><div class="el-tabs__nav-scroll"><div class="el-tabs__nav is-top">
-        <div class="el-tabs__item is-top">优惠券配置</div>
-        <div class="el-tabs__item is-top">优惠券记录</div>
-        <div class="el-tabs__item is-top is-active">类型标签设置</div>
-      </div></div></div></div></div>
+      <p class="adm__crumb">位置 › 类型标签设置</p>
       <div class="mk adm__newbox">
       <div class="el-table el-table--fit el-table--border el-table--small">
         <table class="el-table__body" style="width:100%">
@@ -1113,7 +1132,6 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
       <div class="el-tabs el-tabs--card el-tabs--top adm__tabs"><div class="el-tabs__header is-top"><div class="el-tabs__nav-wrap is-top"><div class="el-tabs__nav-scroll"><div class="el-tabs__nav is-top">
         <div class="el-tabs__item is-top is-active">优惠券配置</div>
         <div class="el-tabs__item is-top">优惠券记录</div>
-        <div class="el-tabs__item is-top">类型标签设置</div>
       </div></div></div></div></div>
       <div class="adm__bar">
         <span>优惠券系统开关</span>
@@ -1174,28 +1192,28 @@ var ITEMS = [
   { id:'spin', type:'spin', st:'unused', art:'spin', pic:'FREE<br>SPIN', firm:'ACEWIN', x:'X10', name:'ACEWIN Free Spin', issued:NOW-2*H, exp:NOW+2*D+23*H+3599e3, btn:'Play Now', src:'Daily Check-in',
     rows:[['Total Spins','10'],['Spin Value','₱100'],['Provider','ACEWIN'],['Applicable Game','Super Bar, Super Acewin 1000, Lucky Riches'],['Turnover Requirement','No Requirement'],['Max Winning Cap','No Requirement']] },
   { id:'feat', type:'spin', st:'unused', art:'feat', pic:'FREE<br>FEATURE', firm:'Vertex Play', x:'X10', name:'Feature Card', issued:NOW-5*H, exp:NOW+19*H, btn:'Play Now', src:'',
-    rows:[['Total Spins','10'],['Spin Value','₱10'],['Provider','Vertex Play'],['Applicable Game','All Vertex Play games'],['Turnover Requirement','No Requirement'],['Max Winning Cap','₱500']] },
+    rows:[['Total Spins','10'],['Spin Value','₱10'],['Provider','Vertex Play'],['Applicable Game','All Vertex Play games'],['Turnover Requirement','No Requirement'],['Max Winning Cap','No Requirement']] },
   { id:'bet', type:'bet', st:'unused', art:'bet', pic:'FREE<br>BET', firm:'ONLIVE', x:'X31', name:'Baccarat Free Bet', issued:NOW-1*D, exp:NOW+6*D, btn:'Play Now', src:'Weekly Card', wager:'*31x bonus wagering, 1-day limit',
     rows:[['Quantity','31'],['Free Bet Value','₱31'],['Provider','ONLIVE'],['Applicable Game','Baccarat'],['Turnover Requirement','31x bonus wagering, 1-day limit'],['Max Winning Cap','No Requirement']] },
   { id:'sport', type:'bet', st:'unused', art:'sport', pic:'SPORTS', name:'Sports Voucher', sub:'For Sports Betting', val:'₱100', cat:'SportsVoucher', issued:NOW-1*D, exp:NOW+2*D, btn:'Play Now', src:'Recharge Bonus',
     rows:[['Free Bet Value','₱100'],['Applicable Game','For Sports Betting'],['Turnover Requirement','No Requirement']] },
-  { id:'dep', type:'dep', st:'unused', name:'Deposit Bonus 50%', sub:'Single reward limit ₱1,000,2x turnover requirement', val:'50%', cat:'Deposit Coupon', issued:NOW-1*D, exp:NOW+2*D, btn:'Deposit Now', src:'Task Reward',
+  { id:'dep', type:'dep', st:'unused', art:'todo', pic:'示意图<br>待设计', name:'Deposit Bonus 50%', sub:'Single reward limit ₱1,000,2x turnover requirement', val:'50%', cat:'Deposit Coupon', issued:NOW-1*D, exp:NOW+2*D, btn:'Deposit Now', src:'Task Reward',
     rows:[['Coupon Value','50%'],['Maximum Bonus','₱1,000'],['Turnover Requirement','2x turnover requirement']] },
-  { id:'loss', type:'loss', st:'unused', name:'Loss Rebate 50%', sub:'Single reward limit ₱1,000,2x turnover requirement', val:'50%', cat:'Rebate Coupon', issued:NOW-1*D, exp:NOW+2*D, btn:'Use Now', src:'',
+  { id:'loss', type:'loss', st:'unused', art:'todo', pic:'示意图<br>待设计', name:'Loss Rebate 50%', sub:'Single reward limit ₱1,000,2x turnover requirement', val:'50%', cat:'Rebate Coupon', issued:NOW-1*D, exp:NOW+2*D, btn:'Use Now', src:'',
     rows:[['Coupon Value','50%'],['Maximum Rebate','₱1,000'],['Turnover Requirement','2x turnover requirement']] },
-  { id:'win', type:'win', st:'unused', name:'Winning Bonus 50%', sub:'Single reward limit ₱1,000,2x turnover requirement', val:'50%', cat:'Bonus Coupon', issued:NOW-1*D, exp:NOW+2*D, btn:'Use Now', src:'Invite Friends',
-    rows:[['Coupon Value','50%'],['Maximum Bonus','₱1,000'],['Turnover Requirement','No Requirement']] },
+  { id:'win', type:'win', st:'unused', art:'todo', pic:'示意图<br>待设计', name:'Winning Bonus 50%', sub:'Single reward limit ₱1,000,2x turnover requirement', val:'50%', cat:'Bonus Coupon', issued:NOW-1*D, exp:NOW+2*D, btn:'Use Now', src:'Invite Friends',
+    rows:[['Coupon Value','50%'],['Maximum Bonus','₱1,000'],['Turnover Requirement','2x turnover requirement']] },
 
   { id:'u1', type:'spin', st:'used', art:'spin', pic:'FREE<br>SPIN', firm:'JILI', x:'X10', name:'JILI Free Spin', issued:NOW-9*D, exp:NOW-2*D, src:'',
     rows:[['Total Spins','10'],['Provider','JILI'],['Applicable Game','Super Ace, Golden Empire'],['Turnover Requirement','No Requirement'],['Max Winning Cap','No Requirement']] },
   { id:'u2', type:'bet', st:'used', art:'sport', pic:'SPORTS', name:'Sports Voucher', sub:'For Sports Betting', val:'₱100', cat:'SportsVoucher', issued:NOW-3*D, exp:NOW+1*D, src:'Recharge Bonus',
     rows:[['Free Bet Value','₱100'],['Applicable Game','For Sports Betting'],['Turnover Requirement','No Requirement']] },
-  { id:'u3', type:'dep', st:'used', name:'Deposit Bonus 10%', sub:'Single reward limit ₱100,5x turnover requirement', val:'10%', cat:'Deposit Coupon', issued:NOW-12*D, exp:NOW-2*D, src:'',
+  { id:'u3', type:'dep', st:'used', art:'todo', pic:'示意图<br>待设计', name:'Deposit Bonus 10%', sub:'Single reward limit ₱100,5x turnover requirement', val:'10%', cat:'Deposit Coupon', issued:NOW-12*D, exp:NOW-2*D, src:'',
     rows:[['Coupon Value','10%'],['Maximum Bonus','₱100'],['Turnover Requirement','5x turnover requirement']] },
 
   { id:'e1', type:'bet', st:'expired', art:'bet', pic:'FREE<br>BET', firm:'ONLIVE', x:'X44', name:'SicBo Free Bet', issued:NOW-30*D, exp:NOW-20*D, src:'', wager:'*44x bonus wagering, 11-day limit',
     rows:[['Quantity','44'],['Free Bet Value','₱44'],['Provider','ONLIVE'],['Applicable Game','SicBo'],['Turnover Requirement','44x bonus wagering, 11-day limit'],['Max Winning Cap','No Requirement']] },
-  { id:'e2', type:'loss', st:'expired', name:'Loss Rebate 10%', sub:'Single reward limit ₱100,5x turnover requirement', val:'10%', cat:'Rebate Coupon', issued:NOW-40*D, exp:NOW-30*D, src:'',
+  { id:'e2', type:'loss', st:'expired', art:'todo', pic:'示意图<br>待设计', name:'Loss Rebate 10%', sub:'Single reward limit ₱100,5x turnover requirement', val:'10%', cat:'Rebate Coupon', issued:NOW-40*D, exp:NOW-30*D, src:'',
     rows:[['Coupon Value','10%'],['Maximum Rebate','₱100'],['Turnover Requirement','5x turnover requirement']] }
 ];
 var STATUS = [ { key:'unused', name:'Unused' }, { key:'unsettled', name:'Unsettled' }, { key:'used', name:'Used' }, { key:'expired', name:'Expired' } ];
