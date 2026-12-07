@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>PVT#1 奖励中心改版 · 运营回馈回复准备</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f5f6f8;color:#1f2937;font:18px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 32px 80px}
+  h1{font-size:32px;line-height:1.4;margin:0 0 8px}
+  .sub{color:#6b7280;font-size:17px;margin:0 0 32px}
+  h2{font-size:24px;line-height:1.5;margin:0 0 16px}
+  h3{font-size:19px;margin:24px 0 8px;color:#374151}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:28px 32px;margin:0 0 24px}
+  table{width:100%;border-collapse:collapse;font-size:17px}
+  th,td{border:1px solid #e5e7eb;padding:12px 14px;text-align:left;vertical-align:top}
+  th{background:#f3f4f6;font-weight:600}
+  .tag{display:inline-block;padding:1px 12px;border-radius:999px;font-size:16px;font-weight:600;white-space:nowrap}
+  .tag--fix{background:#fee2e2;color:#b91c1c}
+  .tag--dev{background:#dbeafe;color:#1d4ed8}
+  .tag--no{background:#e5e7eb;color:#374151}
+  .quote{background:#f9fafb;border-left:4px solid #9ca3af;padding:12px 18px;margin:8px 0;font-size:17px;color:#374151}
+  .reply{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:14px 18px;margin:8px 0;font-size:17px}
+  .warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:14px 18px;margin:12px 0;font-size:17px}
+  ul{margin:8px 0;padding-left:26px}
+  li{margin:4px 0}
+  code{background:#f3f4f6;padding:1px 6px;border-radius:4px;font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>PVT#1 奖励中心改版 · 运营回馈回复准备</h1>
+<p class="sub">来源：Michael C. Ibo 的 Lark 文档「PVT#1 OKBet – Rewards Center Revamp」（12/04）。对照：规格书 reward_spec.html、测试站后台实查（12/04）。规格书没有动。</p>
+
+<div class="card">
+<h2>一眼看完</h2>
+<table>
+<tr><th style="width:4%">#</th><th style="width:30%">运营提的</th><th style="width:16%">结论</th><th>怎么回</th></tr>
+<tr><td>1</td><td>Okbet排行榜：规则图片被改名成奖励列表图，规则图整张出现在奖励页</td><td><span class="tag tag--fix">规格书要修</span></td><td>运营说得对。栏位名改回去，另外新增一个奖励列表图上传。</td></tr>
+<tr><td>2</td><td>大奖池、每日特别返水：点「选择文件」看不到图，要手动切「All Files」</td><td><span class="tag tag--dev">开发修</span></td><td>新加的上传栏位放行的格式比规格书少，请开发照规格书补齐。</td></tr>
+<tr><td>3</td><td>来源下拉的英文名和专项活动选单名对不上</td><td><span class="tag tag--dev">开发修</span></td><td>规格书本来就写来源名＝活动选单名，英文翻译照英文选单名改。</td></tr>
+<tr><td>4</td><td>提议：新旧奖励页各一套后台模组＋切换钮＋可退回</td><td><span class="tag tag--no">建议不做</span></td><td>既有配置已保留、新图已能独立上传；独立模组会让红点全部失效。建议上线后先试用一段时间。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>1. Okbet排行榜：规则图片被改名</h2>
+<h3>运营原文</h3>
+<div class="quote">In the Rule Configuration, the label was changed to "Reward List Image." It should be "Rules Pictures:" instead. Additionally, a separate banner upload field should be created for the Reward Page, as uploading the rule content currently causes the entire content to be displayed on the Reward Page.</div>
+
+<h3>对照规格书</h3>
+<ul>
+<li>2.5「Okbet排行榜」这一页写的是：改名称「列表页图片 → 奖励列表图」。开发是照规格书做的。</li>
+<li>测试站实查：这个栏位在「规则配置」区块底下，里面传的是规则图。排行榜活动页点「Rules」弹出来的 Promotion Rules，就是这一张。</li>
+<li>所以这张图其实是<strong>规则图</strong>，不是列表图。改名之后一张图两用：排行榜页当规则、奖励页当活动卡，奖励页就出现整张规则文字。</li>
+</ul>
+
+<h3>结论</h3>
+<p>这一条不是既有逻辑的问题，是规格书 2.5 这一行写错了，运营说得对。建议这样改：</p>
+<ul>
+<li>栏位名改回原本的名称（英文 Rules Pictures），功能照既有，只给排行榜页的规则弹窗用。</li>
+<li>Okbet排行榜页新增「奖励列表图」（PC／H5），做法和大奖池活动、vip返水加码活动、每日特别返水一样；没传图就不进奖励页。</li>
+</ul>
+<div class="warn"><strong>要留意：</strong>没修之前，开启中的排行榜活动都会带着规则图进奖励页。12/14 上生产前要修掉。规格书 2.5（Okbet排行榜那一页）之后要跟着改，这次没动。</div>
+
+<h3>回复草稿</h3>
+<div class="reply">You are right. This image is used for the rules popup on the leaderboard page, so the label should not be changed. We will change it back to "Rules Pictures" and add a separate "Rewards list image" (PC / H5) upload for the Rewards page, same as Golden Draw and Daily Special. If the Rewards list image is not uploaded, the leaderboard will not appear on the Rewards page.</div>
+</div>
+
+<div class="card">
+<h2>2. 大奖池、每日特别返水：选择文件看不到图</h2>
+<h3>运营原文</h3>
+<div class="quote">When clicking "Choose File," the file selection window should automatically filter and display only visual files instead of requiring users to manually select "All Files."</div>
+
+<h3>对照规格书</h3>
+<ul>
+<li>规格书写的图片格式：png、bmp、jpg、gif、webp。</li>
+<li>测试站实查（大奖池活动页）：同一页既有的上传栏位（PC图、移动端图等）放行 png、jpg、bmp、gif、webp；这次新加的「奖励列表图」只放行 png、jpg。运营的图不是这两种时，选档视窗就是空的，要切到「All Files」才看得到。</li>
+</ul>
+
+<h3>结论</h3>
+<p>开发没照规格书的格式做，属于缺陷，请开发修：新加的奖励列表图上传，放行的格式和同页既有栏位一样。每日特别返水、vip返水加码活动同样是新加的栏位，一起检查。规格书不用改。</p>
+
+<h3>回复草稿</h3>
+<div class="reply">Confirmed as a bug. The new "Rewards list image" upload only accepts png and jpg now, so other image files are hidden in the file window. It will be fixed to accept png, bmp, jpg, gif and webp, same as the other upload fields on the same page.</div>
+</div>
+
+<div class="card">
+<h2>3. 来源下拉的英文名</h2>
+<h3>运营原文</h3>
+<div class="quote">Some source names do not clearly identify the corresponding activity. For example, "Wagering promotion" falls under "Consumption Activity." The source name should match the exact activity name used in the Special Activity module to avoid confusion.</div>
+
+<h3>对照规格书</h3>
+<ul>
+<li>2.1「筛选」：来源 13 种，名称就是后台选单的活动全名（充值活动、消费活动、盈利活动…）。中文是对的。</li>
+<li>运营截图里的英文（Deposit promotion、Wagering promotion、Profit and loss promotion、Daily first deposit、Daily deposit…）是英文翻译没照英文选单名。</li>
+</ul>
+
+<h3>结论</h3>
+<p>和规格书一致，只是英文翻译要对齐。请开发把来源的英文名改成和专项活动英文选单名一字不差；列表「来源」栏、来源下拉、设定标签弹窗三处一起改。规格书不用改。</p>
+
+<h3>回复草稿</h3>
+<div class="reply">Agreed. The source name should be exactly the same as the activity name in the Special Activity menu. The English translation will be corrected, for example "Wagering promotion" will become "Consumption Activity".</div>
+</div>
+
+<div class="card">
+<h2>4. 提议：新旧奖励页各一套后台＋切换</h2>
+<h3>运营原文</h3>
+<div class="quote">
+• Create separate backend modules for the Old and New Reward Page UI.<br>
+• Retain all existing configurations in the Old Backend Module.<br>
+• Allow new banners and visuals to be configured independently in the New Backend Module.<br>
+• Add a switching button or function to toggle between the two versions.<br>
+• Allow rollback to the Old UI if issues occur after deployment.
+</div>
+
+<h3>对照规格书，逐条看</h3>
+<table>
+<tr><th style="width:34%">运营提议</th><th>规格书现在的做法</th></tr>
+<tr><td>保留全部既有配置</td><td>已经是这样。各活动设定页既有栏位都不动；旧版 App 的奖励页没改版，照旧显示，读的是「APP旧版本」那张图（1 总览）。</td></tr>
+<tr><td>新图可以独立配置</td><td>已经是这样。新版奖励页读的是另外上传的图：奖励列表图（新版本）、大精选图；不会盖掉旧版 App 在用的图。</td></tr>
+<tr><td>新旧各一套后台模组</td><td>不建议。见下面「为什么」。</td></tr>
+<tr><td>切换钮、退回旧 UI</td><td>规格书没有，本期不做。</td></tr>
+</table>
+
+<h3>为什么不建议独立配置奖励中心</h3>
+<ul>
+<li>新版奖励页的每一张卡，都是直接读既有活动：状态、时间、排序、可领数。所以活动一开一关、有奖可领，奖励页会自己跟着变。</li>
+<li>如果另开一套后台独立配置，卡片就和原本的活动脱钩，变成单纯的图。<strong>过往的红点都不算数</strong>：活动卡的礼物钮、有可领排最前、小精选红点、底部 Rewards 角标、侧边栏红点，全部算不出来（第 4 节：没挂活动的卡片算不出可领）。</li>
+<li>运营还要同一个活动配两次：活动页配一次，奖励中心再配一次，开关和时间容易对不上。</li>
+</ul>
+
+<h3>结论</h3>
+<p>建议不另开模组、不做切换钮。奖励中心改版上线后，先试用一段时间，有问题再提出来调整。</p>
+
+<h3>回复草稿</h3>
+<div class="reply">The existing configurations are already kept: old fields are not changed, and the old App still shows the old Rewards page with its own image ("APP old version"). New images are also uploaded separately ("new version" Rewards list image and the big featured image), so they do not replace the old ones.<br><br>
+We do not suggest a separate backend module for the new Rewards page. The new page reads the existing activities directly (status, time, sort, claimable count). If it is configured independently, the cards will no longer be linked to the activities, and all existing red dots will stop working: the gift button, claimable-first order, the red dot on featured items and the Rewards badge. Operations would also need to configure every activity twice.<br><br>
+Our suggestion: after the new Rewards Center goes live, use it for a period of time first, then raise any issues for adjustment.</div>
+</div>
+
+</div>
+</body>
+</html>
