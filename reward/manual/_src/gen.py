@@ -289,8 +289,7 @@ def build(L):
             T('<b class="k">最多开 4 个。</b>要开第 5 个时，系统会请你先关一个。', '<b class="k">Maximum 4.</b> When you try to turn on a 5th one, the system asks you to turn one off first.'),
             T('PC、H5 是同一个开关，一边开另一边也开。', 'PC and H5 share the same switch. Turning it on in one tab turns it on in the other.'),
             T('前台的顺序照排序，数字大的在前。', 'The order on the front end follows the sort number. A higher number appears first.'),
-            T('要换小精选的图：回活动设定页换首页浮窗图。', 'To change the Small feature image, change the homepage floating image on the activity settings page.'),
-            T('素材的小精选只看 H5 那一笔，PC 表的素材显示「—」。', 'For materials, Small feature only uses the H5 record. Materials in the PC table show "—".')]))
+            T('要换小精选的图：回活动设定页换首页浮窗图。', 'To change the Small feature image, change the homepage floating image on the activity settings page.')]))
     out.append(card(3, T('奖励页列表：排序、标签、小精选', 'Rewards page list: order, Tag, Small feature'), b3))
 
     # 4 large feature
