@@ -282,6 +282,9 @@ table.t .nw { white-space: nowrap; }
 /* 第 1 章「v2 改了什么」：章节｜类型｜改了什么。类型栏很短，说明栏最宽 */
 table.t.t--chg tr > :first-child:nth-last-child(3) { width: 25%; }
 table.t.t--chg tr > :nth-child(2):nth-last-child(2) { width: 12%; }
+table.t.t--chg tr > :first-child:nth-last-child(4) { width: 18%; }
+table.t.t--chg tr > :nth-child(2):nth-last-child(3) { width: 10%; }
+table.t.t--chg tr > :nth-child(4):last-child { width: 23%; white-space: nowrap; }
 table.t--chg .chg__grp td { background: #f1f3f6; font-weight: 700; color: var(--c-text); padding-top: var(--sp-2); padding-bottom: var(--sp-2); }
 .chg { white-space: nowrap; }
 .chg--new { color: #d92b2b; }
@@ -471,23 +474,27 @@ table.t th, table.t td { overflow-wrap: anywhere; }
 
           <section class="revlog">
             <div class="lazy__h">v2 改了什么 <span class="revlog__note">第二期（本期）只做下面这几项；其余都是第一期既有、不用动。点左边目录的章节看细节</span></div>
+            <p style="margin:0 0 var(--space-3)"><b>分两批上线：</b><br>
+               · <b class="chg chg--new">P0</b>（<b>12/14 上生产</b>）：<b>2.8 次日提醒</b>、<b>4.2.1 存款页 banner</b> 这两块。<br>
+               · <b>P1</b>（<b>12/17 版本</b>）：其余全部。</p>
             <div class="tbl-scroll">
               <table class="t t--chg">
-                <thead><tr><th>章节</th><th>类型</th><th>改了什么</th></tr></thead>
+                <thead><tr><th>章节</th><th>类型</th><th>改了什么</th><th class="nw">优先级</th></tr></thead>
                 <tbody>
-                <tr class="chg__grp"><td colspan="3">后台</td></tr>
-                <tr><td>2.4<br>活动参与条件</td><td><b class="chg chg--new">新增</b></td><td>多四个参与条件：<b>注册天数、首存后天数、VIP 等级、未投注天数</b>。<br>不符合的玩家看不到这个活动。</td></tr>
-                <tr><td>2.4.6<br>保存</td><td><b class="chg chg--new">新增</b></td><td>参与条件填错时的保存挡下文案 9 条。</td></tr>
-                <tr><td>2.8<br>次日提醒</td><td><b class="chg chg--new">新增</b></td><td>表单多一个区块「<b>次日提醒配置</b>」：开关、发送通道（站内信／短信）、发送时间、站内信标题、提醒内容。<br>提醒内容可以放变量 <code>{BonusRate}</code>、<code>{MaxBonus}</code>。<br>保存挡下文案 4 条。</td></tr>
-                <tr class="chg__grp"><td colspan="3">发奖逻辑</td></tr>
-                <tr><td>3.1<br>谁能参加</td><td><b class="chg chg--new">新增</b></td><td>发奖前多一关：玩家要<b>符合参与条件</b>才发。</td></tr>
-                <tr class="chg__grp"><td colspan="3">前台</td></tr>
-                <tr><td>4.2.1<br>存款页 banner</td><td><b class="chg chg--mod">调整</b></td><td>固定文案改成<b>动态文案</b>（今天第几笔、百分比、上限），固定两行。<br>今天次数用完、今天不发奖 → 隐藏。</td></tr>
-                <tr><td>4.2.3<br>存款页的券</td><td><b class="chg chg--mod">调整</b></td><td>出现条件多一条：玩家符合参与条件。</td></tr>
-                <tr><td>4.3.3<br>奖励列表卡片</td><td><b class="chg chg--mod">调整</b></td><td>出现条件多两条：玩家符合参与条件、今天有配置奖励。<br>不发奖日 → 不显示。</td></tr>
-                <tr><td>4.3.5<br>详情页清单</td><td><b class="chg chg--new">新增</b></td><td>最右边多一栏 <code>Status</code>：绿色勾＋金额／<code>Fault</code>／<code>Pending</code>／<code>Next</code>／<code>Locked</code>。<br>当前这一笔改成黄色高亮＋皇冠，并<b>排到第一列</b>；已用掉的排到下面。</td></tr>
-                <tr><td>4.3.6<br>重置倒计时</td><td><b class="chg chg--new">新增</b></td><td>清单上方多一行倒计时（样式以设计稿为准）。</td></tr>
-                <tr><td>4.4<br>翻译</td><td><b class="chg chg--new">新增</b></td><td>新文案 6 条。</td></tr>
+                <tr class="chg__grp"><td colspan="4">后台</td></tr>
+                <tr><td>2.4<br>活动参与条件</td><td><b class="chg chg--new">新增</b></td><td>多四个参与条件：<b>注册天数、首存后天数、VIP 等级、未投注天数</b>。<br>勾了的条件要<b>全部符合</b>（AND）；不符合的玩家看不到这个活动。</td><td class="nw">P1<br>12/17 版本</td></tr>
+                <tr><td>2.4.6<br>保存</td><td><b class="chg chg--new">新增</b></td><td>参与条件填错时的保存挡下文案 9 条。</td><td class="nw">P1<br>12/17 版本</td></tr>
+                <tr><td>2.8<br>次日提醒</td><td><b class="chg chg--new">新增</b></td><td>表单多一个区块「<b>次日提醒配置</b>」：发送时间、次日提醒发送通道（站内信／短信，<b>勾了就发</b>）、站内信标题、站内信内容、短信内容。<br>内容可以放变量 <code>{BonusRate}</code>、<code>{MaxBonus}</code>。<br>保存挡下文案 4 条。</td><td class="nw"><b class="chg chg--new">P0</b><br>12/14 上生产</td></tr>
+                <tr class="chg__grp"><td colspan="4">发奖逻辑</td></tr>
+                <tr><td>3.1<br>谁能参加</td><td><b class="chg chg--new">新增</b></td><td>发奖前多一关：玩家要<b>符合参与条件</b>才发。</td><td class="nw">P1<br>12/17 版本</td></tr>
+                <tr class="chg__grp"><td colspan="4">前台</td></tr>
+                <tr><td>4.2.1<br>存款页 banner</td><td><b class="chg chg--mod">调整</b></td><td>固定文案改成<b>动态文案</b>（今天第几笔、百分比、上限），固定两行。<br>今天次数用完、今天不发奖 → 隐藏。</td><td class="nw"><b class="chg chg--new">P0</b><br>12/14 上生产</td></tr>
+                <tr><td>4.2.3<br>存款页的券</td><td><b class="chg chg--mod">调整</b></td><td>出现条件多一条：玩家符合参与条件。</td><td class="nw">P1<br>12/17 版本</td></tr>
+                <tr><td>4.3.1<br>详情页上方两格</td><td><b class="chg chg--mod">调整</b></td><td><code>Bonus %</code> 拿掉 <code>Up To</code>，只显示百分比（例 <code>20%</code>）。</td><td class="nw">P1<br>12/17 版本</td></tr>
+                <tr><td>4.3.3<br>奖励列表卡片</td><td><b class="chg chg--mod">调整</b></td><td>出现条件多两条：玩家符合参与条件、今天有配置奖励。<br>不发奖日 → 不显示。</td><td class="nw">P1<br>12/17 版本</td></tr>
+                <tr><td>4.3.5<br>详情页清单</td><td><b class="chg chg--new">新增</b></td><td>最右边多一栏 <code>Status</code>：绿色勾＋金额／<code>Fault</code>／<code>Pending</code>／<code>Next</code>／<code>Locked</code>。<br>当前这一笔改成黄色高亮＋皇冠，并<b>排到第一列</b>；已用掉的排到下面。</td><td class="nw">P1<br>12/17 版本</td></tr>
+                <tr><td>4.3.6<br>重置倒计时</td><td><b class="chg chg--new">新增</b></td><td>卡片最上方（两格的上面）多一行倒计时（样式以设计稿为准）。</td><td class="nw">P1<br>12/17 版本</td></tr>
+                <tr><td>4.4<br>翻译</td><td><b class="chg chg--new">新增</b></td><td>新文案 5 条（详情页清单的 <code>Status</code> 栏）。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 </tbody>
               </table>
             </div>
@@ -566,7 +573,10 @@ table.t th, table.t td { overflow-wrap: anywhere; }
 <h3 class="sub">2.4.3 四个条件共通的规则</h3>
           <ul>
             <li>天数只能填正整数，按日历日算（过 00:00 加 1 天，GMT+8）。</li>
-            <li>上方一行说明字（也是规则）：「不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户看不到该活动，也无法参与。」</li>
+            <li><b>条件之间是 AND（且）</b>：勾了的条件要<b>全部符合</b>才算符合；没勾的条件不看。<br>
+                例：勾「注册天数 8～9999」＋「VIP 等级 VIP0～VIP2」→ 注册第 10 天、VIP1 <b>符合</b>；注册第 10 天、VIP5 <b>不符合</b>；注册第 3 天、VIP1 <b>不符合</b>。</li>
+            <li>上方一行说明字：「不勾选表示不限制；勾选多个条件时需同时满足。不符合条件的用户看不到该活动，也无法参与。」</li>
+            <li>新增活动：「VIP 等级」预设勾起来（全选），其余三个预设不勾。</li>
             <li>第一期建的旧活动：四个都不勾。</li>
           </ul>
 
@@ -576,9 +586,9 @@ table.t th, table.t td { overflow-wrap: anywhere; }
               <thead><tr><th class="nw">条件</th><th>填什么</th><th>怎样算符合</th></tr></thead>
               <tbody>
                 <tr><td class="nw">注册天数</td><td>最小天数、最大天数，<b>两格都要填</b>。</td><td>注册当天算第 1 天；最小值 ≤ 注册天数 ≤ 最大值。</td></tr>
-                <tr><td class="nw">首存后天数</td><td>第 X 天到第 Y 天，<b>两格都要填</b>。</td><td>首存当天算第 1 天，落在区间内。<br>没有首存的用户不符合。</td></tr>
+                <tr><td class="nw">首存后天数</td><td>第 X 天（起始天）到第 Y 天（结束天）。<br><b>X 必填，Y 可以不填</b>。</td><td>首存当天算第 1 天。<br>· X、Y 都填 → 第 X 天到第 Y 天符合。<br>· 只填 X → 第 X 天起都符合。<br>· 没有首存 → 不符合。</td></tr>
                 <tr><td class="nw">VIP 等级</td><td>多选 VIP0～VIP10，有「全选」，至少选一个。</td><td>用户<b>生效中</b>的等级在勾选范围内。<br>生效等级跟发奖用同一个（见 3.3）。</td></tr>
-                <tr><td class="nw">未投注天数</td><td>≥ N 天。</td><td>距最后一笔有效投注 ≥ N 天。<br>从未投注过的用户不符合。</td></tr>
+                <tr><td class="nw">未投注天数</td><td>≥ N 天。</td><td>距最后一笔有效投注 ≥ N 天。<br>· 从未投注过 → 不符合。</td></tr>
               </tbody>
             </table>
           </div>
@@ -586,8 +596,9 @@ table.t th, table.t td { overflow-wrap: anywhere; }
             <table class="t">
               <thead><tr><th class="nw">操作</th><th>画面怎么变</th></tr></thead>
               <tbody>
-                <tr><td class="nw">不勾某个条件（预设）</td><td>它后面的输入格／等级<b>灰掉不能填</b>，已填的值留着；这个条件不限制，保存时不检查。</td></tr>
+                <tr><td class="nw">不勾某个条件</td><td>它后面的输入格／等级<b>灰掉不能填</b>，已填的值留着；这个条件不限制，保存时不检查。</td></tr>
                 <tr><td class="nw">勾某个条件</td><td>它后面的输入格／等级<b>可以填</b>；保存时检查（见 2.4.6）。</td></tr>
+                <tr><td class="nw">VIP 等级的预设</td><td>新增活动时「VIP 等级」<b>预设勾起来</b>，VIP0～VIP10 和「全选」<b>全部打勾</b>。</td></tr>
                 <tr><td class="nw">勾「全选」</td><td>VIP0～VIP10 全部打勾；取消「全选」→ 全部取消。</td></tr>
                 <tr><td class="nw">逐个勾 VIP 等级</td><td>11 个都勾了 →「全选」自动打勾；取消任一个 →「全选」跟着取消。</td></tr>
               </tbody>
@@ -597,9 +608,9 @@ table.t th, table.t td { overflow-wrap: anywhere; }
 <h3 class="sub">2.4.5 不符合参与条件时</h3>
           <p>只要一个有勾的条件不符合，这位会员<b>看不到这个活动</b>：banner、复存券、奖励列表卡片都<b>不显示</b>，所以也<b>进不了详情页</b>；不发奖、不算次数；次日提醒不发。（画面：前台原型「情境展示」按「不符合参与条件」。）</p>
           <ul>
-            <li>首页 BONUS 条：规则不变，看存款页还有没有别的券。</li>
-            <li>已停在详情页、或从链接进来：沿用现况（同「活动没开」）。</li>
-            <li>未登入：不判断，照既有显示（未登入进不了详情页）。</li>
+            <li>首页 BONUS 条 → 规则不变，看存款页还有没有别的券。</li>
+            <li>已停在详情页、或从链接进来 → 沿用现况（同「活动没开」）。</li>
+            <li>未登入 → 不判断，照既有显示。</li>
           </ul>
 
 <h3 class="sub">2.4.6 保存时会挡下（本期多 9 条）</h3>
@@ -611,9 +622,9 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr><td class="nw">勾选「注册天数」，最小、最大有一格没填</td><td>请填写『注册天数』的最小值和最大值</td></tr>
                 <tr><td class="nw">「注册天数」不是 1 以上的整数</td><td>『注册天数』必须是 1 以上的整数</td></tr>
                 <tr><td class="nw">「注册天数」最小 &gt; 最大</td><td>『注册天数』的最小值不可大于最大值</td></tr>
-                <tr><td class="nw">勾选「首存后天数」，X、Y 有一格没填</td><td>请填写『首存后天数』的起始天和结束天</td></tr>
+                <tr><td class="nw">勾选「首存后天数」，X 没填</td><td>请填写『首存后天数』的起始天</td></tr>
                 <tr><td class="nw">「首存后天数」不是 1 以上的整数</td><td>『首存后天数』必须是 1 以上的整数</td></tr>
-                <tr><td class="nw">「首存后天数」X &gt; Y</td><td>『首存后天数』的起始天不可大于结束天</td></tr>
+                <tr><td class="nw">「首存后天数」Y 有填，X &gt; Y</td><td>『首存后天数』的起始天不可大于结束天</td></tr>
                 <tr><td class="nw">勾选「未投注天数」却没填</td><td>请填写『未投注天数』</td></tr>
                 <tr><td class="nw">「未投注天数」不是 1 以上的整数</td><td>『未投注天数』必须是 1 以上的整数</td></tr>
                 <tr><td class="nw">勾选「VIP 等级」却一个等级都没勾</td><td>『VIP 等级』至少选择一个</td></tr>
@@ -679,35 +690,40 @@ table.t th, table.t td { overflow-wrap: anywhere; }
 <section class="new">
           <div class="new__label">v2 新增<span>本期要做</span></div>
 
+          <p><b class="chg chg--new">P0 需求，12/14 上生产。</b></p>
           <p class="lede">昨天有存款、今天还没存的玩家，系统每天定时<b>发一则提醒</b>。<br>
-             表单多一个区块「<b>次日提醒配置</b>」，在「代理线选择」下方。后台只配下面五样；其余（点了去哪里、短信怎么送出）照其他活动由系统写死。</p>
+             表单多一个区块「<b>次日提醒配置</b>」，在「代理线选择」下方。站内信、短信的<b>内容分开配</b>，<b>发送时间共用</b>；其余（点了去哪里、短信怎么送出）照其他活动由系统写死。</p>
 
           <h3 class="sub">2.8.1 字段与交互</h3>
           <div class="tbl-scroll">
             <table class="t">
               <thead><tr><th class="nw">字段</th><th>填什么</th></tr></thead>
               <tbody>
-                <tr><td class="nw">次日提醒</td><td>开启／关闭，<b>预设关闭</b>（第一期建的旧活动也是关闭）。</td></tr>
-                <tr><td class="nw">发送通道</td><td>☐ 站内信　☐ 短信，可以都勾。</td></tr>
-                <tr><td class="nw">发送时间</td><td>日期＋时：分：秒（GMT+8），例 <code>2026-12-09 10:00:00</code>。<br><b>从选的那一天起，每天这个时间发一次</b>。<br>选择框沿用既有后台「公告管理＞消息推送」的<b>推送时间</b>：左边时钟图示，点开选日期、时间，有 <code>Now</code>、<code>OK</code>；今天以前的日期不能选。</td></tr>
+                <tr><td class="nw">发送时间</td><td><b>只选时间</b>（GMT+8），<b>不选日期</b>；<b>半小时一个单位</b>：<code>00:00</code>、<code>00:30</code>、<code>01:00</code> … <code>23:30</code>，例 <code>10:00</code>。<br><b>活动时间内，每天这个时间发一次</b>。<br>选择框：左边时钟图示，点开是一列时间，点了就选。</td></tr>
+                <tr><td class="nw">次日提醒发送通道</td><td>☐ 站内信　☐ 短信，可以都勾，<b>预设都不勾</b>（第一期建的旧活动也是）。<br>勾了哪个就发哪个；都不勾＝不发提醒。<b>没有另外的开启／关闭</b>。</td></tr>
                 <tr><td class="nw">站内信标题</td><td>单行文字，<b>不做多语系</b>（旁边没有「＋」）。字数上限沿用既有。</td></tr>
-                <tr><td class="nw">提醒内容</td><td>多行输入框，<b>整段文案看得到、不截断</b>；<b>不做多语系</b>（旁边没有「＋」）。字数上限沿用既有。<br>
-                    默认带入下面两行（第 1 行后面断行），运营可以改：<br>
-                    <code>Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!</code><br>
-                    <code>Claim now: okbet.com/?urlSuffix=dailydepo T&amp;Cs apply.</code><br>
-                    <code>{BonusRate}</code>、<code>{MaxBonus}</code> 是变量，发送时换成数字（见 2.8.4）。清空时输入框的提示字也显示这一句。</td></tr>
+                <tr><td class="nw">站内信内容</td><td>多行输入框，<b>整段文案看得到、不截断</b>；不做多语系；字数上限沿用既有。</td></tr>
+                <tr><td class="nw">短信内容</td><td>多行输入框，规则同站内信内容。<b>跟站内信内容分开配</b>，可以写不一样。</td></tr>
               </tbody>
             </table>
           </div>
+          <p>站内信内容、短信内容都默认带入下面两行（第 1 行后面断行），运营可以改；清空时输入框的提示字也显示这两行：<br>
+             <code>Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!</code><br>
+             <code>Claim now: okbet.com/?urlSuffix=dailydepo T&amp;Cs apply.</code><br>
+             <code>{BonusRate}</code>、<code>{MaxBonus}</code> 是变量，发送时换成数字（见 2.8.4）。</p>
           <div class="tbl-scroll">
             <table class="t">
               <thead><tr><th class="nw">操作</th><th>画面怎么变</th></tr></thead>
               <tbody>
-                <tr><td class="nw">选「关闭」</td><td>下面四项<b>灰掉不能填</b>，已填的值留着；保存时不检查这四项。</td></tr>
-                <tr><td class="nw">选「开启」</td><td>发送通道、发送时间、提醒内容<b>可以填，都必填</b>（发送通道至少勾一个）。</td></tr>
-                <tr><td class="nw">勾「站内信」</td><td>站内信标题<b>可以填，必填</b>。</td></tr>
-                <tr><td class="nw">没勾「站内信」</td><td>站内信标题<b>灰掉</b>，已填的值留着（短信没有标题）。</td></tr>
-                <tr><td class="nw">站内信、短信都勾</td><td>两个通道<b>各发一则</b>，发送时间、提醒内容共用。</td></tr>
+                <tr><td class="nw">两个通道都不勾（预设）</td><td><b>不发提醒</b>。发送时间和下面的栏位全部<b>灰掉不能填</b>，已填的值留着；保存时不检查。</td></tr>
+                <tr><td class="nw">勾了任一个通道</td><td>发送时间<b>可以选，必填</b>。</td></tr>
+                <tr><td class="nw">勾「站内信」</td><td>站内信标题、站内信内容<b>可以填，都必填</b>。</td></tr>
+                <tr><td class="nw">勾「短信」</td><td>短信内容<b>可以填，必填</b>（短信没有标题）。</td></tr>
+                <tr><td class="nw">没勾的通道</td><td>它的栏位<b>灰掉</b>，已填的值留着；保存时不检查。</td></tr>
+                <tr><td class="nw">站内信、短信都勾</td><td>两个通道<b>各发一则</b>，各发各的内容，同一个时间发。</td></tr>
+                <tr><td class="nw">改发送时间</td><td>· 今天还没发，新时间<b>还没到</b> → 今天照新时间发。<br>
+                    · 今天还没发，新时间<b>已过</b> → 今天不发，明天起发。<br>
+                    · 今天<b>已发</b> → 今天不再发，明天起发；保存成功并提示「<b>今天已发送，新的发送时间明天起生效</b>」。</td></tr>
               </tbody>
             </table>
           </div>
@@ -718,15 +734,15 @@ table.t th, table.t td { overflow-wrap: anywhere; }
             <table class="t">
               <thead><tr><th class="nw">#</th><th>条件</th></tr></thead>
               <tbody>
-                <tr><td class="nw">1</td><td>次日提醒是开启的；今天已到发送时间选的那一天；活动<b>开放中</b>（见 2.2.2）；今天是<b>发奖日</b>（见 v1 规格书 2.3.9）。</td></tr>
+                <tr><td class="nw">1</td><td>次日提醒发送通道<b>至少勾了一个</b>；活动<b>开放中</b>（见 2.2.2）；今天是<b>发奖日</b>（见 v1 规格书 2.3.9）。<br>都看<b>发送那一刻</b>的状态：<br>· 活动<b>已结束</b> → 不再发。<br>· 活动还没开始、被关闭、当天不是发奖日 → 那天不发；重新开启后照常发。</td></tr>
                 <tr><td class="nw">2</td><td>玩家<b>昨天</b>有<b>入账成功</b>的存款（有没有勾券都算）。</td></tr>
                 <tr><td class="nw">3</td><td>玩家<b>今天</b>还没有入账成功的存款。</td></tr>
-                <tr><td class="nw">4</td><td>玩家符合参与条件（见 2.4.5）。</td></tr>
+                <tr><td class="nw">4</td><td>玩家符合参与条件（见 2.4.5）。<br>参与条件（2.4）是 P1、<b>12/17 才上线</b>：上线前只看 1～3，上线后才多这一条。</td></tr>
               </tbody>
             </table>
           </div>
 
-          <p><b>举例</b>：发送时间配 <code>2026-12-09 09:00:00</code>。12/09 起，每天 09:00:00 那一刻，看玩家<b>今天 00:00:00～09:00:00</b> 这段有没有存款（A～E 五位玩家都符合参与条件、今天是发奖日）：</p>
+          <p><b>举例</b>：发送时间配 <code>09:00</code>。活动时间内，每天 09:00:00 那一刻，看玩家<b>今天 00:00:00～09:00:00</b> 这段有没有存款（A～E 五位玩家都符合参与条件、今天是发奖日）：</p>
           <div class="tbl-scroll">
             <table class="t">
               <thead><tr><th class="nw">#</th><th>昨天</th><th>今天 00:00:00～09:00:00</th><th>09:00:00 发不发</th></tr></thead>
@@ -748,22 +764,22 @@ table.t th, table.t td { overflow-wrap: anywhere; }
           </ul>
 
           <h3 class="sub">2.8.3 保存时会挡下</h3>
-          <p>次日提醒开启时，必填项目没填 → <b>挡下、不保存</b>，弹下面的提示（出现方式照既有，见 v1 规格书 2.6）。</p>
+          <p>有勾发送通道时，必填项目没填 → <b>挡下、不保存</b>，弹下面的提示（出现方式照既有，见 v1 规格书 2.6）。</p>
           <div class="tbl-scroll">
             <table class="t">
               <thead><tr><th class="nw">情况</th><th>失败提示文案</th></tr></thead>
               <tbody>
-                <tr><td class="nw">开启却没勾发送通道</td><td>开启『次日提醒』后，至少选择一个发送通道</td></tr>
-                <tr><td class="nw">开启却没选发送时间</td><td>开启『次日提醒』后，必须选择发送时间</td></tr>
-                <tr><td class="nw">勾了站内信却没填标题</td><td>勾选『站内信』后，必须填写站内信标题</td></tr>
-                <tr><td class="nw">开启却没填提醒内容</td><td>开启『次日提醒』后，必须填写提醒内容</td></tr>
+                <tr><td class="nw">有勾通道，却没选发送时间</td><td>请选择『发送时间』</td></tr>
+                <tr><td class="nw">勾了站内信，却没填站内信标题</td><td>请填写『站内信标题』</td></tr>
+                <tr><td class="nw">勾了站内信，却没填站内信内容</td><td>请填写『站内信内容』</td></tr>
+                <tr><td class="nw">勾了短信，却没填短信内容</td><td>请填写『短信内容』</td></tr>
               </tbody>
             </table>
           </div>
 
           
-                    <h3 class="sub">2.8.4 提醒内容的变量</h3>
-          <p>提醒内容里可以写两个变量，发送时换成数字。都看玩家<b>自己等级、今天</b>那一份奖励配置：</p>
+                    <h3 class="sub">2.8.4 内容里的变量</h3>
+          <p>站内信内容、短信内容里都可以写两个变量，发送时换成数字。都看玩家<b>自己等级、今天</b>那一份奖励配置：</p>
           <div class="tbl-scroll">
             <table class="t">
               <thead><tr><th class="nw" style="width:28%">变量</th><th style="width:36%">换成什么</th><th style="width:36%">例：今天配 3 笔<br>20%／18%／16%，上限 2,000／1,800／1,600</th></tr></thead>
@@ -777,7 +793,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
           <p>玩家收到：<br>
              <code>Get 20% extra on your deposit today, up to PHP 5,400!</code><br><code>Claim now: okbet.com/?urlSuffix=dailydepo T&amp;Cs apply.</code></p>
           <p>数字格式：<code>{MaxBonus}</code> 千分位逗号，整数不补 <code>.00</code>；<code>{BonusRate}</code> 只放数字，<code>%</code> 写在内容里。</p>
-          <p><b>有写才代入</b>：内容里写了 <code>{BonusRate}</code> 或 <code>{MaxBonus}</code>，发送时才去取这个数字代入；没写就不取，内容照原样发出。两个变量各看各的，只写一个就只代入那一个。</p>
+          <p><b>有写才代入</b>：内容里有写的变量才换成数字；只写一个就只换那一个，都没写就照原样发出。</p>
 
 </section>
 </article>
@@ -852,6 +868,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
           <section class="new">
           <div class="new__label">v2 调整<span>本期要做</span></div>
 <h3 class="sub">4.2.1 活动小 banner</h3>
+          <p><b class="chg chg--new">P0 需求，12/14 上生产。</b></p>
           <div class="tbl-scroll">
             <table class="t">
               <thead><tr><th class="nw">情况／操作</th><th>banner 怎么显示</th></tr></thead>
@@ -869,6 +886,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr><td class="nw">今天次数用完</td><td><b>隐藏</b>，隔天 00:00 再出现。（取代 v1 规格书 4.2.3 的「今天用完了：banner 照常」）</td></tr>
                 <tr><td class="nw">不发奖日（今天没有配置奖励）</td><td><b>不显示</b>，跟奖励列表卡片一起（见 4.3.3）。（取代第一期的「显示固定文案 <code>Deposit &amp; Claim Your Bonus Now!</code>」）</td></tr>
                 <tr><td class="nw">点 banner</td><td>进活动详情页（照第一期）。</td></tr>
+                <tr><td class="nw">多语系</td><td><b>不做多语系</b>：所有语系都显示这两行英文。</td></tr>
                 <tr><td class="nw">文案太长</td><td><b>不能截断</b>：放不下就缩字；右边 <code>View</code> 不能被挤掉。</td></tr>
                 <tr><td class="nw">其余</td><td>样式照设计稿；位置、读取失败不显示：<b>照第一期不变</b>。</td></tr>
               </tbody>
@@ -894,7 +912,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr><td class="nw">4.2.2<br>券面逐笔换</td>
                     <td>每用掉一笔，券面马上换成下一笔；最后一笔用完，整张券收掉。</td></tr>
                 <tr><td class="nw">4.2.3<br>领不到奖的人</td>
-                    <td>充值失败、同 IP 超限、外部投注站来源用户：前台<b>跟一般人一样</b>，不说原因。<br>注意：跟「不符合参与条件」不同，后者整个活动都看不到（见 2.4.5）。</td></tr>
+                    <td>充值失败、同 IP 超限、外部投注站来源用户：前台<b>跟一般人一样</b>，不说原因。</td></tr>
                 <tr><td class="nw">4.2.4<br>停留跨日</td>
                     <td>停在存款页过了 00:00（GMT+8）→ 自动刷新，换成新一天的第 1 笔。</td></tr>
                 <tr><td class="nw">4.2.5<br>券面数字取哪一格</td>
@@ -909,11 +927,22 @@ table.t th, table.t td { overflow-wrap: anywhere; }
         <article class="panel" id="p-f3">
           <div class="panel__head"><span class="panel__num">4.3</span><h2 class="panel__title">前台 · 活动详情页</h2><span class="tag tag--v2">含 v2 新增／调整</span></div>
           <p class="lede">怎么进来：<code>Rewards ＞ Promotion</code> 点这张卡片，或点存款页小 banner。H5／APP 是整页，PC 是弹窗，内容一样。未登入进不了详情页。<br>
-             <b>本期改三处</b>：① 入口多两个条件（4.3.3）　② 清单多一栏 Status、换排序（4.3.5）　③ 清单上方加重置倒计时（4.3.6）。<br>
+             <b>本期改四处</b>：① 上方 <code>Bonus %</code> 拿掉 <code>Up To</code>（4.3.1）　② 入口多两个条件（4.3.3）　③ 清单多一栏 Status、换排序（4.3.5）　④ 卡片最上方加重置倒计时（4.3.6）。<br>
              其余不变（灰框）。</p>
 
           <section class="new">
           <div class="new__label">v2 新增／调整<span>本期要做</span></div>
+<h3 class="sub">4.3.1 上方两格 · Bonus % 拿掉 Up To</h3>
+          <div class="tbl-scroll">
+            <table class="t">
+              <thead><tr><th class="nw">栏位</th><th>第一期</th><th>本期</th></tr></thead>
+              <tbody>
+                <tr><td class="nw"><code>Bonus %</code></td><td><code>Up To {百分比}%</code>，例 <code>Up To 20%</code></td><td><b>拿掉 <code>Up To</code></b>，只显示 <code>{百分比}%</code>，例 <code>20%</code>。</td></tr>
+                <tr><td class="nw"><code>Max Bonus</code></td><td>上限金额</td><td>不变。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
 <h3 class="sub">4.3.3 入口 · 奖励列表卡片什么时候出现</h3>
           <p>三条都满足，卡片才显示：</p>
           <ul>
@@ -976,7 +1005,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
           <p class="hint">画面：左侧原型「情境展示」每颗按钮对应一种情况。</p>
 
 <h3 class="sub">4.3.6 重置倒计时</h3>
-          <p>后台每天的奖励配置不一样，过 00:00 清单就换成新一天的。倒计时告诉玩家<b>今天还剩多久</b>，<b>每天 00:00 重新倒数</b>。</p>
+          <p>倒计时告诉玩家<b>今天还剩多久</b>，<b>每天 00:00 重新倒数</b>。</p>
           <div class="tbl-scroll">
             <table class="t">
               <tbody>
@@ -986,9 +1015,9 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                         {h}、{m}＝还有几小时、几分；不补 0，不足 1 分钟算 1 分钟。<br>
                         例：<code>Time Left 10h 17m</code>、<code>Time Left 0h 20m</code>。<br>
                         <b>不做多语系</b>：所有语系都显示这两段英文。</td></tr>
-                <tr><th class="nw">什么时候更新</th><td><b>每次进到详情页，重新算一次</b>。<br>停在页面上：每分钟更新。<br>倒数到 0：页面自动刷新（照既有「停留跨日」），换成新一天的清单，重新倒数。</td></tr>
+                <tr><th class="nw">什么时候更新</th><td>· 进到详情页 → 重新算一次。<br>· 停在页面上 → 每分钟更新。<br>· 倒数到 0 → 页面自动刷新（照既有「停留跨日」），换成新一天的清单，重新倒数。</td></tr>
                 <tr><th class="nw">什么时候显示</th><td>有清单就显示（含今天全部用完）。</td></tr>
-                <tr><th class="nw">位置、样式</th><td><b>清单上方</b>，不能点。<b>设计还没定案，以实际设计稿为准</b>；左侧原型只是示意。</td></tr>
+                <tr><th class="nw">位置、样式</th><td><b>卡片最上方</b>（<code>Bonus %</code>／<code>Max Bonus</code> 两格的上面，靠左），不能点。<b>设计还没定案，以实际设计稿为准</b>；左侧原型只是示意。</td></tr>
               </tbody>
             </table>
           </div>
@@ -1001,7 +1030,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
             <table class="t">
               <thead><tr><th class="nw">小节</th><th>既有规则</th></tr></thead>
               <tbody>
-                <tr><td class="nw">4.3.1<br>上方两格</td><td><code>Bonus %</code> 显示 <code>Up To {百分比}%</code>、<code>Max Bonus</code> 显示上限金额：都是<b>当前这一笔</b>的数值，跟着笔数换；今天全部用完 → 隐藏。<br>样式以线上为准（v1 规格书写的不是正确样式）。</td></tr>
+                <tr><td class="nw">4.3.1<br>上方两格</td><td><code>Bonus %</code>、<code>Max Bonus</code> 都是<b>当前这一笔</b>的数值，跟着笔数换；今天全部用完 → 隐藏。<br><code>Bonus %</code> 本期拿掉 <code>Up To</code>，见上面 4.3.1。</td></tr>
                 <tr><td class="nw">4.3.1<br>今日逐笔清单</td><td>只列玩家<b>自己生效等级</b>今天能领的每一笔，一笔一列。</td></tr>
                 <tr><td class="nw">4.3.1<br>列的样式</td><td>已用掉 → 变灰；今天全用完 → 最后一列变黄＋皇冠、出现完成提示。<br>当前这一笔的高亮本期改成黄色，见 4.3.5。</td></tr>
                 <tr><td class="nw">4.3.1<br>停留跨日</td><td>停在详情页过了 00:00（GMT+8）→ 自动刷新。</td></tr>
@@ -1017,7 +1046,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
              ============================================================ -->
         <article class="panel" id="p-i18n">
           <div class="panel__head"><span class="panel__num">4.4</span><h2 class="panel__title">前台 · 翻译</h2><span class="tag tag--v2">含 v2 新增</span></div>
-          <p class="lede">本期<b>新增 6 条文案</b>，跟著玩家选的语系显示。<b>英文照写，一字不改。</b></p>
+          <p class="lede">本期<b>新增 5 条文案</b>，跟著玩家选的语系显示。<b>英文照写，一字不改。</b></p>
 
           <section class="new">
           <div class="new__label">v2 新增<span>本期要做</span></div>
@@ -1025,7 +1054,6 @@ table.t th, table.t td { overflow-wrap: anywhere; }
             <table class="t t--i18n">
               <thead><tr><th class="nw">key</th><th>zh（位置）</th><th>en</th><th>ph</th><th>vi</th><th>ceb</th></tr></thead>
               <tbody>
-                <tr><td class="nw">A156</td><td>今日第 {n} 笔存款 +{a}%<br>（最高 ₱{b}）<span class="i18n-pos">存款页 banner · 4.2.1<br>{n}＝第几笔；{a}＝百分比；{b}＝上限<br>英文 {n} 用序数 1st／2nd…，其他语系放数字<br>固定两行</span></td><td>Today's {n} Deposit +{a}%<br>(Up To ₱{b})</td><td>Ika-{n} Deposit Ngayong Araw +{a}%<br>(Hanggang ₱{b})</td><td>Lần nạp thứ {n} hôm nay +{a}%<br>(Lên đến ₱{b})</td><td>Ika-{n} nga Deposit Karong Adlawa +{a}%<br>(Hangtod ₱{b})</td></tr>
                 <tr><td class="nw">A157</td><td>状态<span class="i18n-pos">详情页清单栏名 · 4.3.5</span></td><td>Status</td><td>Status</td><td>Trạng thái</td><td>Status</td></tr>
                 <tr><td class="nw">A158</td><td>失败<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Fault</td><td>Nabigo</td><td>Thất bại</td><td>Napakyas</td></tr>
                 <tr><td class="nw">A159</td><td>处理中<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Pending</td><td>Nakabinbin</td><td>Đang chờ</td><td>Naghulat</td></tr>
@@ -1035,7 +1063,8 @@ table.t th, table.t td { overflow-wrap: anywhere; }
             </table>
           </div>
           <ul>
-            <li>A135 <code>Deposit &amp; Claim Your Bonus Now!</code>（原本的 banner 固定文案）本期<b>不再使用</b>：发奖日 banner 改用 A156，不发奖日 banner 不显示。</li>
+            <li>A135 <code>Deposit &amp; Claim Your Bonus Now!</code>（原本的 banner 固定文案）本期<b>不再使用</b>：发奖日 banner 改成动态文案（见 4.2.1），不发奖日 banner 不显示。</li>
+            <li>存款页 banner 的动态文案（见 4.2.1）<b>不做多语系</b>，所有语系都显示同一段英文，不在这张表。</li>
             <li>已领到奖的那一笔显示<b>绿色勾＋金额</b>（见 4.3.5），没有文字，不用翻译。</li>
             <li>详情页的重置倒计时（见 4.3.6）<b>不做多语系</b>，所有语系都显示同一段英文，不在这张表。</li>
             <li>次日提醒的标题与内容是后台配的（见 2.8.1），<b>不做多语系</b>，所有玩家收到同一段文字，不在这张表。</li>
@@ -1330,15 +1359,20 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .daterange--time:has(input:disabled) { background: #f5f7fa; cursor: not-allowed; }
 .daterange--time input:disabled { cursor: not-allowed; color: var(--color-placeholder); }
 .daterange--time .daterange__input { text-align: left; cursor: pointer; }
-.daterange--time { width: 260px; }
+.daterange--time { width: 220px; }
 
-/* === 日期时间面板（照既有后台消息推送的推送时间） === */
+/* === 时间清单（只选时间，半小时一格） === */
 .dtp-wrap { position: relative; }
 .dtp {
   position: absolute; left: 0; top: calc(100% + 8px); z-index: 50;
   width: 340px; background: #fff; border: 1px solid #e4e7ed; border-radius: 4px;
   box-shadow: 0 2px 12px rgba(0,0,0,.12); color: #606266;
 }
+.dtp.dtp--time { width: 220px; }
+.dtp__list { margin: 0; padding: 6px 0; list-style: none; max-height: 240px; overflow-y: auto; }
+.dtp__list li { height: 34px; line-height: 34px; padding: 0 20px; font-size: 14px; cursor: pointer; }
+.dtp__list li:hover { background: #f5f7fa; }
+.dtp__list li.is-sel { color: #409eff; font-weight: 700; }
 .dtp__top { position: relative; display: flex; gap: 12px; padding: 10px 12px; border-bottom: 1px solid #e4e7ed; }
 .dtp__in { flex: 1; min-width: 0; height: 32px; padding: 0 14px; border: 1px solid #dcdfe6; border-radius: 4px; font-size: 14px; color: #606266; cursor: pointer; background: #fff; }
 .dtp__in::placeholder { color: #c0c4cc; }
@@ -1830,6 +1864,10 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .cond__row { display: flex; align-items: flex-start; padding: 10px 12px; }
 .cond__row + .cond__row { border-top: 1px dashed #ebeef5; }
 .cond .input--sm { width: 84px; max-width: 84px; }
+/* 参与条件的天数格：只要输入框，不要右边的上下箭头 */
+.cond input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.cond input[type="number"]::-webkit-inner-spin-button,
+.cond input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .cond__name { flex: 0 0 108px; margin-right: 0; min-height: 32px; }
 .cond__ctl { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 32px; }
 .cond__ctl--vip { gap: 8px 0; }
@@ -2206,20 +2244,20 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 
                 <!-- VIP 等级多选（规格 2.4.4 ③）。不勾＝不限制；勾了至少选一个等级 -->
                 <div class="cond__row">
-                  <label class="choice cond__name"><input type="checkbox" id="chVip"><span class="choice__text">VIP 等级</span></label>
+                  <label class="choice cond__name"><input type="checkbox" id="chVip" checked><span class="choice__text">VIP 等级</span></label>
                   <div class="cond__ctl cond__ctl--vip" id="vipGroup">
-                    <label class="choice cond__all"><input type="checkbox" id="chVipAll" disabled><span class="choice__text">全选</span></label>
-                    <label class="choice"><input type="checkbox" class="js-vip" value="0" disabled><span class="choice__text">VIP0</span></label>
-                    <label class="choice"><input type="checkbox" class="js-vip" value="1" disabled><span class="choice__text">VIP1</span></label>
-                    <label class="choice"><input type="checkbox" class="js-vip" value="2" disabled><span class="choice__text">VIP2</span></label>
-                    <label class="choice"><input type="checkbox" class="js-vip" value="3" disabled><span class="choice__text">VIP3</span></label>
-                    <label class="choice"><input type="checkbox" class="js-vip" value="4" disabled><span class="choice__text">VIP4</span></label>
-                    <label class="choice"><input type="checkbox" class="js-vip" value="5" disabled><span class="choice__text">VIP5</span></label>
-                    <label class="choice"><input type="checkbox" class="js-vip" value="6" disabled><span class="choice__text">VIP6</span></label>
-                    <label class="choice"><input type="checkbox" class="js-vip" value="7" disabled><span class="choice__text">VIP7</span></label>
-                    <label class="choice"><input type="checkbox" class="js-vip" value="8" disabled><span class="choice__text">VIP8</span></label>
-                    <label class="choice"><input type="checkbox" class="js-vip" value="9" disabled><span class="choice__text">VIP9</span></label>
-                    <label class="choice"><input type="checkbox" class="js-vip" value="10" disabled><span class="choice__text">VIP10</span></label>
+                    <label class="choice cond__all"><input type="checkbox" id="chVipAll" checked><span class="choice__text">全选</span></label>
+                    <label class="choice"><input type="checkbox" class="js-vip" value="0" checked><span class="choice__text">VIP0</span></label>
+                    <label class="choice"><input type="checkbox" class="js-vip" value="1" checked><span class="choice__text">VIP1</span></label>
+                    <label class="choice"><input type="checkbox" class="js-vip" value="2" checked><span class="choice__text">VIP2</span></label>
+                    <label class="choice"><input type="checkbox" class="js-vip" value="3" checked><span class="choice__text">VIP3</span></label>
+                    <label class="choice"><input type="checkbox" class="js-vip" value="4" checked><span class="choice__text">VIP4</span></label>
+                    <label class="choice"><input type="checkbox" class="js-vip" value="5" checked><span class="choice__text">VIP5</span></label>
+                    <label class="choice"><input type="checkbox" class="js-vip" value="6" checked><span class="choice__text">VIP6</span></label>
+                    <label class="choice"><input type="checkbox" class="js-vip" value="7" checked><span class="choice__text">VIP7</span></label>
+                    <label class="choice"><input type="checkbox" class="js-vip" value="8" checked><span class="choice__text">VIP8</span></label>
+                    <label class="choice"><input type="checkbox" class="js-vip" value="9" checked><span class="choice__text">VIP9</span></label>
+                    <label class="choice"><input type="checkbox" class="js-vip" value="10" checked><span class="choice__text">VIP10</span></label>
                   </div>
                 </div>
 
@@ -2266,89 +2304,64 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
           </div>
 
           <div class="field">
-            <label class="field__label"><span class="req">*</span>次日提醒</label>
-            <div class="field__body">
-              <div class="choice-group">
-                <label class="choice"><input type="radio" name="remind" value="on"><span class="choice__text">开启</span></label>
-                <label class="choice"><input type="radio" name="remind" value="off" checked><span class="choice__text">关闭</span></label>
-              </div>
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="field__label"><span class="req">*</span>发送通道</label>
-            <div class="field__body">
-              <div class="choice-group">
-                <label class="choice"><input type="checkbox" id="fRemindMsg" disabled><span class="choice__text">站内信</span></label>
-                <label class="choice"><input type="checkbox" id="fRemindSms" disabled><span class="choice__text">短信</span></label>
-              </div>
-            </div>
-          </div>
-
-          <div class="field">
             <label class="field__label" for="fRemindTime"><span class="req">*</span>发送时间</label>
             <div class="field__body">
               <div class="inline">
-                <!-- 照既有后台「消息推送」的推送时间：左边时钟图示的选择框，点开是「日期＋时间」面板 -->
+                <!-- 只选时间，不选日期；半小时一格（00:00、00:30 … 23:30）：左边时钟图示的选择框，点开是一列时间 -->
                 <div class="dtp-wrap">
                 <div class="daterange daterange--time" id="boxRemindTime">
                   <span class="daterange__icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.4" stroke-linecap="round"/></svg></span>
                   <input class="daterange__input" type="text" id="fRemindTime" placeholder="选择时间" readonly disabled>
                 </div>
-                <!-- 弹出面板：上排日期／时间两格，中间日历，下排 Now、OK -->
-                <div class="dtp" id="dtp" hidden>
-                  <div class="dtp__top">
-                    <input class="dtp__in" type="text" id="dtpDate" placeholder="Select date" readonly>
-                    <input class="dtp__in" type="text" id="dtpTime" placeholder="Select time" readonly>
-                    <!-- 点时间那一格才出现：时、分、秒三栏 -->
-                    <div class="dtp__spin" id="dtpSpin" hidden>
-                      <div class="dtp__cols">
-                        <ul class="dtp__col" data-part="h"></ul>
-                        <ul class="dtp__col" data-part="m"></ul>
-                        <ul class="dtp__col" data-part="s"></ul>
-                      </div>
-                      <div class="dtp__spinfoot">
-                        <button type="button" class="dtp__link dtp__link--plain" id="dtpSpinCancel">Cancel</button>
-                        <button type="button" class="dtp__link" id="dtpSpinOk">OK</button>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="dtp__head">
-                    <button type="button" class="dtp__nav" data-go="-12" aria-label="上一年">«</button>
-                    <button type="button" class="dtp__nav" data-go="-1" aria-label="上个月">‹</button>
-                    <span class="dtp__ym" id="dtpYm"></span>
-                    <button type="button" class="dtp__nav" data-go="1" aria-label="下个月">›</button>
-                    <button type="button" class="dtp__nav" data-go="12" aria-label="下一年">»</button>
-                  </div>
-                  <table class="dtp__cal">
-                    <thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead>
-                    <tbody id="dtpDays"></tbody>
-                  </table>
-                  <div class="dtp__foot">
-                    <button type="button" class="dtp__link" id="dtpNow">Now</button>
-                    <button type="button" class="dtp__ok" id="dtpOk">OK</button>
-                  </div>
+                <!-- 弹出清单：00:00～23:30，每半小时一格，点了就选 -->
+                <div class="dtp dtp--time" id="dtp" hidden>
+                  <ul class="dtp__list" id="dtpList"></ul>
                 </div>
                 </div>
               </div>
             </div>
           </div>
 
+          <!-- 没有另外的开启／关闭：勾了哪个通道就发哪个通道，两个都不勾＝不发提醒。
+               每个通道的勾选框下面，接着排它自己要填的栏位 -->
           <div class="field">
-            <label class="field__label" for="fRemindTitle"><span class="req">*</span>站内信标题</label>
-            <div class="field__body">
-              <div class="inline">
-                <input class="input" type="text" id="fRemindTitle" placeholder="请输入" style="width:420px;max-width:100%" disabled>
-              </div>
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="field__label" for="fRemindText"><span class="req">*</span>提醒内容</label>
+            <label class="field__label">次日提醒发送通道</label>
             <div class="field__body" style="width:100%">
               <div class="inline" style="width:100%">
-                <!-- 文案比较长：用多行输入框，整段看得到、不被切掉；宽度跟着区块缩，不超出红框 -->
-                <textarea class="input textarea" id="fRemindText" rows="3" placeholder="例：Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!&#10;Claim now: okbet.com/?urlSuffix=dailydepo T&amp;Cs apply." style="width:100%;max-width:540px;min-height:84px;flex:1 1 auto;min-width:0" disabled>Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!
+                <div class="choice-group"><label class="choice"><input type="checkbox" id="fRemindMsg"><span class="choice__text">站内信</span></label></div>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="fRemindTitle"><span class="req">*</span>站内信标题</label>
+            <div class="field__body" style="width:100%">
+              <div class="inline" style="width:100%">
+                <input class="input" type="text" id="fRemindTitle" placeholder="请输入" style="width:100%;max-width:420px;flex:1 1 auto;min-width:0" disabled>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="fRemindMsgText"><span class="req">*</span>站内信内容</label>
+            <div class="field__body" style="width:100%">
+              <div class="inline" style="width:100%">
+                <textarea class="input textarea" id="fRemindMsgText" rows="3" placeholder="Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!&#10;Claim now: okbet.com/?urlSuffix=dailydepo T&amp;Cs apply." style="width:100%;max-width:540px;min-height:104px;flex:1 1 auto;min-width:0" disabled>Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!
+Claim now: okbet.com/?urlSuffix=dailydepo T&amp;Cs apply.</textarea>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label field__label--blank">&nbsp;</label>
+            <div class="field__body" style="width:100%">
+              <div class="inline" style="width:100%">
+                <div class="choice-group"><label class="choice"><input type="checkbox" id="fRemindSms"><span class="choice__text">短信</span></label></div>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="fRemindSmsText"><span class="req">*</span>短信内容</label>
+            <div class="field__body" style="width:100%">
+              <div class="inline" style="width:100%">
+                <textarea class="input textarea" id="fRemindSmsText" rows="3" placeholder="Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!&#10;Claim now: okbet.com/?urlSuffix=dailydepo T&amp;Cs apply." style="width:100%;max-width:540px;min-height:104px;flex:1 1 auto;min-width:0" disabled>Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!
 Claim now: okbet.com/?urlSuffix=dailydepo T&amp;Cs apply.</textarea>
               </div>
             </div>
@@ -2814,13 +2827,14 @@ function loadActivity(id) {
   document.getElementById('fRegMax').disabled = false;
   resetExtraConds();   // 每日存款运营不会勾首存后天数、未投注天数
   setVip(true, 2);
-  setRemind('on');
   document.getElementById('fRemindMsg').checked = true;
   document.getElementById('fRemindSms').checked = true;
   syncRemindTitle();
   document.getElementById('fRemindTitle').value = a.name;   // 示范值：先带活动名称，正式文案由运营给
-  document.getElementById('fRemindTime').value = '2026-12-09 10:00:00';
-  document.getElementById('fRemindText').value = 'Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!\nClaim now: okbet.com/?urlSuffix=dailydepo T&Cs apply.';
+  document.getElementById('fRemindTime').value = '10:00';
+  remindTimeSaved = '10:00';   // 记下保存前的发送时间，保存时用来判断「今天已发送」
+  document.getElementById('fRemindMsgText').value = 'Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!\nClaim now: okbet.com/?urlSuffix=dailydepo T&Cs apply.';
+  document.getElementById('fRemindSmsText').value = 'Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!\nClaim now: okbet.com/?urlSuffix=dailydepo T&Cs apply.';
 
   /* 奖励配置：原型没有后端，这里一律带回示范数据。
      真实系统是把那一笔活动存下来的七天配置读回来。 */
@@ -3101,21 +3115,19 @@ function validateAndSave(e) {
     }
   }
 
-  /* 第二期：首存后天数（规格 2.4.4 ②）。X、Y 两格都要填；1 以上的整数；X 不可大于 Y。 */
+  /* 第二期：首存后天数（规格 2.4.4 ②）。X 必填、Y 可以不填；1 以上的整数；Y 有填时 X 不可大于 Y。 */
   (function () {
     const a = document.getElementById('fFdMin'), b = document.getElementById('fFdMax');
     a.classList.remove('input--error'); b.classList.remove('input--error');
     if (!document.getElementById('chFdDays').checked) return;
     const mn = a.value.trim(), mx = b.value.trim();
     const okInt = function (v) { return /^[1-9]\d*$/.test(v); };
-    if (mn === '' || mx === '') {
-      // 缺哪一格就标哪一格
-      errors.push('请填写『首存后天数』的起始天和结束天');
-      if (mn === '') a.classList.add('input--error');
-      if (mx === '') b.classList.add('input--error');
-    } else if ((mn !== '' && !okInt(mn)) || (mx !== '' && !okInt(mx))) {
+    if (mn === '') {
+      errors.push('请填写『首存后天数』的起始天');
+      a.classList.add('input--error');
+    } else if (!okInt(mn) || (mx !== '' && !okInt(mx))) {
       errors.push('『首存后天数』必须是 1 以上的整数');
-      if (mn !== '' && !okInt(mn)) a.classList.add('input--error');
+      if (!okInt(mn)) a.classList.add('input--error');
       if (mx !== '' && !okInt(mx)) b.classList.add('input--error');
     } else if (mn !== '' && mx !== '' && Number(mn) > Number(mx)) {
       errors.push('『首存后天数』的起始天不可大于结束天');
@@ -3138,29 +3150,26 @@ function validateAndSave(e) {
     errors.push('『VIP 等级』至少选择一个');
   }
 
-  /* 第二期：次日提醒（规格 2.8）。开启时，发送时间与提醒内容都必填。 */
+  /* 第二期：次日提醒（规格 2.8）。发送时间两个通道共用；内容分开配：勾了哪个通道，哪个通道的内容必填。 */
   const fRemindTime = document.getElementById('fRemindTime');
-  const fRemindText = document.getElementById('fRemindText');
+  const remindOn = document.getElementById('fRemindMsg').checked || document.getElementById('fRemindSms').checked;   // 勾了任一个通道＝有开提醒
   document.getElementById('boxRemindTime').classList.remove('input--error');
-  fRemindText.classList.remove('input--error');
-  if (document.querySelector('input[name="remind"]:checked').value === 'on') {
-    if (!document.getElementById('fRemindMsg').checked && !document.getElementById('fRemindSms').checked) {
-      errors.push('开启『次日提醒』后，至少选择一个发送通道');
-    }
+  ['fRemindTitle', 'fRemindMsgText', 'fRemindSmsText'].forEach(function (id) { document.getElementById(id).classList.remove('input--error'); });
+  if (remindOn) {
+    const msgOn = document.getElementById('fRemindMsg').checked, smsOn = document.getElementById('fRemindSms').checked;
+    const need = function (id, msg) {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) { errors.push(msg); el.classList.add('input--error'); }
+    };
     if (!fRemindTime.value) {
-      errors.push('开启『次日提醒』后，必须选择发送时间');
+      errors.push('请选择『发送时间』');
       document.getElementById('boxRemindTime').classList.add('input--error');   // 红框标在整个时间框上
     }
-    const fRemindTitle = document.getElementById('fRemindTitle');
-    fRemindTitle.classList.remove('input--error');
-    if (document.getElementById('fRemindMsg').checked && !fRemindTitle.value.trim()) {
-      errors.push('勾选『站内信』后，必须填写站内信标题');
-      fRemindTitle.classList.add('input--error');
+    if (msgOn) {
+      need('fRemindTitle', '请填写『站内信标题』');
+      need('fRemindMsgText', '请填写『站内信内容』');
     }
-    if (!fRemindText.value.trim()) {
-      errors.push('开启『次日提醒』后，必须填写提醒内容');
-      fRemindText.classList.add('input--error');
-    }
+    if (smsOn) need('fRemindSmsText', '请填写『短信内容』');
   }
 
   /* 内容配置：活动标题与活动内容都必填（规格 2.5.2）。
@@ -3189,38 +3198,6 @@ function validateAndSave(e) {
     bFocusIssue(res.errors[0]);        // 游标直接放到第一个有问题的格子
   } else {
     res.warns.forEach(function (m) { warns.push(m); });
-
-    /* 保存成功时把实际效果讲一句，让营运确认「我配的跟我想的一样吗」。
-       挑最肥的那天讲，因为那天最可能配错、也最该被看见。 */
-    // 只统计「这档活动期间内轮得到」的星期：轮不到的那几天配了也不会发出去，
-    // 讲进效果说明会变成宣传一个不会发生的数字（规格 2.6.1）
-    const counts = bWeekdayCounts();
-    const onDays   = WEEK_DAYS.filter(function (d) { return bDayOn[d.key]; });
-    const usedDays = onDays.filter(function (d) { return !counts || counts[d.key] > 0; });
-    const statDays = usedDays.length ? usedDays : onDays;
-    // 开头那句：七天都发就讲「周一～周日各一组」，否则列出发奖的那几天
-    const daysTxt  = (onDays.length === WEEK_DAYS.length)
-      ? '周一～周日各一组'
-      : onDays.map(function (d) { return d.name; }).join('、') + ' 发奖，其他天不发';
-
-    let best = null;
-    if (!onDays.length) {
-      warns.push('这样配的效果是：七天都不发奖，前台不会出现复存券');
-    } else {
-    statDays.forEach(function (d) {
-      const st = bDayStat(d.key);
-      if (!best || st.maxPct > best.pct) best = { name: d.name, pct: st.maxPct };
-    });
-    const cnts = [];
-    statDays.forEach(function (d) {
-      const st = bDayStat(d.key);
-      cnts.push(st.minCnt, st.maxCnt);
-    });
-    const lo = Math.min.apply(null, cnts), hi = Math.max.apply(null, cnts);
-    warns.push('这样配的效果是：' + daysTxt + '，每人每日可领 '
-             + (lo === hi ? (lo + ' 笔') : (lo + '～' + hi + ' 笔'))
-             + '，最高的是' + best.name + ' ' + best.pct + '%，每过一周循环一次');
-    }
   }
 
   if (errors.length) {
@@ -3230,6 +3207,11 @@ function validateAndSave(e) {
   }
   function finish() {
     warns.forEach(function (m) { toast('warn', m); });
+    /* 次日提醒：今天已过原本的发送时间（＝今天已发）又改了时间 → 提示明天起生效（规格 2.8.1） */
+    if (remindOn && remindTimeSaved && fRemindTime.value !== remindTimeSaved && new Date() >= remindSentAt(remindTimeSaved)) {
+      toast('warn', '今天已发送，新的发送时间明天起生效');
+    }
+    if (remindOn) remindTimeSaved = fRemindTime.value;
     toast('success', '保存成功');
     formDirty = false;
     if (lastLoadedId && ACTIVITIES[lastLoadedId]) ACTIVITIES[lastLoadedId].status = savingOn ? 'on' : 'off';
@@ -3284,18 +3266,19 @@ function blankForm() {
   document.getElementById('chIpLimit').checked = false;
   document.getElementById('fIpLimit').value = '';
   document.getElementById('fIpLimit').disabled = true;
-  // 第二期：注册天数不勾、VIP 全勾、次日提醒关闭（内容带默认文案）
+  // 第二期：注册天数不勾、VIP 全勾、次日提醒两个通道都不勾（内容带默认文案）
   document.getElementById('chRegDays').checked = false;
   ['fRegMin', 'fRegMax'].forEach(function (id) { var el = document.getElementById(id); el.value = ''; el.disabled = true; });
   resetExtraConds();
-  setVip(false, -1);
-  setRemind('off');
+  setVip(true, 10);   // 新增：「VIP 等级」预设勾起来，等级全部打勾
   document.getElementById('fRemindMsg').checked = false;
   document.getElementById('fRemindSms').checked = false;
   document.getElementById('fRemindTitle').value = '';
   syncRemindTitle();
   document.getElementById('fRemindTime').value = '';
-  document.getElementById('fRemindText').value = 'Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!\nClaim now: okbet.com/?urlSuffix=dailydepo T&Cs apply.';
+  remindTimeSaved = '';
+  document.getElementById('fRemindMsgText').value = 'Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!\nClaim now: okbet.com/?urlSuffix=dailydepo T&Cs apply.';
+  document.getElementById('fRemindSmsText').value = 'Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!\nClaim now: okbet.com/?urlSuffix=dailydepo T&Cs apply.';
   setStatus('off');                       // 新增时预设「关闭」，建好再自己开
   // 活动类型默认全不勾（见规格 2.2.1）
   document.querySelectorAll('#sec1 input[type="checkbox"]').forEach(function (c) { c.checked = false; });
@@ -3451,7 +3434,13 @@ function syncVip() {
   all.disabled = !on;
   all.checked = Array.prototype.every.call(boxes, function (c) { return c.checked; });
 }
-document.getElementById('chVip').addEventListener('change', syncVip);
+document.getElementById('chVip').addEventListener('change', function () {
+  /* 勾「VIP 等级」预设全选（之前已经勾过等级的，照之前勾的） */
+  if (this.checked && !document.querySelector('.js-vip:checked')) {
+    document.querySelectorAll('.js-vip').forEach(function (c) { c.checked = true; });
+  }
+  syncVip();
+});
 document.getElementById('chVipAll').addEventListener('change', function () {
   const v = this.checked;
   document.querySelectorAll('.js-vip').forEach(function (c) { c.checked = v; });
@@ -3471,131 +3460,66 @@ function resetExtraConds() {
   });
 }
 
-/* 第二期「次日提醒」发送时间的日期时间面板（照既有后台消息推送的推送时间）。
-   点时间框 → 打开；点日期选日；点时间那格 → 时分秒三栏；Now ＝现在；OK ＝把值写回时间框。 */
+/* 第二期「次日提醒」发送时间：只选时间，不选日期；半小时一格（00:00、00:30 … 23:30）。
+   点时间框 → 打开清单；点哪一格就选哪一格并收起；点外面 ＝不改。 */
 (function () {
   const box = document.getElementById('boxRemindTime');
   const out = document.getElementById('fRemindTime');
   const pop = document.getElementById('dtp');
-  const inDate = document.getElementById('dtpDate');
-  const inTime = document.getElementById('dtpTime');
-  const spin = document.getElementById('dtpSpin');
-  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const list = document.getElementById('dtpList');
   const p2 = function (n) { return String(n).padStart(2, '0'); };
-  const ymd = function (d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
-  let view = new Date();        // 日历现在翻到哪个月
-  let sel = null;               // 选中的日期（字串 2026-12-09）
-  let time = '';                // 选中的时间（字串 10:00:00）
-  let timeBefore = '';          // 打开时分秒三栏前的时间，按 Cancel 用
 
-  function renderDays() {
-    document.getElementById('dtpYm').textContent = view.getFullYear() + '　' + MONTHS[view.getMonth()];
-    const first = new Date(view.getFullYear(), view.getMonth(), 1);
-    const start = new Date(first); start.setDate(1 - first.getDay());   // 从那一周的周日开始排
-    const today = ymd(new Date());
-    let html = '';
-    for (let w = 0; w < 6; w++) {
-      html += '<tr>';
-      for (let i = 0; i < 7; i++) {
-        const d = new Date(start); d.setDate(start.getDate() + w * 7 + i);
-        const key = ymd(d);
-        const off = key < today;   // 今天以前不能选
-        const cls = ['dtp__day'];
-        if (d.getMonth() !== view.getMonth()) cls.push('is-other');
-        if (key === today) cls.push('is-today');
-        if (key === sel) cls.push('is-sel');
-        html += '<td' + (off ? ' class="is-off"' : '') + '><button type="button" class="' + cls.join(' ') + '" data-day="' + key + '"' + (off ? ' disabled' : '') + '>' + d.getDate() + '</button></td>';
-      }
-      html += '</tr>';
-    }
-    document.getElementById('dtpDays').innerHTML = html;
-  }
-  function renderSpin() {
-    const parts = (time || '00:00:00').split(':');
-    spin.querySelectorAll('.dtp__col').forEach(function (col, idx) {
-      const max = idx === 0 ? 24 : 60;
-      let html = '';
-      for (let n = 0; n < max; n++) html += '<li data-v="' + p2(n) + '"' + (p2(n) === parts[idx] ? ' class="is-sel"' : '') + '>' + p2(n) + '</li>';
-      col.innerHTML = html;
-      const on = col.querySelector('.is-sel');
-      if (on) col.scrollTop = Math.max(0, on.offsetTop - 64);   // 选中的那一格卷到中间
-    });
-  }
-  function sync() { inDate.value = sel || ''; inTime.value = time; }
   function open() {
-    const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})$/.exec(out.value.trim());
-    sel = m ? m[1] : null; time = m ? m[2] : '';
-    view = sel ? new Date(sel + 'T00:00:00') : new Date();
-    spin.hidden = true;
-    sync(); renderDays();
+    let html = '';
+    for (let h = 0; h < 24; h++) ['00', '30'].forEach(function (m) {
+      const v = p2(h) + ':' + m;
+      html += '<li data-v="' + v + '"' + (v === out.value ? ' class="is-sel"' : '') + '>' + v + '</li>';
+    });
+    list.innerHTML = html;
     pop.hidden = false;
+    const on = list.querySelector('.is-sel');
+    if (on) list.scrollTop = Math.max(0, on.offsetTop - 102);   // 选中的那一格卷到中间
   }
-  function close() { pop.hidden = true; spin.hidden = true; }
+  function close() { pop.hidden = true; }
 
   box.addEventListener('click', function () { if (!out.disabled) { if (pop.hidden) open(); else close(); } });
-  // 面板里面的点击不往外传：重画日历后被点的那颗按钮已经换掉，外层会误判成「点到外面」而收起
   pop.addEventListener('click', function (e) { e.stopPropagation(); });
   document.addEventListener('click', function (e) {
-    if (!pop.hidden && !e.target.closest('.dtp-wrap')) close();   // 点面板外面就收起
+    if (!pop.hidden && !e.target.closest('.dtp-wrap')) close();   // 点清单外面就收起
   });
-  pop.querySelectorAll('.dtp__nav').forEach(function (b) {
-    b.addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() + Number(b.dataset.go), 1); renderDays(); });
-  });
-  document.getElementById('dtpDays').addEventListener('click', function (e) {
-    const b = e.target.closest('.dtp__day');
-    if (!b || b.disabled) return;
-    sel = b.dataset.day;
-    if (!time) time = '00:00:00';   // 只点日期：时间先带 00:00:00
-    view = new Date(sel + 'T00:00:00');
-    sync(); renderDays();
-  });
-  inTime.addEventListener('click', function () {
-    timeBefore = time;
-    if (!time) time = '00:00:00';
-    sync(); renderSpin(); spin.hidden = false;
-    renderSpin();   // 显示之后再卷一次，位置才准
-  });
-  spin.addEventListener('click', function (e) {
+  list.addEventListener('click', function (e) {
     const li = e.target.closest('li');
     if (!li) return;
-    const idx = ['h', 'm', 's'].indexOf(li.parentNode.dataset.part);
-    const parts = time.split(':'); parts[idx] = li.dataset.v; time = parts.join(':');
-    sync(); renderSpin();
-  });
-  document.getElementById('dtpSpinCancel').addEventListener('click', function () { time = timeBefore; sync(); spin.hidden = true; });
-  document.getElementById('dtpSpinOk').addEventListener('click', function () { spin.hidden = true; });
-  document.getElementById('dtpNow').addEventListener('click', function () {
-    const n = new Date();
-    out.value = ymd(n) + ' ' + p2(n.getHours()) + ':' + p2(n.getMinutes()) + ':' + p2(n.getSeconds());
-    box.classList.remove('input--error'); close();
-  });
-  document.getElementById('dtpOk').addEventListener('click', function () {
-    if (sel) { out.value = sel + ' ' + (time || '00:00:00'); box.classList.remove('input--error'); }
-    close();
+    out.value = li.dataset.v; box.classList.remove('input--error'); close();
   });
 })();
 
-/* 第二期「次日提醒」：关闭时发送时间、提醒内容灰掉不能填，已填的值留着 */
-function setRemind(v) {
-  document.querySelectorAll('input[name="remind"]').forEach(function (r) { r.checked = (r.value === v); });
-  ['fRemindMsg', 'fRemindSms', 'fRemindTime', 'fRemindText'].forEach(function (id) {
-    const box = document.getElementById(id);
-    box.disabled = (v !== 'on');
-    if (v !== 'on') { box.classList.remove('input--error'); document.getElementById('boxRemindTime').classList.remove('input--error'); document.getElementById('dtp').hidden = true; }
-  });
-  syncRemindTitle();
+let remindTimeSaved = '';   // 保存前的发送时间
+/* 原本的发送时间（时：分），换成「今天的那个时刻」 */
+function remindSentAt(v) {
+  const m = /^(\d+):(\d+)$/.exec(v);
+  if (!m) return new Date(8640000000000000);
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate(), +m[1], +m[2], 0);
 }
-/* 站内信标题：次日提醒开启、且勾了站内信才能填（短信没有标题） */
+/* 没有另外的开启／关闭：勾了哪个通道，那个通道的栏位才能填（短信没有标题）；
+   发送时间两个通道共用，勾了任一个通道才能选、才必填。都不勾＝不发提醒，全部灰掉、已填的值留着。 */
 function syncRemindTitle() {
-  const on = document.querySelector('input[name="remind"]:checked').value === 'on';
-  const t = document.getElementById('fRemindTitle');
-  t.disabled = !(on && document.getElementById('fRemindMsg').checked);
-  if (t.disabled) t.classList.remove('input--error');
+  let any = false;
+  [['fRemindMsg', ['fRemindTitle', 'fRemindMsgText']], ['fRemindSms', ['fRemindSmsText']]].forEach(function (g) {
+    const open = document.getElementById(g[0]).checked;
+    if (open) any = true;
+    g[1].forEach(function (id) {
+      const t = document.getElementById(id);
+      t.disabled = !open;
+      if (!open) t.classList.remove('input--error');
+    });
+  });
+  document.getElementById('fRemindTime').disabled = !any;   // 勾了任一个通道，发送时间才能选
+  if (!any) { document.getElementById('boxRemindTime').classList.remove('input--error'); document.getElementById('dtp').hidden = true; }
 }
 document.getElementById('fRemindMsg').addEventListener('change', syncRemindTitle);
-document.querySelectorAll('input[name="remind"]').forEach(function (r) {
-  r.addEventListener('change', function () { setRemind(this.value); });
-});
+document.getElementById('fRemindSms').addEventListener('change', syncRemindTitle);
 
 document.getElementById('actForm').addEventListener('submit', validateAndSave);
 
@@ -5024,7 +4948,7 @@ code { background: #eef1f5; padding: 0 4px; border-radius: 3px; font-size: .92em
 .dlist__table tr.is-fin  td { color: #fff; font-weight: 700; }
 .dlist__table tr.is-fin  td:last-child { position: relative; }
 .dlist__crown {
-  position: absolute; top: -12px; right: 2px; width: 26px; height: 26px;
+  position: absolute; top: -18px; right: -14px; width: 26px; height: 26px;
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15);
 }
@@ -5038,10 +4962,10 @@ code { background: #eef1f5; padding: 0 4px; border-radius: 3px; font-size: .92em
 .dlist__table th:last-child { border-top: 2px dashed #d92b2b; }
 .dlist__table tbody tr:last-child td.dlist__state { border-bottom: 2px dashed #d92b2b; }
 .dlist__table tr.is-done .dlist__state { color: #2e8b45; }
-/* 第二期：重置倒计时，清单上方靠右一行字 */
-.dlist__reset { margin: 0 0 var(--sp-2); text-align: center; font-size: var(--fs-sm); }
+/* 第二期：重置倒计时，卡片最上方靠左一行 */
+.dlist__reset { margin: 0 0 var(--sp-3); text-align: left; font-size: var(--fs-sm); }
 /* 照设计稿（设计还没定案，以实际设计稿为准）：左边蓝色胶囊「时钟 Time Left 10h 17m」，右边一句「Resets daily at 00:00」 */
-.dlist__reset .mk-dash { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px 12px; padding: 4px 6px; }
+.dlist__reset .mk-dash { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-start; gap: 6px 12px; padding: 4px 6px; }
 .dlist__left { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px; background: #7fb2f5; color: #1f3350; font-weight: 600; white-space: nowrap; }
 .dlist__left b { font-size: 1.1em; }
 .dlist__at { color: var(--c-text); white-space: nowrap; }
@@ -5410,6 +5334,8 @@ code { background: #eef1f5; padding: 0 4px; border-radius: 3px; font-size: .92em
         <p class="detail__time">Event end time: 2026/09/08 – 2026/09/30</p>
 
         <div class="statcard">
+          <!-- 第二期新增：重置倒计时（规格 4.3.6）。放在卡片最上方（两格的上面）；有清单就显示，每分钟更新 -->
+          <p class="dlist__reset"><span id="dlistReset" class="mk-dash"></span></p>
           <!-- 第一排两格＝这位会员「下一笔」实际拿得到的数字，跟下面清单反蓝那一列永远同步 -->
           <div class="stats">
             <div class="stat">
@@ -5431,8 +5357,6 @@ code { background: #eef1f5; padding: 0 4px; border-radius: 3px; font-size: .92em
 
           <!-- 复存专属：今日逐笔清单。后台配几笔这里就列几列，不折叠、不滚动 -->
           <div class="dlist" id="dlist">
-            <!-- 第二期新增：重置倒计时（规格 4.3.6）。放在清单上方；有清单就显示，每分钟更新 -->
-            <p class="dlist__reset"><span id="dlistReset" class="mk-dash"></span></p>
             <table class="dlist__table">
               <thead>
                 <tr><th>Deposit No.</th><th>Eligible Deposit</th><th>Bonus %</th><th>Max Bonus</th><th>Status</th></tr>
@@ -5682,9 +5606,9 @@ function renderDailyList() {
   rows.sort(function (a, b) { return rank(a) - rank(b) || a.order - b.order; });
   document.getElementById('dlistRows').innerHTML = rows.map(function (r) { return r.html; }).join('');
 
-  // 第一排两格（既有，规格 4.3 既有表）：Up To ＋当前这一笔的百分比、上限，跟着笔数换。
+  // 第一排两格：当前这一笔的百分比、上限，跟着笔数换。第二期拿掉百分比前面的 Up To（规格 4.3.1）。
   const cur = list[next - 1];
-  document.getElementById('statPct').textContent = 'Up To ' + cur.pct + '%';
+  document.getElementById('statPct').textContent = cur.pct + '%';
   document.getElementById('statCap').textContent = amt(cur.cap);
 
   // 今天全部领完 → 两格统计隐藏、清单下方出现恭喜文案；还没领完（含隔天重置回第 1 笔）就恢复
@@ -6016,7 +5940,7 @@ applyScene(document.querySelector('.devbar__opt[data-scene="all"]'));
     { id: 'p-f1', chap: '4', num: '4.1', nav: '首页存款按钮', side: 'front', screen: 'a' },
     { id: 'p-f2', chap: '4', num: '4.2', nav: '存款页',       side: 'front', screen: 'b' },
     { id: 'p-f3', chap: '4', num: '4.3', nav: '活动详情页',   side: 'front', screen: 'c' },
-    /* 4.4 的新文案出现在存款页（A156）与详情页（A157～A161），左栏就开这两张 */
+    /* 4.4 的新文案（A157～A161）都在详情页清单 */
     { id: 'p-i18n', chap: '4', num: '4.4', nav: '翻译',         side: 'front', screen: 'bc' }
   ];
 
