@@ -490,7 +490,6 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr class="chg__grp"><td colspan="4">前台</td></tr>
                 <tr><td>4.2.1<br>存款页 banner</td><td><b class="chg chg--mod">调整</b></td><td>固定文案改成<b>动态文案</b>（今天第几笔、百分比、上限），固定两行。<br>今天次数用完、今天不发奖 → 隐藏。</td><td class="nw"><b class="chg chg--new">P0</b><br>12/14 上生产</td></tr>
                 <tr><td>4.2.3<br>存款页的券</td><td><b class="chg chg--mod">调整</b></td><td>出现条件多一条：玩家符合参与条件。</td><td class="nw">P1<br>12/17 版本</td></tr>
-                <tr><td>4.3.1<br>详情页上方两格</td><td><b class="chg chg--mod">调整</b></td><td><code>Bonus %</code> 拿掉 <code>Up To</code>，只显示百分比（例 <code>20%</code>）。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr><td>4.3.3<br>奖励列表卡片</td><td><b class="chg chg--mod">调整</b></td><td>出现条件多两条：玩家符合参与条件、今天有配置奖励。<br>不发奖日 → 不显示。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr><td>4.3.5<br>详情页清单</td><td><b class="chg chg--new">新增</b></td><td>最右边多一栏 <code>Status</code>：绿色勾＋金额／<code>Fault</code>／<code>Pending</code>／<code>Next</code>／<code>Locked</code>。<br>当前这一笔改成黄色高亮＋皇冠，并<b>排到第一列</b>；已用掉的排到下面。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr><td>4.3.6<br>重置倒计时</td><td><b class="chg chg--new">新增</b></td><td>卡片最上方（两格的上面）多一行倒计时（样式以设计稿为准）。</td><td class="nw">P1<br>12/17 版本</td></tr>
@@ -926,23 +925,12 @@ table.t th, table.t td { overflow-wrap: anywhere; }
 
         <article class="panel" id="p-f3">
           <div class="panel__head"><span class="panel__num">4.3</span><h2 class="panel__title">前台 · 活动详情页</h2><span class="tag tag--v2">含 v2 新增／调整</span></div>
-          <p class="lede">怎么进来：<code>Rewards ＞ Promotion</code> 点这张卡片，或点存款页小 banner。H5／APP 是整页，PC 是弹窗，内容一样。未登入进不了详情页。<br>
-             <b>本期改四处</b>：① 上方 <code>Bonus %</code> 拿掉 <code>Up To</code>（4.3.1）　② 入口多两个条件（4.3.3）　③ 清单多一栏 Status、换排序（4.3.5）　④ 卡片最上方加重置倒计时（4.3.6）。<br>
+          <p class="lede">怎么进来：<code>Rewards ＞ Promotion</code> 点这张卡片，或点存款页小 banner。H5／APP 是整页，PC 是弹窗，内容一样。<br>
+             <b>本期改三处</b>：① 入口多两个条件（4.3.3）　② 清单多一栏 Status、换排序（4.3.5）　③ 卡片最上方加重置倒计时（4.3.6）。<br>
              其余不变（灰框）。</p>
 
           <section class="new">
           <div class="new__label">v2 新增／调整<span>本期要做</span></div>
-<h3 class="sub">4.3.1 上方两格 · Bonus % 拿掉 Up To</h3>
-          <div class="tbl-scroll">
-            <table class="t">
-              <thead><tr><th class="nw">栏位</th><th>第一期</th><th>本期</th></tr></thead>
-              <tbody>
-                <tr><td class="nw"><code>Bonus %</code></td><td><code>Up To {百分比}%</code>，例 <code>Up To 20%</code></td><td><b>拿掉 <code>Up To</code></b>，只显示 <code>{百分比}%</code>，例 <code>20%</code>。</td></tr>
-                <tr><td class="nw"><code>Max Bonus</code></td><td>上限金额</td><td>不变。</td></tr>
-              </tbody>
-            </table>
-          </div>
-
 <h3 class="sub">4.3.3 入口 · 奖励列表卡片什么时候出现</h3>
           <p>三条都满足，卡片才显示：</p>
           <ul>
@@ -1030,14 +1018,15 @@ table.t th, table.t td { overflow-wrap: anywhere; }
             <table class="t">
               <thead><tr><th class="nw">小节</th><th>既有规则</th></tr></thead>
               <tbody>
-                <tr><td class="nw">4.3.1<br>上方两格</td><td><code>Bonus %</code>、<code>Max Bonus</code> 都是<b>当前这一笔</b>的数值，跟着笔数换；今天全部用完 → 隐藏。<br><code>Bonus %</code> 本期拿掉 <code>Up To</code>，见上面 4.3.1。</td></tr>
+                <tr><td class="nw">4.3.1<br>上方两格</td><td><code>Bonus %</code>、<code>Max Bonus</code> 都是<b>当前这一笔</b>的数值，跟着笔数换；今天全部用完 → 隐藏。</td></tr>
+                <tr><td class="nw">4.3.2<br>未登入时</td><td><code>Bonus %</code> 前面的 <code>Up To</code> <b>未登入才显示</b>（未登入取最高配置的数值）。<br>· 未登入 → <code>Up To 20%</code><br>· 已登入 → <code>20%</code>（当前这一笔，没有 <code>Up To</code>）</td></tr>
                 <tr><td class="nw">4.3.1<br>今日逐笔清单</td><td>只列玩家<b>自己生效等级</b>今天能领的每一笔，一笔一列。</td></tr>
                 <tr><td class="nw">4.3.1<br>列的样式</td><td>已用掉 → 变灰；今天全用完 → 最后一列变黄＋皇冠、出现完成提示。<br>当前这一笔的高亮本期改成黄色，见 4.3.5。</td></tr>
                 <tr><td class="nw">4.3.1<br>停留跨日</td><td>停在详情页过了 00:00（GMT+8）→ 自动刷新。</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="old__ref">其余见 v1 规格书（<code>daily_spec.html</code>） 4.3.1。v1 4.3.2「未登入时」不适用（未登入进不了详情页）。v1 4.3.4「当天不发奖」本期不适用（不发奖日进不了详情页，见 4.3.3）。</p>
+          <p class="old__ref">其余见 v1 规格书（<code>daily_spec.html</code>） 4.3.1、4.3.2。v1 4.3.4「当天不发奖」本期不适用（不发奖日进不了详情页，见 4.3.3）。</p>
           </section>
 </article>
 
@@ -5606,7 +5595,7 @@ function renderDailyList() {
   rows.sort(function (a, b) { return rank(a) - rank(b) || a.order - b.order; });
   document.getElementById('dlistRows').innerHTML = rows.map(function (r) { return r.html; }).join('');
 
-  // 第一排两格：当前这一笔的百分比、上限，跟着笔数换。第二期拿掉百分比前面的 Up To（规格 4.3.1）。
+  // 第一排两格（既有）：当前这一笔的百分比、上限，跟着笔数换。已登入不带 Up To；未登入取最高配置才有 Up To，原型只演示已登入。
   const cur = list[next - 1];
   document.getElementById('statPct').textContent = cur.pct + '%';
   document.getElementById('statCap').textContent = amt(cur.cap);
