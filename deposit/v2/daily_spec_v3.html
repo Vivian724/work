@@ -491,7 +491,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr><td>4.2.1<br>存款页 banner</td><td><b class="chg chg--mod">调整</b></td><td>固定文案改成<b>动态文案</b>（今天第几笔、百分比、上限），固定两行。<br>今天次数用完、今天不发奖 → 隐藏。</td><td class="nw"><b class="chg chg--new">P0</b><br>12/14 上生产</td></tr>
                 <tr><td>4.2.3<br>存款页的券</td><td><b class="chg chg--mod">调整</b></td><td>出现条件多一条：玩家符合参与条件。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr><td>4.3.3<br>奖励列表卡片</td><td><b class="chg chg--mod">调整</b></td><td>出现条件多两条：玩家符合参与条件、今天有配置奖励。<br>不发奖日 → 不显示。</td><td class="nw">P1<br>12/17 版本</td></tr>
-                <tr><td>4.3.5<br>详情页清单</td><td><b class="chg chg--new">新增</b></td><td>最右边多一栏 <code>Status</code>：绿色勾＋金额／<code>Fault</code>／<code>Pending</code>／<code>Next</code>／<code>Locked</code>。<br>当前这一笔改成黄色高亮＋皇冠，并<b>排到第一列</b>；已用掉的排到下面。</td><td class="nw">P1<br>12/17 版本</td></tr>
+                <tr><td>4.3.5<br>详情页清单</td><td><b class="chg chg--new">新增</b></td><td>最右边多一栏 <code>Status</code>：绿色勾＋金额／<code>Failed</code>／<code>Pending</code>／<code>Next</code>／<code>Locked</code>。<br>当前这一笔改成黄色高亮＋皇冠，并<b>排到第一列</b>；已用掉的排到下面。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr><td>4.3.6<br>重置倒计时</td><td><b class="chg chg--new">新增</b></td><td>卡片最上方（两格的上面）多一行倒计时（样式以设计稿为准）。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr><td>4.4<br>翻译</td><td><b class="chg chg--new">新增</b></td><td>新文案 5 条（详情页清单的 <code>Status</code> 栏）。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 </tbody>
@@ -976,7 +976,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr><td class="nw"><code>Locked</code></td><td>还没轮到的笔。</td><td>一般样式。</td></tr>
                 <tr><td class="nw"><code>Pending</code></td><td>这一笔勾券送出了，<b>充值还不知道成不成功</b>。</td><td>变灰（已用掉，照既有）。</td></tr>
                 <tr><td class="nw">绿色勾＋<code>₱X</code></td><td>这一笔入账成功、奖金已发出。X＝实际发出的奖金。</td><td>变灰。只有图示和金额，<b>没有文字</b>。</td></tr>
-                <tr><td class="nw"><code>Fault</code></td><td>这一笔券已用掉，但没领到奖（充值失败、同 IP 超限等）。</td><td>变灰。</td></tr>
+                <tr><td class="nw"><code>Failed</code></td><td>这一笔券已用掉，但没领到奖（充值失败、同 IP 超限等）。</td><td>变灰。</td></tr>
               </tbody>
             </table>
           </div>
@@ -988,7 +988,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
               <tbody>
                 <tr><td class="nw">第一列</td><td>当前这一笔（<code>Next</code>）。</td></tr>
                 <tr><td class="nw">接着</td><td>还没轮到的（<code>Locked</code>），照笔数由小到大。</td></tr>
-                <tr><td class="nw">最下面</td><td>已用掉的（<code>Pending</code>、绿色勾、<code>Fault</code>），照笔数由小到大。</td></tr>
+                <tr><td class="nw">最下面</td><td>已用掉的（<code>Pending</code>、绿色勾、<code>Failed</code>），照笔数由小到大。</td></tr>
               </tbody>
             </table>
           </div>
@@ -1001,7 +1001,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
               <tbody>
                 <tr><td class="nw">今天还没存</td><td>第 1 笔 <code>Next</code>，其他 <code>Locked</code>。</td></tr>
                 <tr><td class="nw">勾券送出一笔</td><td>这一笔变 <code>Pending</code>，移到最下面；下一笔变 <code>Next</code>，排到第一列。<br>马上更新（跟券面同步），不用重新整理。</td></tr>
-                <tr><td class="nw">这一笔充值有结果</td><td>入账成功 → <code>Pending</code> 换成绿色勾＋<code>₱X</code>。<br>没领到奖 → <code>Pending</code> 换成 <code>Fault</code>。</td></tr>
+                <tr><td class="nw">这一笔充值有结果</td><td>入账成功 → <code>Pending</code> 换成绿色勾＋<code>₱X</code>。<br>没领到奖 → <code>Pending</code> 换成 <code>Failed</code>。</td></tr>
                 <tr><td class="nw">今天全部用完</td><td>没有 <code>Next</code>，照第 1 笔到最后一笔排；最后一列变黄＋皇冠、出现完成提示（照第一期）。</td></tr>
                 <tr><td class="nw">过了 00:00（GMT+8）</td><td>换成新一天的后台配置，回到「今天还没存」。</td></tr>
               </tbody>
@@ -1060,11 +1060,11 @@ table.t th, table.t td { overflow-wrap: anywhere; }
             <table class="t t--i18n">
               <thead><tr><th class="nw">key</th><th>zh（位置）</th><th>en</th><th>ph</th><th>vi</th><th>ceb</th></tr></thead>
               <tbody>
-                <tr><td class="nw">A157</td><td>状态<span class="i18n-pos">详情页清单栏名 · 4.3.5</span></td><td>Status</td><td>Status</td><td>Trạng thái</td><td>Status</td></tr>
-                <tr><td class="nw">A158</td><td>失败<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Fault</td><td>Nabigo</td><td>Thất bại</td><td>Napakyas</td></tr>
-                <tr><td class="nw">A159</td><td>处理中<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Pending</td><td>Nakabinbin</td><td>Đang chờ</td><td>Naghulat</td></tr>
-                <tr><td class="nw">A160</td><td>下一笔<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Next</td><td>Susunod</td><td>Tiếp theo</td><td>Sunod</td></tr>
-                <tr><td class="nw">A161</td><td>已锁定<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Locked</td><td>Naka-lock</td><td>Đã khóa</td><td>Naka-lock</td></tr>
+                <tr><td class="nw">A156</td><td>状态<span class="i18n-pos">详情页清单栏名 · 4.3.5</span></td><td>Status</td><td>Status</td><td>Trạng thái</td><td>Status</td></tr>
+                <tr><td class="nw">A157</td><td>失败<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Failed</td><td>Nabigo</td><td>Thất bại</td><td>Napakyas</td></tr>
+                <tr><td class="nw">A158</td><td>处理中<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Pending</td><td>Nakabinbin</td><td>Đang chờ</td><td>Naghulat</td></tr>
+                <tr><td class="nw">A159</td><td>下一笔<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Next</td><td>Susunod</td><td>Tiếp theo</td><td>Sunod</td></tr>
+                <tr><td class="nw">A160</td><td>已锁定<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Locked</td><td>Naka-lock</td><td>Đã khóa</td><td>Naka-lock</td></tr>
               </tbody>
             </table>
           </div>
@@ -4984,7 +4984,7 @@ code { background: #eef1f5; padding: 0 4px; border-radius: 3px; font-size: .92em
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15);
 }
-/* 第二期：每一列最后一格是状态（绿色勾＋₱X／Fault／Pending／Next／Locked），不能只靠变灰表示 */
+/* 第二期：每一列最后一格是状态（绿色勾＋₱X／Failed／Pending／Next／Locked），不能只靠变灰表示 */
 .dlist__ok { display: inline-block; vertical-align: -3px; margin-right: 4px; }
 .dlist__table th, .dlist__table td { padding-left: 4px; padding-right: 4px; }
 .dlist__state { white-space: nowrap; font-weight: 700; text-align: left; }
@@ -5616,14 +5616,14 @@ function renderDailyList() {
        领过的 → 绿色勾＋₱X，没有文字（X＝这一笔实际发的奖金；原型假设每笔都刚好存最低金额）
        刚送出、充值还不知道成不成功 → Pending；当前这一笔 → Next；还没轮到 → Locked */
     let state = 'Locked';
-    /* 已经过但没领到奖（工具列把第 1 笔切成充值失败）→ 显示 Fault */
+    /* 已经过但没领到奖（工具列把第 1 笔切成充值失败）→ 显示 Failed */
     const noAward = (order === 1 && app.dataset.fail1 === 'yes');
-    if (order <= done) state = noAward ? 'Fault' : '<svg class="dlist__ok" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#4caf50"/><path d="M4.5 8.2l2.4 2.4 4.6-4.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>₱' + amt(calcBonus(item.min, item.pct, item.cap));
-    /* 最近送出的那一笔，充值还不知道成不成功（工具列「最近一笔＝结果未知」）→ 先显示 Pending，有结果才换成绿色勾或 Fault */
+    if (order <= done) state = noAward ? 'Failed' : '<svg class="dlist__ok" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#4caf50"/><path d="M4.5 8.2l2.4 2.4 4.6-4.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>₱' + amt(calcBonus(item.min, item.pct, item.cap));
+    /* 最近送出的那一笔，充值还不知道成不成功（工具列「最近一笔＝结果未知」）→ 先显示 Pending，有结果才换成绿色勾或 Failed */
     if (order === done && app.dataset.pending === 'yes') state = 'Pending';
     else if (order === next && !allDone) state = 'Next';
     const crown = (cls === 'is-fin') ? '<span class="dlist__crown" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z" fill="#f2b33d"/><rect x="5" y="19" width="14" height="2" rx="1" fill="#e89a2c"/></svg></span>' : '';
-    const stateCell = '<td class="dlist__state"' + (state === 'Fault' || state === 'Pending' ? ' style="color:#9097a1"' : '') + '>' + state + crown + '</td>';
+    const stateCell = '<td class="dlist__state"' + (state === 'Failed' || state === 'Pending' ? ' style="color:#9097a1"' : '') + '>' + state + crown + '</td>';
 
     return { order: order, html: '<tr class="' + cls + '">'
       + '<td>' + (cls === 'is-now' ? '<span class="dlist__crown dlist__crown--now" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z" fill="#f2b33d"/><rect x="5" y="19" width="14" height="2" rx="1" fill="#e89a2c"/></svg></span>' : '') + ordinal(order) + '</td>'
@@ -5861,7 +5861,7 @@ document.querySelectorAll('.devbar__opt:not([data-scene])').forEach(function (bt
     document.querySelectorAll('.devbar__opt[data-scene]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
   });
 });
-// 一打开先停在「各种状态一次看」：第 1 笔 Fault、第 2 笔已领到（绿色勾＋金额）、第 3 笔 Pending、第 4 笔 Next、其余 Locked
+// 一打开先停在「各种状态一次看」：第 1 笔 Failed、第 2 笔已领到（绿色勾＋金额）、第 3 笔 Pending、第 4 笔 Next、其余 Locked
 applyScene(document.querySelector('.devbar__opt[data-scene="all"]'));
 @@ENDSCRIPT@@>
 
@@ -5972,7 +5972,7 @@ applyScene(document.querySelector('.devbar__opt[data-scene="all"]'));
     { id: 'p-f1', chap: '4', num: '4.1', nav: '首页存款按钮', side: 'front', screen: 'a' },
     { id: 'p-f2', chap: '4', num: '4.2', nav: '存款页',       side: 'front', screen: 'b' },
     { id: 'p-f3', chap: '4', num: '4.3', nav: '活动详情页',   side: 'front', screen: 'c' },
-    /* 4.4 的新文案（A157～A161）都在详情页清单 */
+    /* 4.4 的新文案（A156～A160）都在详情页清单 */
     { id: 'p-i18n', chap: '4', num: '4.4', nav: '翻译',         side: 'front', screen: 'bc' }
   ];
 
