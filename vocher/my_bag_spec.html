@@ -769,7 +769,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           <div class="panel__head"><span class="panel__num">1</span><h2 class="panel__title">总览</h2></div>
           <div class="intro intro--list">
             <div class="intro__row"><b>目的</b><span>会员在 My Voucher 页分不出手上的券是哪一种、怎么用。<br>这次把页面改名 My Bag，加上类型、道具详情、到期倒计时。</span></div>
-            <div class="intro__row"><b>前台</b><span>状态页签下面新增一排类型，可以筛选。<br>卡片维持线上的样子，加「View details」。<br>点卡片从底部弹出道具详情。<br>未使用的券，到期时间改成倒计时。<br>Rules 弹窗的内容全部换成新文案，多一个页签「General Terms」。</span></div>
+            <div class="intro__row"><b>前台</b><span>状态页签下面新增一排类型，可以筛选。<br>卡片维持线上的样子，加「View details」。<br>点卡片从底部弹出道具详情。<br>未使用的券，到期时间改成倒计时。<br>Rules 弹窗的内容全部换成新文案，多一个页签「T&amp;C」。</span></div>
             <div class="intro__row"><b>后台</b><span>新增「优惠券类型管理」，可以改类型的名称和排序。<br>优惠券类别「存送比例券」改名「存款券」。</span></div>
             <div class="intro__row"><b>不含</b><span>中奖加奖券（Winning Bonus Coupon）不在本次范围。<br>这是体育专用的券，新版 App 已停用。<br>My Bag 不显示这种券，Rules 也不再介绍（见第 4 节）。</span></div>
             <div class="intro__row"><b>不改</b><span>发券、用券、过期、流水，全部照既有。<br>前台显示的内容都来自后台既有的配置和记录，后台不为详情新增栏位。</span></div>
@@ -788,7 +788,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
               <tr><td class="nw">前台 · 类型</td><td><span class="chip chip--new">新增</span>状态页签下面一排类型，可以筛选</td><td class="nw">2.2</td></tr>
               <tr><td class="nw">前台 · 道具卡片</td><td><span class="chip chip--new">新增</span>「View details」、存款券／输返券的券图和券图下方的小标<br><span class="chip chip--mod">修改</span>到期时间改倒计时、四种道具的按钮改成 Play Now、拿掉 Issued Date、拿掉右侧类别小字、拿掉券名下方的说明、拿掉券名旁的 ⓘ</td><td class="nw">2.3</td></tr>
               <tr><td class="nw">前台 · 道具详情</td><td><span class="chip chip--new">新增</span>底部弹层，6 种道具各自的栏位</td><td class="nw">2.4</td></tr>
-              <tr><td class="nw">前台 · Rules 弹窗</td><td><span class="chip chip--mod">修改</span>三个既有页签的内容全部换成新文案<br><span class="chip chip--new">新增</span>页签「General Terms」（通则），排第一个；Coupon 改到最后</td><td class="nw">2.5</td></tr>
+              <tr><td class="nw">前台 · Rules 弹窗</td><td><span class="chip chip--mod">修改</span>三个既有页签的内容全部换成新文案<br><span class="chip chip--new">新增</span>页签「T&amp;C」（通则），排第一个；Coupon 改到最后</td><td class="nw">2.5</td></tr>
               <tr><td class="nw">后台 · 优惠券类型管理</td><td><span class="chip chip--new">新增</span>「商品类别管理」页加页签「优惠券类型管理」，设置前台类型的名称和排序</td><td class="nw">3.1</td></tr>
               <tr><td class="nw">后台 · 优惠券类别</td><td><span class="chip chip--mod">修改</span>「存送比例券」改名「存款券」</td><td class="nw">3.2</td></tr>
             </tbody>
@@ -1150,12 +1150,12 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
         <article class="panel" id="p-f5">
           <div class="panel__head"><span class="panel__num">2.5</span><h2 class="panel__title">前台 · Rules 弹窗</h2></div>
           <p class="intro">线上既有的弹窗，点页面右上「Rules」打开。<br>样子不变，内容全部换成运营的新文案，多一个页签。</p>
-          <p class="pv">点一个页签看：<button type="button" class="pv__btn" data-view="general" data-pv='{"proto":"h5","status":"unused","type":"all","rules":"general"}'>General Terms</button><button type="button" class="pv__btn" data-view="spin" data-pv='{"proto":"h5","status":"unused","type":"all","rules":"spin"}'>Free Spins</button><button type="button" class="pv__btn" data-view="bet" data-pv='{"proto":"h5","status":"unused","type":"all","rules":"bet"}'>Free Bet</button><button type="button" class="pv__btn" data-view="coupon" data-pv='{"proto":"h5","status":"unused","type":"all","rules":"coupon"}'>Coupon</button></p>
+          <p class="pv">点一个页签看：<button type="button" class="pv__btn" data-view="general" data-pv='{"proto":"h5","status":"unused","type":"all","rules":"general"}'>T&amp;C</button><button type="button" class="pv__btn" data-view="spin" data-pv='{"proto":"h5","status":"unused","type":"all","rules":"spin"}'>Free Spins</button><button type="button" class="pv__btn" data-view="bet" data-pv='{"proto":"h5","status":"unused","type":"all","rules":"bet"}'>Free Bet</button><button type="button" class="pv__btn" data-view="coupon" data-pv='{"proto":"h5","status":"unused","type":"all","rules":"coupon"}'>Coupon</button></p>
 
           <div class="blk"><div class="blk__t">弹窗</div><div class="rule">
             <div class="rule__row"><div class="rule__k">样子</div><div class="rule__v"><span class="chip chip--same">既有</span>标题「Rules」、右上「×」、一排页签、内容、底部「Confirm」按钮，照既有。</div></div>
             <div class="rule__row"><div class="rule__k">打开、关闭</div><div class="rule__v"><span class="chip chip--same">既有</span>点页面右上「Rules」打开；点「×」或「Confirm」关闭。</div></div>
-            <div class="rule__row"><div class="rule__k">页签</div><div class="rule__v"><span class="chip chip--new">新增</span>「General Terms」（通则），排第一个。<br><span class="chip chip--mod">修改</span>顺序：General Terms、Free Spins、Free Bet、Coupon（Coupon 原本第一个）。<br><span class="chip chip--same">既有</span>Free Spins、Free Bet、Coupon 名称不变。<br>打开时停在 General Terms。</div></div>
+            <div class="rule__row"><div class="rule__k">页签</div><div class="rule__v"><span class="chip chip--new">新增</span>「T&amp;C」（通则），排第一个。<br><span class="chip chip--mod">修改</span>顺序：T&amp;C、Free Spins、Free Bet、Coupon（Coupon 原本第一个）。<br><span class="chip chip--same">既有</span>Free Spins、Free Bet、Coupon 名称不变。<br>打开时停在 T&amp;C。</div></div>
             <div class="rule__row"><div class="rule__k">内容</div><div class="rule__v"><span class="chip chip--mod">修改</span>既有内容全部拿掉，换成下面的新文案（固定文字，不取后台）。</div></div>
             <div class="rule__row"><div class="rule__k">内容太长</div><div class="rule__v"><span class="chip chip--same">既有</span>内容区上下滑动，页签和 Confirm 按钮不跟着滑。</div></div>
           </div></div>
@@ -1163,15 +1163,15 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           <div class="blk"><div class="blk__t">每个页签放什么</div><div class="tbl-scroll"><table class="t">
             <thead><tr><th class="nw">页签</th><th>放哪一段文案</th><th>讲哪些道具</th></tr></thead>
             <tbody>
-              <tr><td class="nw">General Terms</td><td>「General Terms and Conditions」那一段</td><td>全部道具共用</td></tr>
+              <tr><td class="nw">T&amp;C</td><td>「General Terms and Conditions」那一段</td><td>全部道具共用</td></tr>
               <tr><td class="nw">Free Spins</td><td>「1. Freespins - Feature card (Feature card is like feature buy)」那一段</td><td>免费旋转、道具卡</td></tr>
               <tr><td class="nw">Free Bet</td><td>「2. Freebet - mini game / Onlive freebet」那一段</td><td>免费投注</td></tr>
               <tr><td class="nw">Coupon</td><td>「3. Deposit coupon」「4. Loss rebate coupon」两段</td><td>存款券、输返券</td></tr>
             </tbody>
           </table></div><p class="rule__note">英文一字不漏：每段的标题（含编号 1.～4.）和每一条都要放。<br>新文案没有体育投注券的段落，Rules 不介绍体育投注券。</p></div>
 
-          <div class="blk" data-view-of="general"><div class="blk__t">「General Terms」页签的文案</div><div class="rule">
-            <div class="rule__row"><div class="rule__k">General Terms</div><div class="rule__v"><span class="chip chip--new">新增</span><b>General Terms and Conditions</b><br>• This promotion is valid only for approved games.<br>• Rewards earned from this activity are non-transferable, non-refundable, and cannot be exchanged for cash, points, or alternative electronic credits.<br>• Employees of OKBet, their immediate family members up to the second degree of affinity, operators of gaming sites, banned individuals, as well as government officials or employees are not eligible to participate.<br>• In the event of suspected fraudulent or suspicious activities, OKBet reserves the right to close the player's account and forfeit any accrued progress, winnings, or rewards.<br>• OKBet retains the right to modify or terminate this promotion without prior notice, subject to PAGCOR approval.<br>• All materials and prizes will be shouldered by OKBet.</div></div>
+          <div class="blk" data-view-of="general"><div class="blk__t">「T&amp;C」页签的文案</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">T&amp;C</div><div class="rule__v"><span class="chip chip--new">新增</span><b>General Terms and Conditions</b><br>• This promotion is valid only for approved games.<br>• Rewards earned from this activity are non-transferable, non-refundable, and cannot be exchanged for cash, points, or alternative electronic credits.<br>• Employees of OKBet, their immediate family members up to the second degree of affinity, operators of gaming sites, banned individuals, as well as government officials or employees are not eligible to participate.<br>• In the event of suspected fraudulent or suspicious activities, OKBet reserves the right to close the player's account and forfeit any accrued progress, winnings, or rewards.<br>• OKBet retains the right to modify or terminate this promotion without prior notice, subject to PAGCOR approval.<br>• All materials and prizes will be shouldered by OKBet.</div></div>
           </div></div>
 
           <div class="blk" data-view-of="spin"><div class="blk__t">「Free Spins」页签的文案</div><div class="rule">
@@ -1286,7 +1286,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
               <tr><td class="nw">优惠券的 Source</td><td>体育投注券、存款券、输返券的详情要显示 Source（2.4）。<br>后台「优惠券记录」每一笔都有「活动名称」「获得方式」两栏，但前台目前拿不到，需要开发补上。</td><td class="nw">开发</td></tr>
               <tr><td class="nw">获得方式的英文</td><td>Source 没有活动名称时显示获得方式（2.4）。<br>后台的获得方式是中文：积分购买、任务奖励、手动赠送、挑战赛赠送、游戏挑战赛、推播奖励、Okbet排行榜奖励等。<br>前台要显示的英文等运营提供；示意里的 Points Mall、Manual Gift 是暂写。</td><td class="nw">运营</td></tr>
               <tr><td class="nw">全选游戏的写法</td><td>后台适用游戏勾「全选」时，详情的 Applicable Game 显示「All ｛厂商名｝ games」（2.4）。<br>这个写法是暂写，正式文字等运营提供。</td><td class="nw">运营</td></tr>
-              <tr><td class="nw">多语系</td><td>本文件的前台文字只写英文。<br>这次新增、修改的文字（My Bag、All、View details、Expires in、Play Now、Item Details、详情栏位名称、No Requirement、Rules 页签名称 General Terms、Rules 文案、券图下方的 COUPON），其他语言的翻译等运营提供。<br>类型的名称由运营在后台填（3.1）。</td><td class="nw">运营</td></tr>
+              <tr><td class="nw">多语系</td><td>本文件的前台文字只写英文。<br>这次新增、修改的文字（My Bag、All、View details、Expires in、Play Now、Item Details、详情栏位名称、No Requirement、Rules 页签名称 T&amp;C、Rules 文案、券图下方的 COUPON），其他语言的翻译等运营提供。<br>类型的名称由运营在后台填（3.1）。</td><td class="nw">运营</td></tr>
               <tr><td class="nw">PC 版</td><td>还没画。H5 定案后补。</td><td class="nw">PM</td></tr>
             </tbody>
           </table></div>
@@ -1325,7 +1325,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
         <section class="sheet" id="sheet" role="dialog" aria-label="道具详情"></section>
       </div>
 
-      <!-- Rules 弹窗：样子照既有；内容换成运营的新文案；第 1 个页签 General Terms 是这次新增，Coupon 排最后 -->
+      <!-- Rules 弹窗：样子照既有；内容换成运营的新文案；第 1 个页签 T&amp;C 是这次新增，Coupon 排最后 -->
       <div class="mask mask--mid" id="rulesMask">
         <section class="rules" role="dialog" aria-label="Rules">
           <button type="button" class="rules__x" aria-label="关闭" onclick="closeRules()">×</button>
@@ -1572,7 +1572,7 @@ document.getElementById('sheetMask').addEventListener('click', function(e){ if(e
 var RULES = [
  {
   "key": "general",
-  "name": "General Terms",
+  "name": "T&amp;C",
   "isNew": true,
   "secs": [
    {
