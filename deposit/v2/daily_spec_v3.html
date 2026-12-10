@@ -484,7 +484,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr class="chg__grp"><td colspan="4">后台</td></tr>
                 <tr><td>2.4<br>活动参与条件</td><td><b class="chg chg--new">新增</b></td><td>多四个参与条件：<b>注册天数、首存后天数、VIP 等级、未投注天数</b>。<br>勾了的条件要<b>全部符合</b>（AND）；不符合的玩家看不到这个活动。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr><td>2.4.6<br>保存</td><td><b class="chg chg--new">新增</b></td><td>参与条件填错时的保存挡下文案 9 条。</td><td class="nw">P1<br>12/17 版本</td></tr>
-                <tr><td>2.8<br>次日提醒</td><td><b class="chg chg--new">新增</b></td><td>表单多一个区块「<b>次日提醒配置</b>」：发送时间、次日提醒发送通道（站内信／短信，<b>勾了就发</b>）、站内信标题、站内信内容、短信内容。<br>内容可以放变量 <code>{BonusRate}</code>、<code>{MaxBonus}</code>。<br>保存挡下文案 4 条。</td><td class="nw"><b class="chg chg--new">P0</b><br>12/14 上生产</td></tr>
+                <tr><td>2.8<br>次日提醒</td><td><b class="chg chg--new">新增</b></td><td>表单多一个区块「<b>次日提醒配置</b>」：发送时间、次日提醒发送通道（站内信／短信，<b>勾了就发</b>）、站内信标题、站内信内容、短信内容。<br>内容可以放变量 <code>{BonusRate}</code>、<code>{MaxBonus}</code>。<br>保存挡下文案 4 条。<br>「<b>立即补发</b>」按钮：手动马上发一次（<b class="chg chg--new">12/10 新增</b>，见 2.8.5）。</td><td class="nw"><b class="chg chg--new">P0</b><br>12/14 上生产</td></tr>
                 <tr class="chg__grp"><td colspan="4">发奖逻辑</td></tr>
                 <tr><td>3.1<br>谁能参加</td><td><b class="chg chg--new">新增</b></td><td>发奖前多一关：玩家要<b>符合参与条件</b>才发。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr class="chg__grp"><td colspan="4">前台</td></tr>
@@ -691,7 +691,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
 
           <p><b class="chg chg--new">P0 需求，12/14 上生产。</b></p>
           <p class="lede">昨天有存款、今天还没存的玩家，系统每天定时<b>发一则提醒</b>。<br>
-             表单多一个区块「<b>次日提醒配置</b>」，在「代理线选择」下方。站内信、短信的<b>内容分开配</b>，<b>发送时间共用</b>；其余（点了去哪里、短信怎么送出）照其他活动由系统写死。</p>
+             表单多一个区块「<b>次日提醒配置</b>」，在「代理线选择」下方。站内信、短信的<b>内容分开配</b>，<b>发送时间共用</b>。</p>
 
           <h3 class="sub">2.8.1 字段与交互</h3>
           <div class="tbl-scroll">
@@ -703,6 +703,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr><td class="nw">站内信标题</td><td>单行文字，<b>不做多语系</b>（旁边没有「＋」）。字数上限沿用既有。</td></tr>
                 <tr><td class="nw">站内信内容</td><td>多行输入框，<b>整段文案看得到、不截断</b>；不做多语系；字数上限沿用既有。</td></tr>
                 <tr><td class="nw">短信内容</td><td>多行输入框，规则同站内信内容。<b>跟站内信内容分开配</b>，可以写不一样。</td></tr>
+                <tr><td class="nw">「立即补发」按钮</td><td>在发送时间<b>右边</b>。手动马上发一次（见 2.8.5）。</td></tr>
               </tbody>
             </table>
           </div>
@@ -714,8 +715,8 @@ table.t th, table.t td { overflow-wrap: anywhere; }
             <table class="t">
               <thead><tr><th class="nw">操作</th><th>画面怎么变</th></tr></thead>
               <tbody>
-                <tr><td class="nw">两个通道都不勾（预设）</td><td><b>不发提醒</b>。发送时间和下面的栏位全部<b>灰掉不能填</b>，已填的值留着；保存时不检查。</td></tr>
-                <tr><td class="nw">勾了任一个通道</td><td>发送时间<b>可以选，必填</b>。</td></tr>
+                <tr><td class="nw">两个通道都不勾（预设）</td><td><b>不发提醒</b>。发送时间和下面的栏位全部<b>灰掉不能填</b>，已填的值留着；保存时不检查。「立即补发」也灰掉。</td></tr>
+                <tr><td class="nw">勾了任一个通道</td><td>发送时间<b>可以选，必填</b>；「立即补发」<b>可以按</b>。</td></tr>
                 <tr><td class="nw">勾「站内信」</td><td>站内信标题、站内信内容<b>可以填，都必填</b>。</td></tr>
                 <tr><td class="nw">勾「短信」</td><td>短信内容<b>可以填，必填</b>（短信没有标题）。</td></tr>
                 <tr><td class="nw">没勾的通道</td><td>它的栏位<b>灰掉</b>，已填的值留着；保存时不检查。</td></tr>
@@ -757,9 +758,9 @@ table.t th, table.t td { overflow-wrap: anywhere; }
 
           <ul>
             <li>昨天／今天算哪一天，看<b>送出充值的时间</b>（GMT+8，同 3.1）。</li>
-            <li>同一位玩家、同一个通道，<b>一天最多一则</b>（发过之后运营改发送时间也不再发）。</li>
+            <li>同一位玩家、同一个通道，定时发送<b>一天最多一则</b>（发过之后运营改发送时间也不再发）；「立即补发」另计（见 2.8.5）。</li>
             <li>没绑手机号的玩家，短信不发。</li>
-            <li>发送失败<b>不重发</b>。</li>
+            <li>发送失败<b>不自动重发</b>。</li>
           </ul>
 
           <h3 class="sub">2.8.3 保存时会挡下</h3>
@@ -793,6 +794,22 @@ table.t th, table.t td { overflow-wrap: anywhere; }
              <code>Get 20% extra on your deposit today, up to PHP 5,400!</code><br><code>Claim now: okbet.com/?urlSuffix=dailydepo T&amp;Cs apply.</code></p>
           <p>数字格式：<code>{MaxBonus}</code> 千分位逗号，整数不补 <code>.00</code>；<code>{BonusRate}</code> 只放数字，<code>%</code> 写在内容里。</p>
           <p><b>有写才代入</b>：内容里有写的变量才换成数字；只写一个就只换那一个，都没写就照原样发出。</p>
+
+          <h3 class="sub">2.8.5 立即补发 <b class="chg chg--new">12/10 新增</b></h3>
+          <p>不等发送时间，运营手动<b>马上发一次</b>。</p>
+          <div class="tbl-scroll">
+            <table class="t">
+              <thead><tr><th class="nw">项目</th><th>规则</th></tr></thead>
+              <tbody>
+                <tr><td class="nw">按钮</td><td>「立即补发」，在发送时间右边；白底蓝框蓝字。<br>· 两个通道都没勾 → 灰掉不能按。</td></tr>
+                <tr><td class="nw">点了之后</td><td>跳后台公用的确认弹窗：「<b>将立即发送提醒，今天已收到的玩家会再收到一次。确定补发？</b>」<br>· 确定 → 马上发送，提示「<b>补发成功</b>」。<br>· 取消 → 不发。</td></tr>
+                <tr><td class="nw">发给谁</td><td>条件同 2.8.2，改成看<b>按确定那一刻</b>：<br>· 今天还没存款 → <b>发</b>；今天已收过提醒的<b>也再发一次</b>。<br>· 今天已有入账成功的存款 → 不发。</td></tr>
+                <tr><td class="nw">发什么</td><td>照<b>已保存</b>的通道和内容发。</td></tr>
+                <tr><td class="nw">次数</td><td>不限，确定几次就发几次。</td></tr>
+                <tr><td class="nw">定时发送</td><td>不受影响，照常发。</td></tr>
+              </tbody>
+            </table>
+          </div>
 
 </section>
 </article>
@@ -1259,6 +1276,10 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 }
 .btn--primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); color: #fff; }
 .btn--sm { padding: var(--space-1) var(--space-3); font-size: var(--fs-sm); }
+/* 白底蓝框蓝字的次要按钮；不能按时整颗变灰 */
+.btn--plain { padding: 7px var(--space-4); background: #fff; border-color: var(--color-primary); color: var(--color-primary); }
+.btn--plain:hover { background: var(--color-primary-soft); }
+.btn.btn--plain[disabled], .btn.btn--plain[disabled]:hover { opacity: 1; background: #f5f7fa; border-color: #e4e7ed; color: #c0c4cc; }
 .btn--text {
   border: 0;
   background: none;
@@ -1802,6 +1823,14 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 
 /* 国际化列表弹窗：现有后台是一张宽表，不是三个输入框 */
 .modal__panel--wide { width: min(1120px, 100%); }
+/* 后台公用确认弹窗（Element MessageBox） */
+.msgbox { width: min(420px, 100%); padding: 15px 15px 12px; border-radius: 4px; }
+.msgbox .modal__head { margin-bottom: 12px; }
+.msgbox .modal__title { font-size: 18px; font-weight: 400; }
+.msgbox__body { display: flex; align-items: flex-start; gap: 12px; }
+.msgbox__icon { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #e6a23c; color: #fff; font-weight: 700; font-size: 16px; line-height: 24px; text-align: center; }
+.msgbox__body p { margin: 0; color: #606266; line-height: 24px; }
+.msgbox .modal__foot { margin-top: 16px; }
 .modal__head { display: flex; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-4); }
 .modal__head .modal__title { margin-bottom: 0; flex: 1 1 auto; }
 .modal__close {
@@ -2307,6 +2336,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
                   <ul class="dtp__list" id="dtpList"></ul>
                 </div>
                 </div>
+                <button type="button" class="btn btn--plain" id="btnRemindResend" disabled>立即补发</button>
               </div>
             </div>
           </div>
@@ -2616,12 +2646,19 @@ Claim now: okbet.com/?urlSuffix=dailydepo T&amp;Cs apply.</textarea>
 <!-- 多语弹窗 -->
 <!-- 通用确认框：重置、离开表单这类「会遗失已填内容」的操作用它 -->
 <div class="modal" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-  <div class="modal__panel">
-    <h3 class="modal__title" id="confirmTitle">确认</h3>
-    <p id="confirmText" style="margin:0;color:var(--color-text-2);line-height:1.7"></p>
+  <!-- 后台公用的确认弹窗（Element 的 MessageBox）：标题「提示」＋右上角 ✕、橘色惊叹号＋内容、右下 取消／确定 -->
+  <div class="modal__panel msgbox">
+    <div class="modal__head">
+      <h3 class="modal__title" id="confirmTitle">提示</h3>
+      <button type="button" class="modal__close" id="confirmClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="msgbox__body">
+      <span class="msgbox__icon" aria-hidden="true">!</span>
+      <p id="confirmText"></p>
+    </div>
     <div class="modal__foot">
-      <button type="button" class="btn" id="confirmNo">取消</button>
-      <button type="button" class="btn btn--primary" id="confirmYes">确定</button>
+      <button type="button" class="btn btn--sm" id="confirmNo">取消</button>
+      <button type="button" class="btn btn--primary btn--sm" id="confirmYes">确定</button>
     </div>
   </div>
 </div>
@@ -2892,6 +2929,7 @@ function closeConfirm() {
   confirmCb = null;
 }
 document.getElementById('confirmNo').addEventListener('click', closeConfirm);
+document.getElementById('confirmClose').addEventListener('click', closeConfirm);
 document.getElementById('confirmYes').addEventListener('click', function () {
   const cb = confirmCb; closeConfirm(); if (cb) cb();
 });
@@ -3505,8 +3543,13 @@ function syncRemindTitle() {
     });
   });
   document.getElementById('fRemindTime').disabled = !any;   // 勾了任一个通道，发送时间才能选
+  document.getElementById('btnRemindResend').disabled = !any;   // 补发：有勾通道才能按
   if (!any) { document.getElementById('boxRemindTime').classList.remove('input--error'); document.getElementById('dtp').hidden = true; }
 }
+/* 补发：点了当下马上再检查一次，发送有勾的通道（规格 2.8.5） */
+document.getElementById('btnRemindResend').addEventListener('click', function () {
+  askConfirm('将立即发送提醒，今天已收到的玩家会再收到一次。确定补发？', function () { toast('success', '补发成功'); });
+});
 document.getElementById('fRemindMsg').addEventListener('change', syncRemindTitle);
 document.getElementById('fRemindSms').addEventListener('change', syncRemindTitle);
 
