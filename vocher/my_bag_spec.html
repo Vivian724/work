@@ -778,7 +778,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
         <article class="panel" id="p-map">
           <div class="panel__head"><span class="panel__num">1</span><h2 class="panel__title">总览</h2></div>
           <div class="intro intro--list">
-            <div class="intro__row"><b>目的</b><span>会员在 My Voucher 页分不出手上的券是哪一种、怎么用。<br>这次把页面改名 My Bag，加上类型、道具详情、到期倒计时。</span></div>
+            <div class="intro__row"><b>目的</b><span>会员在 My Voucher 页分不出手上的券是哪一种、怎么用。<br>这次把页面改名 My Bag，加上类型、道具详情、未使用券的到期倒计时。</span></div>
             <div class="intro__row"><b>前台</b><span>状态页签下面新增一排类型，可以筛选。<br>卡片维持线上的样子，加「View details」。<br>点卡片从底部弹出道具详情。<br>未使用的券，到期时间改成倒计时。<br>Rules 弹窗的内容全部换成新文案，多一个页签「T&amp;C」。<br>前台文字全部做多语系：简中、英文、菲律宾、越南、宿雾（翻译见第 5 节）。</span></div>
             <div class="intro__row"><b>后台</b><span>新增「优惠券类型管理」，可以改类型的名称和排序。<br>优惠券类别「存送比例券」改名「存款券」。</span></div>
             <div class="intro__row"><b>不含</b><span>中奖加奖券（Winning Bonus Coupon）不在本次范围。<br>这是体育专用的券，新版 App 已停用。</span></div>
@@ -795,7 +795,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <tbody>
               <tr><td class="nw">前台 · 页面名称</td><td><span class="chip chip--mod">修改</span>My voucher 改成 My Bag，共 6 处</td><td class="nw">2.1</td></tr>
               <tr><td class="nw">前台 · 类型</td><td><span class="chip chip--new">新增</span>状态页签下面一排类型，可以筛选</td><td class="nw">2.2</td></tr>
-              <tr><td class="nw">前台 · 道具卡片</td><td><span class="chip chip--new">新增</span>「View details」、存款券／输返券的券图和券图下方的小标<br><span class="chip chip--mod">修改</span>到期时间改倒计时、四种道具的按钮改成 Play Now、拿掉 Issued Date、拿掉右侧类别小字、拿掉券名下方的说明、拿掉券名旁的 ⓘ、厂商名拿掉单钱包的「_S」</td><td class="nw">2.3</td></tr>
+              <tr><td class="nw">前台 · 道具卡片</td><td><span class="chip chip--new">新增</span>「View details」、存款券／输返券的券图和券图下方的小标<br><span class="chip chip--mod">修改</span>Unused 的到期时间改倒计时（其他状态照既有）、四种道具的按钮改成 Play Now、拿掉 Issued Date、拿掉右侧类别小字、拿掉券名下方的说明、拿掉券名旁的 ⓘ、厂商名拿掉单钱包的「_S」</td><td class="nw">2.3</td></tr>
               <tr><td class="nw">前台 · 道具详情</td><td><span class="chip chip--new">新增</span>底部弹层，6 种道具各自的栏位</td><td class="nw">2.4</td></tr>
               <tr><td class="nw">前台 · Rules 弹窗</td><td><span class="chip chip--mod">修改</span>三个既有页签的内容全部换成新文案<br><span class="chip chip--new">新增</span>页签「T&amp;C」（通则），排第一个；Coupon 改到最后</td><td class="nw">2.5</td></tr>
               <tr><td class="nw">前台 · 翻译</td><td><span class="chip chip--new">新增</span>前台文字的 5 种语言翻译</td><td class="nw">5</td></tr>
@@ -884,7 +884,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
         <article class="panel" id="p-f3">
           <div class="panel__head"><span class="panel__num">2.3</span><h2 class="panel__title">前台 · 道具卡片</h2></div>
           <p class="intro">卡片维持线上的样子，这次的改动见下面。</p>
-          <p class="pv">点一个看：<button type="button" class="pv__btn" data-view="unused" data-pv='{"proto":"h5","status":"unused","type":"all"}'>Unused</button><button type="button" class="pv__btn" data-view="used" data-pv='{"proto":"h5","status":"used","type":"all"}'>Used</button><button type="button" class="pv__btn" data-view="expired" data-pv='{"proto":"h5","status":"expired","type":"all"}'>Expired</button></p>
+          <p class="pv">点一个看：<button type="button" class="pv__btn" data-view="unused" data-pv='{"proto":"h5","status":"unused","type":"all"}'>Unused</button><button type="button" class="pv__btn" data-view="unsettled" data-pv='{"proto":"h5","status":"unsettled","type":"all"}'>Unsettled</button><button type="button" class="pv__btn" data-view="used" data-pv='{"proto":"h5","status":"used","type":"all"}'>Used</button><button type="button" class="pv__btn" data-view="expired" data-pv='{"proto":"h5","status":"expired","type":"all"}'>Expired</button></p>
 
           <div class="blk"><div class="blk__t">卡片上的内容</div><div class="rule">
             <div class="rule__row"><div class="rule__k">每种道具逐项</div><div class="rule__v">下面是 6 种道具共用的规则，没有另外写的，四个状态页签的卡片都一样。<br>每种道具逐项的显示和对应后台，见 2.4。</div></div>
@@ -917,7 +917,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <div class="rule__row"><div class="rule__k">完整到期日</div><div class="rule__v">看道具详情的 Expiry Date（2.4）。</div></div>
           </div></div>
 
-          <div class="blk" data-view-of="used expired"><div class="blk__t">Unsettled、Used、Expired 的卡片</div><div class="rule">
+          <div class="blk" data-view-of="unsettled used expired"><div class="blk__t">Unsettled、Used、Expired 的卡片</div><div class="rule">
             <div class="rule__row"><div class="rule__k">到期时间</div><div class="rule__v"><span class="chip chip--same">既有</span>「Expiry Date: 日期」。</div></div>
             <div class="rule__row"><div class="rule__k">按钮</div><div class="rule__v"><span class="chip chip--same">既有</span>灰色、不能点，文字是状态名。</div></div>
           </div></div>
@@ -1612,6 +1612,9 @@ var ITEMS = [
     rows:[['Coupon Value','50%'],['Maximum Bonus','₱1,000'],['Turnover Requirement','2x turnover requirement']] },
   { id:'loss', type:'loss', st:'unused', art:'loss', firm:'COUPON', name:'Loss Rebate 50%', sub:'Single reward limit ₱1,000,2x turnover requirement', val:'50%', cat:'Rebate Coupon', issued:NOW-1*D, exp:NOW+2*D, btn:'Use Now', src:'Manual Gift',
     rows:[['Coupon Value','50%'],['Maximum Rebate','₱1,000'],['Turnover Requirement','2x turnover requirement'],['Applicable Bets','48 hours']] },
+
+  { id:'s1', type:'loss', st:'unsettled', art:'loss', firm:'COUPON', name:'Loss Rebate 20%', sub:'Single reward limit ₱500,3x turnover requirement', val:'20%', cat:'Rebate Coupon', issued:NOW-2*D, exp:NOW+1*D, src:'Points Mall',
+    rows:[['Coupon Value','20%'],['Maximum Rebate','₱500'],['Turnover Requirement','3x turnover requirement'],['Applicable Bets','48 hours']] },
 
   { id:'u1', type:'spin', st:'used', art:'spin', firm:'JILI', x:'X10', name:'JILI Free Spin', issued:NOW-9*D, exp:NOW-2*D, src:'',
     rows:[['Total Spins','10'],['Provider','JILI'],['Applicable Game','Super Ace, Golden Empire']] },
