@@ -484,7 +484,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr class="chg__grp"><td colspan="4">后台</td></tr>
                 <tr><td>2.4<br>活动参与条件</td><td><b class="chg chg--new">新增</b></td><td>多四个参与条件：<b>注册天数、首存后天数、VIP 等级、未投注天数</b>。<br>勾了的条件要<b>全部符合</b>（AND）；不符合的玩家看不到这个活动。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr><td>2.4.6<br>保存</td><td><b class="chg chg--new">新增</b></td><td>参与条件填错时的保存挡下文案 9 条。</td><td class="nw">P1<br>12/17 版本</td></tr>
-                <tr><td>2.8<br>次日提醒</td><td><b class="chg chg--new">新增</b></td><td>表单多一个区块「<b>次日提醒配置</b>」：发送时间、次日提醒发送通道（站内信／短信，<b>勾了就发</b>）、站内信标题、站内信内容、短信内容。<br>内容可以放变量 <code>{BonusRate}</code>、<code>{MaxBonus}</code>。<br>保存挡下文案 4 条。<br>「<b>补发</b>」按钮：手动马上发一次（<b class="chg chg--new">12/10 新增</b>，见 2.8.5）。</td><td class="nw"><b class="chg chg--new">P0</b><br>12/14 上生产</td></tr>
+                <tr><td>2.8<br>次日提醒</td><td><b class="chg chg--new">新增</b></td><td>表单多一个区块「<b>次日提醒配置</b>」：发送时间、次日提醒发送通道（站内信／短信，<b>勾了就发</b>）、站内信标题、站内信内容、短信内容。<br>内容可以放变量 <code>{BonusRate}</code>、<code>{MaxBonus}</code>。<br>保存挡下文案 4 条。<br>「<b>补发</b>」按钮：手动马上发一次（<b class="chg chg--new">12/10 新增</b>，见 2.8.5）；今天的发送时间过了才能按（<b class="chg chg--new">12/11 新增</b>）。</td><td class="nw"><b class="chg chg--new">P0</b><br>12/14 上生产</td></tr>
                 <tr class="chg__grp"><td colspan="4">发奖逻辑</td></tr>
                 <tr><td>3.1<br>谁能参加</td><td><b class="chg chg--new">新增</b></td><td>发奖前多一关：玩家要<b>符合参与条件</b>才发。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr class="chg__grp"><td colspan="4">前台</td></tr>
@@ -703,7 +703,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr><td class="nw">站内信标题</td><td>单行文字，<b>不做多语系</b>（旁边没有「＋」）。字数上限沿用既有。</td></tr>
                 <tr><td class="nw">站内信内容</td><td>多行输入框，<b>整段文案看得到、不截断</b>；不做多语系；字数上限沿用既有。</td></tr>
                 <tr><td class="nw">短信内容</td><td>多行输入框，规则同站内信内容。<b>跟站内信内容分开配</b>，可以写不一样。</td></tr>
-                <tr><td class="nw">「补发」按钮</td><td>跟发送时间同一行、<b>靠最右边</b>。手动马上发一次（见 2.8.5）。</td></tr>
+                <tr><td class="nw">「补发」按钮</td><td>跟发送时间同一行、<b>靠最右边</b>。手动马上发一次（见 2.8.5）。<br>今天的发送时间过了才能按 <b class="chg chg--new">12/11 新增</b></td></tr>
               </tbody>
             </table>
           </div>
@@ -716,7 +716,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
               <thead><tr><th class="nw">操作</th><th>画面怎么变</th></tr></thead>
               <tbody>
                 <tr><td class="nw">两个通道都不勾（预设）</td><td><b>不发提醒</b>。发送时间和下面的栏位全部<b>灰掉不能填</b>，已填的值留着；保存时不检查。「补发」也灰掉。</td></tr>
-                <tr><td class="nw">勾了任一个通道</td><td>发送时间<b>可以选，必填</b>；「补发」<b>可以按</b>。</td></tr>
+                <tr><td class="nw">勾了任一个通道</td><td>发送时间<b>可以选，必填</b>；「补发」要等今天的发送时间过了才<b>可以按</b>（<b class="chg chg--new">12/11 新增</b>，见 2.8.5）。</td></tr>
                 <tr><td class="nw">勾「站内信」</td><td>站内信标题、站内信内容<b>可以填，都必填</b>。</td></tr>
                 <tr><td class="nw">勾「短信」</td><td>短信内容<b>可以填，必填</b>（短信没有标题）。</td></tr>
                 <tr><td class="nw">没勾的通道</td><td>它的栏位<b>灰掉</b>，已填的值留着；保存时不检查。</td></tr>
@@ -796,12 +796,13 @@ table.t th, table.t td { overflow-wrap: anywhere; }
           <p><b>有写才代入</b>：内容里有写的变量才换成数字；只写一个就只换那一个，都没写就照原样发出。</p>
 
           <h3 class="sub">2.8.5 补发 <b class="chg chg--new">12/10 新增</b></h3>
-          <p>不等发送时间，运营手动<b>马上发一次</b>。</p>
+          <p>今天的发送时间过了之后（<b class="chg chg--new">12/11 新增</b>），运营可以手动<b>马上再发一次</b>。</p>
           <div class="tbl-scroll">
             <table class="t">
               <thead><tr><th class="nw">项目</th><th>规则</th></tr></thead>
               <tbody>
                 <tr><td class="nw">按钮</td><td>「补发」，跟发送时间同一行、<b>靠最右边</b>；白底蓝框蓝字。<br>· 两个通道都没勾 → 灰掉不能按。</td></tr>
+                <tr><td class="nw">什么时候能按 <b class="chg chg--new">12/11 新增</b></td><td>看<b>已保存</b>的发送时间（GMT+8）：<br>· 今天还没到发送时间 → <b>灰掉不能按</b>。<br>· 今天过了发送时间 → <b>可以按</b>。<br>· 过了 00:00 算新的一天，又灰掉，等当天的发送时间过了才能按。</td></tr>
                 <tr><td class="nw">点了之后</td><td>跳后台公用的确认弹窗：「<b>将立即发送提醒，今天已收到的玩家会再收到一次。确定补发？</b>」<br>· 确定 → 马上发送，提示「<b>补发成功</b>」。<br>· 取消 → 不发。</td></tr>
                 <tr><td class="nw">发给谁</td><td>条件同 2.8.2，改成看<b>按确定那一刻</b>：<br>· 今天还没存款 → <b>发</b>；今天已收过提醒的<b>也再发一次</b>。<br>· 今天已有入账成功的存款 → 不发。</td></tr>
                 <tr><td class="nw">发什么</td><td>照<b>已保存</b>的通道和内容发。</td></tr>
@@ -2859,6 +2860,7 @@ function loadActivity(id) {
   document.getElementById('fRemindTitle').value = a.name;   // 示范值：先带活动名称，正式文案由运营给
   document.getElementById('fRemindTime').value = '10:00';
   remindTimeSaved = '10:00';   // 记下保存前的发送时间，保存时用来判断「今天已发送」
+  syncResendBtn();
   document.getElementById('fRemindMsgText').value = 'Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!\nClaim now: okbet.com/?urlSuffix=dailydepo T&Cs apply.';
   document.getElementById('fRemindSmsText').value = 'Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!\nClaim now: okbet.com/?urlSuffix=dailydepo T&Cs apply.';
 
@@ -3239,6 +3241,7 @@ function validateAndSave(e) {
       toast('warn', '今天已发送，新的发送时间明天起生效');
     }
     if (remindOn) remindTimeSaved = fRemindTime.value;
+    syncResendBtn();
     toast('success', '保存成功');
     formDirty = false;
     if (lastLoadedId && ACTIVITIES[lastLoadedId]) ACTIVITIES[lastLoadedId].status = savingOn ? 'on' : 'off';
@@ -3304,6 +3307,7 @@ function blankForm() {
   syncRemindTitle();
   document.getElementById('fRemindTime').value = '';
   remindTimeSaved = '';
+  syncResendBtn();
   document.getElementById('fRemindMsgText').value = 'Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!\nClaim now: okbet.com/?urlSuffix=dailydepo T&Cs apply.';
   document.getElementById('fRemindSmsText').value = 'Get {BonusRate}% extra on your deposit today, up to PHP {MaxBonus}!\nClaim now: okbet.com/?urlSuffix=dailydepo T&Cs apply.';
   setStatus('off');                       // 新增时预设「关闭」，建好再自己开
@@ -3522,6 +3526,13 @@ function resetExtraConds() {
 })();
 
 let remindTimeSaved = '';   // 保存前的发送时间
+/* 补发按钮：有勾通道，而且今天已过「已保存的发送时间」才能按（规格 2.8.5） */
+function syncResendBtn() {
+  const any = document.getElementById('fRemindMsg').checked || document.getElementById('fRemindSms').checked;
+  const passed = !!remindTimeSaved && new Date() >= remindSentAt(remindTimeSaved);
+  document.getElementById('btnRemindResend').disabled = !(any && passed);
+}
+setInterval(syncResendBtn, 30000);   // 画面开着时，时间一到按钮自己亮起来
 /* 原本的发送时间（时：分），换成「今天的那个时刻」 */
 function remindSentAt(v) {
   const m = /^(\d+):(\d+)$/.exec(v);
@@ -3543,7 +3554,7 @@ function syncRemindTitle() {
     });
   });
   document.getElementById('fRemindTime').disabled = !any;   // 勾了任一个通道，发送时间才能选
-  document.getElementById('btnRemindResend').disabled = !any;   // 补发：有勾通道才能按
+  syncResendBtn();
   if (!any) { document.getElementById('boxRemindTime').classList.remove('input--error'); document.getElementById('dtp').hidden = true; }
 }
 /* 补发：点了当下马上再检查一次，发送有勾的通道（规格 2.8.5） */
