@@ -768,11 +768,11 @@ html:not(.spec-mode) body:has(#wrap.is-admin),html:not(.spec-mode) body:has(#wra
 #pcui .pcpg{position:relative;height:250px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#7cc6ff,#dff0ff);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center;padding:0 20px;}
 #pcui .pcpg .pgtile{width:170px;height:170px;font-size:1.05rem;cursor:pointer;}
 #pcui .pcpg--page{display:block;height:760px;border-radius:12px;padding:40px 60px;}
-/* 12/14 PC 新版：天空底＋四座岛并排（不轮播）；点哪座哪座放大、每座上下漂浮；盲盒／一番赏后台全关闭，那座岛不显示 */
+/* 12/14 PC 新版：天空底＋四座岛并排、位置固定；放大的那座照顺序轮流、每座上下漂浮；盲盒／一番赏后台全关闭，那座岛不显示 */
 #pcui .pgbanner--pc{height:auto;aspect-ratio:1608/324;max-width:none;margin:0;background:var(--img-pg_sky) center/cover no-repeat;display:flex;justify-content:space-evenly;align-items:center;}
 #pcui .pgbanner--pc{position:relative;}
-#pcui .pgpc__isle{height:74%;aspect-ratio:1;cursor:pointer;line-height:0;transition:height .35s ease;}
-#pcui .pgpc__isle.is-on{height:98%;}   /* 点到的那座放大 */
+#pcui .pgpc__isle{position:relative;height:74%;aspect-ratio:1;cursor:pointer;line-height:0;transition:height .35s ease;}
+#pcui .pgpc__isle.is-on{height:98%;}   /* 轮到的那座放大 */
 #pcui .pgpc__dots{position:absolute;left:0;right:0;bottom:4%;display:flex;justify-content:center;gap:6px;pointer-events:none;}
 #pcui .pgpc__dots i{display:block;width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.6);transition:width .3s;}
 #pcui .pgpc__dots i.on{width:15px;background:#fff;}
@@ -1419,7 +1419,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
                 <li><b>积分商城页</b><span>整页重排；商品区只剩 Flash Sale 和 Recommend</span><span class="lazy__ref">3.1</span></li>
                 <li><b>积分历史页</b><span>线上积分历史、兑换记录合成一页两页签（积分记录｜兑换记录），页名照线上 Points History</span><span class="lazy__ref">3.3</span></li>
                 <li><b>My Voucher</b><span>就是线上「My Voucher」，名称、内容都不变，只加一个快捷入口；<span class="rev">本节名称照设计稿改成「My Voucher」</span><i class="revd">11/27</i></span><span class="lazy__ref">3.4</span></li>
-                <li><b>Playground 入口卡</b><span><span class="rev">岛屿轮播，点岛直接进一番赏、盲盒列表页；点 Coming Soon 的岛跳 toast；盲盒或一番赏后台全关闭，那座岛不显示</span><i class="revd">12/14</i></span><span class="lazy__ref">3.1</span></li>
+                <li><b>Playground 入口卡</b><span><span class="rev">岛屿轮播，轮到中间的岛放大；点岛直接进一番赏、盲盒列表页；点 Coming Soon 的岛跳 toast；盲盒或一番赏后台全关闭，那座岛不显示</span><i class="revd">12/14</i></span><span class="lazy__ref">3.1</span></li>
                 <li><b>一番赏／盲盒</b><span>列表页改地图风格，固定 6 个／4 个摊位，照后台排序对应；<span class="rev">盲盒列表页有动画、中奖弹幕，一番赏列表页没有动画</span><i class="revd">12/14</i></span><span class="lazy__ref">3.6</span></li>
                 <li><b>Points Mall 商品页</b><span>新页面：ALL／I Can Buy／各分类页签</span><span class="lazy__ref">3.7</span></li>
                 <li><b>PC 版</b><span>积分商城页、积分历史页、一番赏／盲盒照 PC 设计稿；商品区并在积分商城页里，不另开商品页；其余页照既有 PC 页</span><span class="lazy__ref">3.10</span></li>
@@ -1438,7 +1438,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
 
           <div class="blk"><div class="blk__t">一番赏、盲盒一次看完<span class="rev">（12/14 全新规则）</span></div><div class="rule">
             <div class="rule__row"><div class="rule__k">入口 3.1</div><div class="rule__v">只有一个入口：积分商城页的 Playground 入口卡。<br>Flash Sale、Recommend、Points Mall 商品页都不会出现一番赏、盲盒。</div></div>
-            <div class="rule__row"><div class="rule__k">入口卡 3.1</div><div class="rule__v">横幅四座岛：Mystery Box（盲盒）、OKIchiban Draw（一番赏）、两座固定 Coming Soon；<br>中间大、两侧小，显示中的岛照顺序自动循环轮播，也可以手动左右滑。<br>点盲盒、一番赏的岛 → 该游戏列表页；<br>点 Coming Soon 的岛 → 只跳 toast「Coming Soon」。</div></div>
+            <div class="rule__row"><div class="rule__k">入口卡 3.1</div><div class="rule__v">横幅四座岛：Mystery Box（盲盒）、OKIchiban Draw（一番赏）、两座固定 Coming Soon；<br>中间大、两侧小，显示中的岛照顺序自动循环轮播，也可以手动左右滑。<br>轮到中间的岛放大；点盲盒、一番赏的岛 → 该游戏列表页；<br>点 Coming Soon 的岛 → 只跳 toast「Coming Soon」。</div></div>
             <div class="rule__row"><div class="rule__k">岛的状态 3.1</div><div class="rule__v">盲盒、一番赏的岛：后台该类型有状态开启的商品才显示；全关闭，那座岛消失不显示。<br>两座 Coming Soon 的岛固定显示。<br>盲盒、一番赏都关闭：整张入口卡不显示。</div></div>
             <div class="rule__row"><div class="rule__k">列表页 3.6</div><div class="rule__v">照 12/14 新设计稿。<br>一番赏固定 6 个摊位、盲盒固定 4 个；摊位的图、名称、价值标照设计稿固定。<br>哪一套摆哪个摊位：后台「排序」最大的前 6 笔（盲盒前 4 笔），由价值高到低对应。<br>配不满：填不到的摊位贴「售出」标签、不能点。</div></div>
             <div class="rule__row"><div class="rule__k">盲盒中奖弹幕 3.6</div><div class="rule__v">只有 Mystery Box 列表页有。<br>取资料的逻辑跟线上盲盒既有的中奖公告（Recent Winners）一样，只多显示条件：<br>彩金 ₱50 以上、积分 5,000 以上、实物都弹；券类不弹。<br>数据最多 200 笔，保存一个月。</div></div>
@@ -1470,7 +1470,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
                       <tr><td>11/30</td><td>3.1、3.9、3.10、4</td><td>积分商城页顶栏（H5、PC，已登录、未登录）都以 OKF-2846「顶部视觉统一」为准，本需求不另做。</td></tr>
                       <tr><td>11/30</td><td>2.1、3.1</td><td>一番赏、盲盒类型的「是否限时抢购」照既有不锁（App 旧包要用）；新版前台 Flash Sale 自己不列这两类。</td></tr>
             <tr><td>12/01</td><td>2.1、3.6</td><td>一番赏、盲盒列表页：后台开启中的商品不到 6 笔（盲盒不到 4 笔）时，填不到的摊位贴「售出」标签、不能点、动画停止；不反灰。原「一定配满」「摊位永远可以点」各补这个例外。</td></tr>
-            <tr><td>12/14</td><td>3.1、3.6、3.9、3.10、5</td><td><b>一番赏、盲盒全新规则</b>：<br>1. 积分商城页 Playground 入口卡：横幅四座岛（Mystery Box、OKIchiban Draw、两座 Coming Soon）照顺序自动循环轮播，中间大、两侧小；每座岛停 3 秒；可手动左右滑，滑完后一样停 3 秒再继续自动轮播。<br>2. 点盲盒、一番赏的岛直接进该游戏列表页；点 Coming Soon 的岛只跳 toast「Coming Soon」。<br>盲盒或一番赏后台全关闭：那座岛消失不显示；两种都关闭：整张入口卡不显示。<br>3. 列表页返回回积分商城页。<br>4. 一番赏、盲盒列表页换新设计稿。<br>5. Mystery Box 列表页动画以设计的动效预览档为准（第 5 章）；OKIchiban Draw 列表页没有动画。<br>6. Mystery Box 列表页新增中奖弹幕：取资料的逻辑跟线上盲盒既有的中奖公告（Recent Winners）一样，只多显示条件——彩金 ₱50 以上、积分 5,000 以上、实物都弹，券类不弹；数据最多 200 笔，保存一个月。</td></tr>
+            <tr><td>12/14</td><td>3.1、3.6、3.9、3.10、5</td><td><b>一番赏、盲盒全新规则</b>：<br>1. 积分商城页 Playground 入口卡：横幅四座岛（Mystery Box、OKIchiban Draw、两座 Coming Soon）照顺序自动循环轮播，中间大、两侧小；每座岛停 3 秒；可手动左右滑，滑完后一样停 3 秒再继续自动轮播。<br>2. 岛轮到中间会放大；点盲盒、一番赏的岛直接进该游戏列表页；点 Coming Soon 的岛只跳 toast「Coming Soon」。<br>盲盒或一番赏后台全关闭：那座岛消失不显示；两种都关闭：整张入口卡不显示。<br>3. 列表页返回回积分商城页。<br>4. 一番赏、盲盒列表页换新设计稿。<br>5. Mystery Box 列表页动画以设计的动效预览档为准（第 5 章）；OKIchiban Draw 列表页没有动画。<br>6. Mystery Box 列表页新增中奖弹幕：取资料的逻辑跟线上盲盒既有的中奖公告（Recent Winners）一样，只多显示条件——彩金 ₱50 以上、积分 5,000 以上、实物都弹，券类不弹；数据最多 200 笔，保存一个月。</td></tr>
             <tr><td>12/03</td><td>3.1、3.10</td><td>H5 底部导航「Points Mall」图标加数字红点，数字＝任务中心可领取的奖励数（算法照任务中心既有，含奖励找回的可找回笔数）；0 不显示、未登录不显示。奖励页 Rewards 角标不再加任务中心的数量。PC 没有底部导航，左侧菜单维持纯红点。Task List 白卡红点、PC 左侧菜单红点改成跟同一个数：可领取数＞0 就显示，归 0 消失。</td></tr>
           </tbody></table></div></div>
 
@@ -1478,7 +1478,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <tr><td><b>顶栏</b></td><td><span class="chip chip--same">既有</span><span class="rev">已登录、未登录都以 OKF-2846 顶部视觉统一为准，本需求不另做。</span><i class="revd">11/30</i><span class="lazy__ref">3.1</span></td><td><span class="chip chip--same">既有</span><span class="rev">同 H5，以 OKF-2846 为准。</span><i class="revd">11/30</i><span class="lazy__ref">3.10</span></td></tr>
             <tr><td><b>快捷入口</b></td><td><span class="chip chip--new">新增</span>三格：VIP Perks、Points History、My Voucher。<span class="lazy__ref">3.1</span></td><td><span class="chip chip--new">新增</span>左边一张直排白卡，三格去处同 H5。<span class="lazy__ref">3.10</span></td></tr>
             <tr><td><b>Task List 区</b></td><td><span class="chip chip--new">新增</span>白卡＋「More ›」；横滑卡片取 Task List 页前 3 项；白卡右上角红点。<br><span class="rev">底部「Points Mall」图标加数字角标＝任务中心可领取数。</span><i class="revd">12/03</i><span class="lazy__ref">3.1</span></td><td><span class="chip chip--new">新增</span>右边白卡，卡片一排可滑，取法同 H5；「More ›」进 PC 既有任务中心页。<br>左侧菜单「Points Mall」加红点。<br><span class="rev">PC 没有底部导航，左侧菜单维持纯红点。</span><i class="revd">12/03</i><span class="lazy__ref">3.10</span></td></tr>
-            <tr><td><b>Playground 入口</b></td><td><span class="chip chip--new">新增</span>白卡＋横幅岛屿轮播；<span class="rev">中间的岛放大、显示中的岛照顺序自动轮播；点盲盒、一番赏的岛直接进该游戏列表页，点 Coming Soon 的岛跳 toast。<br>盲盒或一番赏后台全关闭＝那座岛消失不显示；两种都关闭＝整张卡不显示。</span><i class="revd">12/14</i><span class="lazy__ref">3.1</span></td><td><span class="chip chip--new">新增</span>横幅四座岛（两座 Coming Soon）；<span class="rev">点盲盒、一番赏的岛直接进列表页；状态规则同 H5。</span><i class="revd">12/14</i><span class="lazy__ref">3.10</span></td></tr>
+            <tr><td><b>Playground 入口</b></td><td><span class="chip chip--new">新增</span>白卡＋横幅岛屿轮播；<span class="rev">中间的岛放大、显示中的岛照顺序自动轮播；点盲盒、一番赏的岛直接进该游戏列表页；点 Coming Soon 的岛跳 toast。<br>盲盒或一番赏后台全关闭＝那座岛消失不显示；两种都关闭＝整张卡不显示。</span><i class="revd">12/14</i><span class="lazy__ref">3.1</span></td><td><span class="chip chip--new">新增</span>横幅四座岛（两座 Coming Soon）；<span class="rev">四座岛并排、位置固定，轮到哪座哪座放大；点岛直接进列表页；状态规则同 H5。</span><i class="revd">12/14</i><span class="lazy__ref">3.10</span></td></tr>
             <tr><td><b>Flash Sale</b></td><td><span class="chip chip--style">样式</span>卡片缩小横滑、倒数搬到卡右上、「1/6」；列哪些、售完、购买照既有；<span class="rev">一番赏、盲盒不进这里。</span><i class="revd">11/26</i><span class="lazy__ref">3.1</span></td><td><span class="chip chip--style">样式</span>卡片变小；不显示「1/6」；逻辑照既有；<span class="rev">一番赏、盲盒不进这里，同 H5。</span><i class="revd">11/26</i><span class="lazy__ref">3.10</span></td></tr>
             <tr><td><b>Recommend</b></td><td><span class="chip chip--new">新增</span>独立区块：后台「是否推荐＝是」的商品；「More ›」进商品页。<span class="lazy__ref">3.1</span></td><td><span class="chip chip--mod">修改</span>没有独立区块，改成商品区的 Recommend 页签。<span class="lazy__ref">3.10</span></td></tr>
             <tr><td><b>商品区</b></td><td><span class="chip chip--mod">修改</span>从积分商城页搬到新的 Points Mall 商品页：ALL／I Can Buy／各分类页签＋「Price ⇕」。<span class="lazy__ref">3.7</span></td><td><span class="chip chip--mod">修改</span>不另开商品页，商品区放积分商城页最下面：ALL／Recommend／I Can Buy／各分类页签＋「Price ⇕」。<span class="lazy__ref">3.10</span></td></tr>
@@ -1593,7 +1593,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <div class="rule__row"><div class="rule__k">自动轮播</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">1. 显示中的岛照顺序循环，一次往前一座，方向固定：<br>Mystery Box → OKIchiban Draw → Coming Soon → Coming Soon → 回到 Mystery Box。<br>2. 消失的岛跳过。<br>例：盲盒全关闭＝OKIchiban Draw → Coming Soon → Coming Soon → 回到 OKIchiban Draw。<br>3. 每座岛在中间停 3 秒，再切下一座。</span><i class="revd">12/14</i></div></div>
             <div class="rule__row"><div class="rule__k">手动滑动</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">1. 往左滑＝下一座，往右滑＝上一座。<br>2. 滑的时候岛跟着手指移动；滑超过 30px 放开就切换，不到就回原位。<br>3. 滑完后一样停 3 秒，再继续自动轮播（跟自动轮播的停留时间一样）。</span><i class="revd">12/14</i></div></div>
             <div class="rule__row"><div class="rule__k">动画</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">漂浮、切换的细节见第 5 章，照设计的动效预览档。</span><i class="revd">12/14</i></div></div>
-            <div class="rule__row"><div class="rule__k">点哪里、去哪里</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">1. 盲盒岛 → 盲盒列表页；<br>一番赏岛 → 一番赏列表页（3.6）。<br>岛在中间或两侧都能点，轮播中也能点。<br>2. Coming Soon 的岛：不进任何页面，只跳 toast「Coming Soon」；登录、未登录都一样。<br>toast 文字纯英文，不做多语系、不进翻译表（第 6 章）。<br>3. 标题、卡片空白处：点了没反应。</span><i class="revd">12/14</i></div></div>
+            <div class="rule__row"><div class="rule__k">点哪里、去哪里</div><div class="rule__v"><span class="chip chip--new">新增</span><span class="rev">1. 点岛就进去：盲盒岛 → 盲盒列表页；一番赏岛 → 一番赏列表页（3.6）。<br>岛在中间或两侧都能点，轮播中也能点。<br>2. Coming Soon 的岛：不进任何页面，只跳 toast「Coming Soon」；登录、未登录都一样。<br>toast 文字纯英文，不做多语系、不进翻译表（第 6 章）。<br>3. 标题、卡片空白处：点了没反应。</span><i class="revd">12/14</i></div></div>
             <div class="rule__row"><div class="rule__k">两种都关闭</div><div class="rule__v"><span class="rev">整张 Playground 入口卡不显示；<br>下面的 Flash Sale、Recommend 往上移。</span><i class="revd">12/14</i></div></div>
             <div class="rule__row"><div class="rule__k">未登录</div><div class="rule__v"><span class="rev">点盲盒、一番赏的岛去既有登录页。</span><i class="revd">12/14</i></div></div>
           </div></div>
@@ -1751,7 +1751,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <div class="rule__row"><div class="rule__k">快捷入口</div><div class="rule__v"><span class="chip chip--new">新增</span>左边一张直排白卡：VIP Perks、Points History、My Voucher，去处同 3.1；<br>未登录点了去既有登录。</div></div>
             <div class="rule__row"><div class="rule__k">Task List</div><div class="rule__v"><span class="chip chip--new">新增</span>右边白卡：标题「Task List」＋「More ›」→ PC 既有任务中心页。<br>卡片横向一排、放不下可左右滑；<br>取法、顺序、卡片内容、红点（白卡右上角）全同 3.1。</div></div>
             <div class="rule__row"><div class="rule__k">左侧菜单红点</div><div class="rule__v"><span class="chip chip--new">新增</span>左侧菜单「Points Mall」项的图标右上角放一颗红点，样式照菜单既有红点（如 Rewards 那颗）。<br>菜单展开、收合（只剩图标）都要显示；<br><span class="rev">显示、消失的条件同 3.1 白卡红点：任务中心可领取数＞0 就显示，归 0 消失；</span><i class="revd">12/03</i>未登录不显示。<br><span class="rev">PC 没有底部导航，3.1 底部「Points Mall」数字角标不适用；左侧菜单维持纯红点，不带数量。</span><i class="revd">12/03</i></div></div>
-            <div class="rule__row"><div class="rule__k">Playground</div><div class="rule__v"><span class="chip chip--new">新增</span>白卡：标题「Playground」，底下一张横幅四座岛：Mystery Box、OKIchiban Draw、两座 Coming Soon，照 PC 设计稿。<br><span class="rev">PC 四座岛并排显示，顺序照 PC 设计稿：OKIchiban Draw、Mystery Box、Coming Soon、Coming Soon；不轮播、不能滑。<br>其中一座是放大的，底下圆点标出是哪一座；进页面默认放大第一座。<br>点哪座岛，那座岛就放大，圆点跟着换。<br>每座岛上下漂浮（漂浮同第 5 章）。</span><i class="revd">12/14</i><br><span class="rev">（12/14 全新规则）点已经放大的 Mystery Box、OKIchiban Draw 岛，进该游戏列表页；<br>点 Coming Soon 的岛：放大，并跳 toast「Coming Soon」；<br>标题、空白处点了没反应。<br>岛的状态跟 H5 一样（3.1）：盲盒或一番赏后台全关闭＝那座岛消失不显示；两种都关闭＝整张卡不显示、下面区块往上移。<br>PC 没有返回列，照网站既有导航。</span><i class="revd">12/14</i></div></div>
+            <div class="rule__row"><div class="rule__k">Playground</div><div class="rule__v"><span class="chip chip--new">新增</span>白卡：标题「Playground」，底下一张横幅四座岛：Mystery Box、OKIchiban Draw、两座 Coming Soon，照 PC 设计稿。<br><span class="rev">PC 四座岛并排显示，顺序照 PC 设计稿：OKIchiban Draw、Mystery Box、Coming Soon、Coming Soon；岛的位置固定，不滑动。<br>放大的那一座照顺序自动轮流：轮到哪座，哪座放大，底下圆点跟着换；每座停 3 秒；进页面从第一座开始。<br>每座岛上下漂浮（漂浮同第 5 章）。</span><i class="revd">12/14</i><br><span class="rev">（12/14 全新规则）点 Mystery Box、OKIchiban Draw 岛直接进该游戏列表页，有没有放大都能点；<br>点 Coming Soon 的岛只跳 toast「Coming Soon」；<br>标题、空白处点了没反应。<br>岛的状态跟 H5 一样（3.1）：盲盒或一番赏后台全关闭＝那座岛消失不显示；两种都关闭＝整张卡不显示、下面区块往上移。<br>PC 没有返回列，照网站既有导航。</span><i class="revd">12/14</i></div></div>
             <div class="rule__row"><div class="rule__k">Flash Sale</div><div class="rule__v"><span class="chip chip--style">样式</span>卡片变小张、背景微调，照设计稿。<br>列哪些、倒数、售完、「Buy now」钮照既有；<br><span class="rev">一番赏、盲盒不进 Flash Sale，跟 H5 一样（3.1）；</span><i class="revd">11/26</i><br>轮播照既有（5 秒一张、可手滑），不显示「1/6」，没有「More ›」。</div></div>
             <div class="rule__row"><div class="rule__k">商品区</div><div class="rule__v"><span class="chip chip--mod">修改</span>PC 不另开商品页，商品区在本页最下面：页签列＋商品格。<br>1. 页签：ALL、Recommend、I Can Buy 固定在前，后接商品类别（2.2）；<br>每次切换页签都重新照后台排序值排列，Price 排序回预设。<br>2. ALL＝全部商品一个格子<span class="rev">（不含一番赏、盲盒）</span><i class="revd">11/25</i>；<br>Recommend＝后台勾推荐的商品（同 3.1 Recommend 区）；<br>I Can Buy、单一分类同 3.7。<br>3. 排序逻辑同 H5：预设照后台排序值，售完排最后；<br>「Price ⇕」钮点法同 3.7，每个页签全部商品一起排。<br>4. 商品卡同 3.7；<br>点卡 → PC 既有购买弹窗（3.8）。</div></div>
             <div class="rule__row"><div class="rule__k">未登录</div><div class="rule__v"><span class="rev">跟 H5 一样（3.9）；<br>差别只在商品区：PC 商品列表全展示在本页，未登录照样看得到。<br>点商品卡、「Buy now」照样开购买弹窗，弹窗里按「购买」才去既有登录；<br>I Can Buy 页签点了去既有登录。</span><i class="revd">11/25、11/26</i></div></div>
@@ -2072,7 +2072,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           </div>
         </section>
 
-        <!-- Playground（12/14 新样式）：白卡＝标题「🎮 Playground」，底下横幅岛屿轮播；点盲盒、一番赏的岛直接进该游戏列表页，点 Coming Soon 的岛跳 toast -->
+        <!-- Playground（12/14 新样式）：白卡＝标题「🎮 Playground」，底下横幅岛屿轮播；轮到中间的岛放大；点岛直接进该游戏列表页；点 Coming Soon 的岛跳 toast -->
         <section class="csec" aria-label="Playground" data-pg-sec>
           <h3 class="csec__t">🎮 Playground</h3>
           <div class="pgbanner pgb" aria-label="Playground">
@@ -2847,13 +2847,15 @@ function pgRender(){
 }
 function pgStep(dir){ var vis = pgVisible(), n = vis.length; if(!pgActive().length) return; pgCenter = vis[(vis.indexOf(pgCenter) + dir + n) % n]; pgRender(); }
 var pcSel = 1;
-function pcIsle(k){   /* PC：点一下放大；Coming Soon 跳 toast；已放大的游戏岛再点才进列表页 */
-  var x = PG_ISLES[k], was = pcSel === k; pcSel = k; pgRender();
+var PC_ORDER = [1, 0, 2, 3];   /* PC 并排顺序：一番赏、盲盒、两座 Coming Soon */
+function pcIsle(k){   /* PC：点岛直接进该游戏列表页；Coming Soon 只跳 toast */
   if(k > 1){ pgToast('Coming Soon'); return; }
-  if(was) auth(function(){ pcStub(k === 0 ? 'Mystery Box 盲盒' : '一番赏 OKIchiban Draw'); });
+  auth(function(){ pcStub(k === 0 ? 'Mystery Box 盲盒' : '一番赏 OKIchiban Draw'); });
 }
+function pcNext(){ var vis = pgVisible(), o = PC_ORDER.filter(function(k){ return vis.indexOf(k) >= 0; }); if(!o.length) return; pcSel = o[(o.indexOf(pcSel) + 1) % o.length]; }   /* PC：放大的那座照顺序轮流 */
 function pgNext(){ pgStep(1); }   /* 显示中的岛照顺序轮播，Coming Soon 也会轮到中间 */
 function pgHome(){ pgCenter = PG_ON.ichiban ? 1 : 0; }   /* 默认中间＝游戏的岛 */
+/* 点岛：盲盒、一番赏直接进该游戏列表页（中间、两侧都行）；Coming Soon 只跳 toast */
 function pgTap(i){ if(pgSwiped) return; var x = PG_ISLES[i]; if(!PG_ON[x.key]){ pgToast('Coming Soon'); return; } auth(function(){ openGame(x.key); }); }
 var pgToastT;
 function pgToast(msg){   /* Coming Soon 的岛：只跳 toast，不进任何页面 */
@@ -2866,7 +2868,7 @@ function pgToggle(key, btn){ PG_ON[key] = !PG_ON[key]; btn.textContent = '切换
 pgRender();
 /* 自动轮播：每 3 秒往前一座；手动滑过之后一样停 3 秒再继续 */
 var pgAutoT, pgSwiped = false;
-function pgAuto(ms){ clearTimeout(pgAutoT); pgAutoT = setTimeout(function(){ pgNext(); pgAuto(3000); }, ms); }
+function pgAuto(ms){ clearTimeout(pgAutoT); pgAutoT = setTimeout(function(){ pcNext(); pgNext(); pgAuto(3000); }, ms); }
 pgAuto(3000);
 /* 手动滑动（手指或鼠标按住拖）：往左＝下一座，往右＝上一座；超过 30px 才切换 */
 (function(){
