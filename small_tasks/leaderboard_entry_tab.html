@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Okbet排行榜 · 新增「入口设置」页签</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/element-ui@2.15.14/lib/theme-chalk/index.css">
+<style>
+/* ===== 文件本身的版面（字大：正文 18px、h2 24px） ===== */
+body{margin:0;background:#f4f5f7;color:#1f2d3d;font:18px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+.doc{max-width:1500px;margin:0 auto;padding:36px 40px 80px;}
+h1{font-size:32px;margin:0 0 6px;}
+.sub{color:#6b7785;font-size:17px;margin-bottom:28px;}
+h2{font-size:24px;margin:44px 0 14px;padding-left:12px;border-left:5px solid #409EFF;line-height:1.3;}
+.card{background:#fff;border:1px solid #e4e7ed;border-radius:8px;padding:22px 26px;}
+.card ul{margin:0;padding-left:24px;} .card li{margin:4px 0;}
+table.rule{width:100%;border-collapse:collapse;background:#fff;font-size:18px;}
+table.rule th,table.rule td{border:1px solid #dcdfe6;padding:12px 16px;text-align:left;vertical-align:top;}
+table.rule th{background:#f5f7fa;white-space:nowrap;}
+table.rule td:first-child{white-space:nowrap;font-weight:600;}
+.tag-new{display:inline-block;background:#F56C6C;color:#fff;font-size:15px;line-height:1.5;padding:0 8px;border-radius:3px;margin-left:6px;vertical-align:middle;font-weight:400;}
+.tag-chg{display:inline-block;background:#E6A23C;color:#fff;font-size:15px;line-height:1.5;padding:0 8px;border-radius:3px;margin-left:6px;vertical-align:middle;font-weight:400;}
+.ask{background:#fffbe6;border:1px solid #f0d77a;border-radius:8px;padding:18px 26px;}
+.ask ol{margin:0;padding-left:26px;} .ask li{margin:8px 0;}
+.legend{font-size:17px;color:#6b7785;margin:0 0 12px;}
+.switch{margin:0 0 14px;}
+.switch button{font-size:17px;padding:8px 18px;border:1px solid #c0c4cc;background:#fff;border-radius:4px;cursor:pointer;margin-right:8px;}
+.switch button.on{background:#409EFF;border-color:#409EFF;color:#fff;}
+
+/* ===== 后台示意（照线上：Element UI 预设主题 small） ===== */
+#protoAdmin{zoom:1.15;background:#fff;border:1px solid #dcdfe6;border-radius:4px;padding:16px 20px 26px;font-size:13px;line-height:1.5;color:#303133;overflow-x:auto;}
+.crumb{color:#909399;font-size:13px;margin-bottom:12px;}
+.crumb b{color:#303133;font-weight:400;}
+.pane{padding:22px 4px 0;clear:both;}
+.el-tabs__header::after{content:"";display:block;clear:both;}
+.f-item{display:flex;align-items:flex-start;margin-bottom:16px;}
+.f-label{width:140px;flex:none;text-align:right;padding-right:12px;color:#606266;font-size:13px;line-height:32px;}
+.f-body{flex:1;line-height:32px;font-size:13px;}
+.f-hint{margin-left:12px;color:#303133;}
+.f-size{color:#a52a2a;line-height:1.6;margin:4px 0 10px;}
+.dev{display:inline-block;width:28px;}
+.el-checkbox{margin-right:22px;}
+.sec-title{display:flex;align-items:center;font-weight:700;font-size:14px;margin:6px 0 16px;padding-left:8px;border-left:2px solid #409EFF;}
+.sec-title i{display:inline-flex;width:14px;height:14px;border-radius:50%;background:#409EFF;color:#fff;font-size:11px;font-style:normal;align-items:center;justify-content:center;margin-right:6px;}
+.thumb{width:64px;height:64px;border:1px solid #dcdfe6;border-radius:4px;background:linear-gradient(135deg,#fde2c8,#c8dcfd);margin-top:8px;}
+/* 新增＝红框、改动既有＝橘框 */
+.mk-new{position:relative;border:2px solid #F56C6C;border-radius:4px;padding:18px 12px 4px;margin:10px 0 14px;}
+.mk-new>.mk{position:absolute;left:-2px;top:-12px;background:#F56C6C;color:#fff;font-size:12px;padding:1px 8px;border-radius:3px;}
+.mk-chg{position:relative;border:2px dashed #E6A23C;border-radius:4px;padding:18px 12px 4px;margin:10px 0 14px;}
+.mk-chg>.mk{position:absolute;left:-2px;top:-12px;background:#E6A23C;color:#fff;font-size:12px;padding:1px 8px;border-radius:3px;}
+.mk-chg .f-item{opacity:.4;}
+.tab-new{position:relative;}
+.tab-new::after{content:"新增";position:absolute;right:2px;top:-9px;background:#F56C6C;color:#fff;font-size:11px;line-height:16px;padding:0 5px;border-radius:3px;}
+.el-tabs--card>.el-tabs__header .el-tabs__item.tab-new{box-shadow:inset 0 0 0 2px #F56C6C;}
+.el-tabs__nav-wrap,.el-tabs__nav-scroll{overflow:visible;}
+.el-tabs__header{margin-top:10px;}
+table.lst{width:100%;border-collapse:collapse;font-size:12px;}
+table.lst th,table.lst td{border:1px solid #EBEEF5;padding:8px 10px;text-align:center;}
+table.lst th{color:#909399;font-weight:700;background:#fff;}
+.btns{text-align:center;margin-top:22px;}
+.hide{display:none;}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<h1>Okbet排行榜 · 新增「入口设置」页签</h1>
+<div class="sub">后台：专项活动 › Okbet排行榜　|　独立需求单</div>
+
+<h2>1　为什么要改</h2>
+<div class="card">
+  <ul>
+    <li>现在奖励页是一个排行榜活动出一张卡；应该整个 Okbet排行榜只出一张。</li>
+    <li>现在奖励页的顺序和 Tourney 页签的顺序共用活动的「排序」，改一边另一边跟着变。</li>
+  </ul>
+</div>
+
+<h2>2　改成什么</h2>
+<div class="card">
+  <ul>
+    <li>Okbet排行榜页多一个页签「入口设置」<span class="tag-new">新增</span>，排在「活动列表」旁边，整个 Okbet排行榜共用一份。</li>
+    <li>「编辑活动」里的 奖励列表图、首页浮窗设置、PC浮窗图片、H5浮窗图片、首页浮窗排序、活动类别 <span class="tag-chg">修改</span> 搬到「入口设置」。</li>
+    <li>「入口设置」多一栏「奖励页排序」<span class="tag-new">新增</span>。</li>
+  </ul>
+</div>
+
+<h2>3　后台示意</h2>
+<p class="legend">红框＝新增；橘色虚线框＝从这里搬走。其余照线上既有。页签可以点。</p>
+<div class="switch">
+  <button type="button" id="swA" class="on" onclick="view('A')">「入口设置」页签</button>
+  <button type="button" id="swB" onclick="view('B')">「编辑活动」表单（搬走后）</button>
+</div>
+
+<div id="protoAdmin">
+  <div class="crumb">专项活动 › <b>Okbet排行榜</b></div>
+
+  <!-- ========== A：列表页＋新页签 ========== -->
+  <div id="viewA">
+    <div class="el-tabs el-tabs--card el-tabs--top">
+      <div class="el-tabs__header is-top"><div class="el-tabs__nav-wrap is-top"><div class="el-tabs__nav-scroll">
+        <div class="el-tabs__nav is-top" id="tabNav">
+          <div class="el-tabs__item is-top" data-t="list">活动列表</div>
+          <div class="el-tabs__item is-top is-active tab-new" data-t="entry">入口设置</div>
+          <div class="el-tabs__item is-top" data-t="rank">榜单记录</div>
+          <div class="el-tabs__item is-top" data-t="claim">领取记录</div>
+        </div>
+      </div></div></div>
+    </div>
+
+    <!-- 活动列表（既有，无调整） -->
+    <div class="pane hide" id="p-list">
+      <div style="margin-bottom:12px"><button type="button" class="el-button el-button--primary el-button--small"><span>新增</span></button></div>
+      <table class="lst">
+        <tr><th>活动名称</th><th>ID</th><th>序号</th><th>活动开始时间</th><th>活动结束时间</th><th>点击活动页</th><th>投注用户</th><th>投注用户比例</th><th>创建时间</th><th>创建人</th><th>状态</th><th>操作</th></tr>
+        <tr><td>日日体育超赞(copy)</td><td>158</td><td>1</td><td>2026-10-01 00:00:00</td><td>2026-12-31 23:59:59</td><td>0</td><td>0</td><td>~</td><td>2026-10-28 10:02:11</td><td>admin</td><td>开启</td><td><button type="button" class="el-button el-button--text el-button--small"><span>编辑</span></button></td></tr>
+        <tr><td>小额日榜</td><td>159</td><td>2</td><td>2026-11-01 00:00:00</td><td>2026-12-31 23:59:59</td><td>0</td><td>0</td><td>~</td><td>2026-10-29 15:40:26</td><td>admin</td><td>开启</td><td><button type="button" class="el-button el-button--text el-button--small"><span>编辑</span></button></td></tr>
+      </table>
+    </div>
+    <div class="pane hide" id="p-rank"><table class="lst"><tr><th>排名</th><th>会员账号</th><th>有效投注额</th><th>榜单日期</th><th>更新时间</th></tr><tr><td colspan="5" style="color:#909399">暂无数据</td></tr></table></div>
+    <div class="pane hide" id="p-claim"><table class="lst"><tr><th>活动名称</th><th>会员账号</th><th>榜单排名</th><th>领取时间</th><th>奖金</th></tr><tr><td colspan="5" style="color:#909399">暂无数据</td></tr></table></div>
+
+    <!-- 入口设置（新增） -->
+    <div class="pane" id="p-entry">
+      <div class="f-item"><div class="f-label">奖励列表图:</div><div class="f-body">
+        <div><span class="dev">PC</span><button type="button" class="el-button el-button--primary el-button--small"><i class="el-icon-document"></i><span>选择文件</span></button><span class="f-hint">仅支持图片文件：.PNG .JPG，图片大小不超过 2MB。</span></div>
+        <div class="f-size">建议尺寸 1368×560</div>
+        <div><span class="dev">H5</span><button type="button" class="el-button el-button--primary el-button--small"><i class="el-icon-document"></i><span>选择文件</span></button><span class="f-hint">仅支持图片文件：.PNG .JPG，图片大小不超过 2MB。</span></div>
+        <div class="f-size">建议尺寸 1100×600</div>
+      </div></div>
+
+      <div class="mk-new"><span class="mk">新增</span>
+        <div class="f-item"><div class="f-label">奖励页排序:</div><div class="f-body"><div class="el-input el-input--small" style="width:300px"><input class="el-input__inner" value="0"></div></div></div>
+      </div>
+
+      <div class="f-item"><div class="f-label">首页浮窗设置:</div><div class="f-body" id="floatRadio">
+        <label class="el-radio" data-v="1"><span class="el-radio__input"><span class="el-radio__inner"></span></span><span class="el-radio__label">开启</span></label>
+        <label class="el-radio is-checked" data-v="0"><span class="el-radio__input is-checked"><span class="el-radio__inner"></span></span><span class="el-radio__label">关闭</span></label>
+      </div></div>
+      <div class="f-item"><div class="f-label">PC浮窗图片:</div><div class="f-body"><button type="button" class="el-button el-button--primary el-button--small"><i class="el-icon-document"></i><span>选择文件</span></button><span class="f-hint">仅支持图片文件：.PNG .JPG，图片大小不超过 2MB。</span></div></div>
+      <div class="f-item"><div class="f-label">H5浮窗图片:</div><div class="f-body"><button type="button" class="el-button el-button--primary el-button--small"><i class="el-icon-document"></i><span>选择文件</span></button><span class="f-hint">仅支持图片文件：.PNG .JPG，图片大小不超过 2MB。</span></div></div>
+      <div class="f-item"><div class="f-label">首页浮窗排序:</div><div class="f-body"><div class="el-input el-input--small" style="width:300px"><input class="el-input__inner" value="0"></div></div></div>
+      <div class="f-item"><div class="f-label">活动类别:</div><div class="f-body" id="cats"></div></div>
+
+      <div class="btns"><button type="button" class="el-button el-button--primary el-button--small"><span>保存</span></button></div>
+    </div>
+  </div>
+
+  <!-- ========== B：编辑活动表单（搬走后） ========== -->
+  <div id="viewB" class="hide">
+    <div style="margin-bottom:14px"><button type="button" class="el-button el-button--primary el-button--small" onclick="view('A')"><span>返回列表</span></button></div>
+    <div class="f-item"><div class="f-label">排序:</div><div class="f-body"><div class="el-input el-input--small" style="width:300px"><input class="el-input__inner" value="1"></div></div></div>
+    <div class="f-item"><div class="f-label"><span style="color:#F56C6C">* </span>活动名称:</div><div class="f-body"><div class="el-input el-input--small" style="width:300px"><input class="el-input__inner" value="日日体育超赞(copy)"></div></div></div>
+    <div class="f-item"><div class="f-label"></div><div class="f-body" style="color:#909399">…（周期类型、参与用户、活动时间、奖励配置等，照既有）</div></div>
+
+    <div class="sec-title"><i>!</i>规则配置</div>
+    <div class="f-item"><div class="f-label"><span style="color:#F56C6C">* </span>规则图片:</div><div class="f-body"><button type="button" class="el-button el-button--primary el-button--small"><i class="el-icon-upload"></i><span>选择文件</span></button><span class="f-hint">只能上传jpg/png/gif/webp文件，且不超过2MB</span><div class="thumb"></div></div></div>
+
+    <div class="mk-chg"><span class="mk">修改：这一段搬到「入口设置」页签，这里不再有</span>
+      <div class="f-item"><div class="f-label">奖励列表图:</div><div class="f-body">PC　H5</div></div>
+      <div class="f-item"><div class="f-label">首页浮窗设置:</div><div class="f-body">开启　关闭</div></div>
+      <div class="f-item"><div class="f-label">PC浮窗图片:</div><div class="f-body"></div></div>
+      <div class="f-item"><div class="f-label">H5浮窗图片:</div><div class="f-body"></div></div>
+      <div class="f-item"><div class="f-label">首页浮窗排序:</div><div class="f-body"></div></div>
+      <div class="f-item"><div class="f-label">活动类别:</div><div class="f-body"></div></div>
+    </div>
+
+    <div class="btns"><button type="button" class="el-button el-button--default el-button--small"><span>取消</span></button><button type="button" class="el-button el-button--primary el-button--small"><span>保存</span></button></div>
+  </div>
+</div>
+
+<h2>4　「入口设置」栏位</h2>
+<table class="rule">
+  <tr><th>栏位</th><th>说明</th></tr>
+  <tr><td>奖励列表图（PC／H5）</td><td>从「编辑活动」搬过来，栏位照既有。</td></tr>
+  <tr><td>奖励页排序 <span class="tag-new">新增</span></td><td>奖励页那一张卡的顺序，数字大的排前面（同奖励页其他活动）。</td></tr>
+  <tr><td>首页浮窗设置<br>PC浮窗图片／H5浮窗图片<br>首页浮窗排序<br>活动类别</td><td>从「编辑活动」搬过来，栏位照既有。</td></tr>
+  <tr><td>保存</td><td>保存这一页，提示「保存成功」。</td></tr>
+</table>
+
+<h2>5　规则</h2>
+<table class="rule">
+  <tr><th>项目</th><th>规则</th></tr>
+  <tr><td>一张卡</td><td>奖励页只出一张 Okbet排行榜的卡，点了进 Tourney 页。</td></tr>
+  <tr><td>排序</td><td>奖励页的卡用「奖励页排序」；Tourney 页签用各活动的「排序」（照既有）。两边互不影响。</td></tr>
+  <tr><td>显示与否</td><td>跟着活动走：活动列表的活动全部关闭，奖励页的入口也关闭；有活动开启就显示。</td></tr>
+  <tr><td>奖励页列表</td><td>「活动图素材管理 › 奖励页列表」里 Okbet排行榜只剩一列，「奖励页排序」和这里是同一个值，「前往设定」跳到「入口设置」。</td></tr>
+</table>
+
+
+</div>
+<script>
+/* 活动类别选项：照线上「编辑活动」画面 */
+var CATS=['正盈利活动','消费活动','新用户首充','每日首充','负盈利活动','周卡活动','预约活动','vip返水加码活动','每日特别返水','充值活动','OK排行版','体育活动'];
+document.getElementById('cats').innerHTML=CATS.map(function(c){
+  return '<label class="el-checkbox"><span class="el-checkbox__input"><span class="el-checkbox__inner"></span></span><span class="el-checkbox__label">'+c+'</span></label>';
+}).join('');
+/* 勾选框：点了打勾／取消 */
+document.getElementById('cats').addEventListener('click',function(e){
+  var l=e.target.closest('.el-checkbox'); if(!l) return;
+  l.classList.toggle('is-checked'); l.querySelector('.el-checkbox__input').classList.toggle('is-checked');
+});
+/* 首页浮窗设置：开启／关闭二选一 */
+document.getElementById('floatRadio').addEventListener('click',function(e){
+  var l=e.target.closest('.el-radio'); if(!l) return;
+  [].forEach.call(this.querySelectorAll('.el-radio'),function(r){
+    var on=(r===l); r.classList.toggle('is-checked',on); r.querySelector('.el-radio__input').classList.toggle('is-checked',on);
+  });
+});
+/* 页签切换 */
+document.getElementById('tabNav').addEventListener('click',function(e){
+  var t=e.target.closest('.el-tabs__item'); if(!t) return;
+  [].forEach.call(this.children,function(x){ x.classList.toggle('is-active',x===t); document.getElementById('p-'+x.dataset.t).classList.toggle('hide',x!==t); });
+});
+/* 活动列表的「编辑」→ 看编辑活动表单 */
+document.getElementById('p-list').addEventListener('click',function(e){ if(e.target.closest('.el-button--text')) view('B'); });
+/* 上方两个按钮：切换看哪一张画面 */
+function view(v){
+  document.getElementById('viewA').classList.toggle('hide',v!=='A');
+  document.getElementById('viewB').classList.toggle('hide',v!=='B');
+  document.getElementById('swA').classList.toggle('on',v==='A');
+  document.getElementById('swB').classList.toggle('on',v==='B');
+}
+if(location.hash==='#B') view('B');
+</script>
+</body>
+</html>
