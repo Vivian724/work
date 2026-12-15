@@ -125,7 +125,7 @@ html:not(.spec-mode) body{ margin:0; padding:16px; background:#e9ecf1; font-fami
 .dl__row:first-child{ border-top:0; }
 .dl__k{ flex:0 0 44%; color:var(--h5-grey); margin:0; }
 .dl__v{ flex:1; margin:0; color:var(--h5-text); overflow-wrap:anywhere; }
-/* Applicable Game 超过 3 行：收起时只显示 3 行（结尾 …），下面一行靠右显示「More」；展开后同一位置显示「close」 */
+/* Applicable Game 超过 3 行：收起时只显示 3 行（结尾 …），下面一行靠右显示「More」；展开后同一位置显示「Close」 */
 .dl__v--fold.is-cut .dl__txt{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
 .dl__more, .dl__less{ display:none; margin-left:auto; padding:0; font:inherit; color:var(--h5-blue); background:none; border:0; cursor:pointer; }
 .dl__v--fold.is-cut .dl__more, .dl__v--fold.is-open .dl__less{ display:block; }
@@ -790,7 +790,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
               <tr><td class="nw">前台 · 页面名称</td><td><span class="chip chip--mod">修改</span>My voucher 改成 My Bag，共 6 处</td><td class="nw">2.1</td></tr>
               <tr><td class="nw">前台 · 类型</td><td><span class="chip chip--new">新增</span>状态页签下面一排类型，可以筛选</td><td class="nw">2.2</td></tr>
               <tr><td class="nw">前台 · 道具卡片</td><td><span class="chip chip--new">新增</span>「View details」、存款券／输返券的券图和券图下方的小标<br><span class="chip chip--mod">修改</span>Unused 的到期时间改倒计时（其他状态照既有）、四种道具的按钮改成 Play Now、拿掉 Issued Date、拿掉右侧类别小字、拿掉券名下方的说明、拿掉券名旁的 ⓘ、厂商名拿掉单钱包的「_S」、旋转／投注次数（X10）移到卡片右侧、券图下方的小标统一颜色和字体</td><td class="nw">2.3</td></tr>
-              <tr><td class="nw">前台 · 道具详情</td><td><span class="chip chip--new">新增</span>底部弹层，6 种道具各自的栏位；Applicable Game 超过 3 行可以展开、收起（More／close）</td><td class="nw">2.4</td></tr>
+              <tr><td class="nw">前台 · 道具详情</td><td><span class="chip chip--new">新增</span>底部弹层，6 种道具各自的栏位；Applicable Game 超过 3 行可以展开、收起（More／Close）</td><td class="nw">2.4</td></tr>
               <tr><td class="nw">前台 · Rules 弹窗</td><td><span class="chip chip--mod">修改</span>三个既有页签的内容全部换成新文案<br><span class="chip chip--new">新增</span>页签「T&amp;C」（通则），排第一个；Coupon 改到最后</td><td class="nw">2.5</td></tr>
               <tr><td class="nw">前台 · 翻译</td><td><span class="chip chip--new">新增</span>前台文字的 5 种语言翻译</td><td class="nw">5</td></tr>
               <tr><td class="nw">后台 · 优惠券类型管理</td><td><span class="chip chip--new">新增</span>「商品类别管理」页加页签「优惠券类型管理」，设置前台类型的名称和排序</td><td class="nw">3.1</td></tr>
@@ -941,23 +941,23 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           <div class="blk"><div class="blk__t">弹层</div><div class="rule">
             <div class="rule__row"><div class="rule__k">打开</div><div class="rule__v"><span class="chip chip--new">新增</span>点卡片或「View details ›」，从底部往上弹出。</div></div>
             <div class="rule__row"><div class="rule__k">关闭</div><div class="rule__v">点右上「×」或弹层外的灰色区域。<br>关闭后回到原本的列表位置。</div></div>
-            <div class="rule__row"><div class="rule__k">弹层高度</div><div class="rule__v">打开时：高度跟着内容走，下面不留白。<br>内容超出：弹层内上下滑动。<br>点 More、close 时高度不变（见下方「Applicable Game 的 More／close」）。</div></div>
+            <div class="rule__row"><div class="rule__k">弹层高度</div><div class="rule__v">打开时：高度跟着内容走，下面不留白。<br>内容超出：弹层内上下滑动。<br>点 More、Close 时高度不变（见下方「Applicable Game 的 More／Close」）。</div></div>
             <div class="rule__row"><div class="rule__k">由上到下</div><div class="rule__v">1. 抬头：券图和小标（同卡片）、券名、到期时间；不显示面额、比例、旋转／投注次数、Issued Date。<br>2. 按钮。<br>3. Item Details：栏位清单。<br>不放条款，规则看 Rules（2.5）。</div></div>
             <div class="rule__row"><div class="rule__k">券名</div><div class="rule__v">完整显示，可以换行，不省略。</div></div>
             <div class="rule__row"><div class="rule__k">按钮</div><div class="rule__v">同这张券在卡片上的按钮（2.3）。<br><span class="chip chip--new">新增</span>点了按钮，道具详情<b>先收起</b>，再照既有的行为走（2.3）；既有会弹窗的就显示弹窗。<br>6 种道具都一样。</div></div>
             <div class="rule__row"><div class="rule__k">到期时间</div><div class="rule__v">抬头：同卡片（2.3），Unused 倒计时，其他状态显示「Expiry Date: 日期」。<br>栏位清单的 Expiry Date：一律完整日期。</div></div>
           </div></div>
 
-          <div class="blk"><div class="blk__t">Applicable Game 的 More／close</div><div class="rule">
-            <div class="rule__row"><div class="rule__k">什么时候出现</div><div class="rule__v">Applicable Game 的内容<b>超过 3 行</b>才出现。<br>不超过 3 行：全部显示，没有「…」、More、close。<br>行数以会员手机上实际排出来的为准，不是看游戏款数、字数。</div></div>
+          <div class="blk"><div class="blk__t">Applicable Game 的 More／Close</div><div class="rule">
+            <div class="rule__row"><div class="rule__k">什么时候出现</div><div class="rule__v">Applicable Game 的内容<b>超过 3 行</b>才出现。<br>不超过 3 行：全部显示，没有「…」、More、Close。<br>行数以会员手机上实际排出来的为准，不是看游戏款数、字数。</div></div>
             <div class="rule__row"><div class="rule__k">收起（预设）</div><div class="rule__v">只显示前 3 行，第 3 行结尾显示「…」。<br>3 行的下面、靠右显示 <b>More</b>。<br>「…」和 More 一定同时出现。</div></div>
-            <div class="rule__row"><div class="rule__k">点 More</div><div class="rule__v">内容往下展开，显示全部，「…」消失。<br>More 变成 <b>close</b>，位置一样在内容的下面、靠右。</div></div>
-            <div class="rule__row"><div class="rule__k">点 close</div><div class="rule__v">收回前 3 行，close 变回 More。</div></div>
-            <div class="rule__row"><div class="rule__k">可以点的范围</div><div class="rule__v">只有 More、close 这两个字可以点；点游戏名称没有反应。</div></div>
-            <div class="rule__row"><div class="rule__k">弹层高度</div><div class="rule__v">点 More、close 时，弹层高度不变，只有里面的内容变长、变短。<br>展开后内容超出：弹层内上下滑动。</div></div>
+            <div class="rule__row"><div class="rule__k">点 More</div><div class="rule__v">内容往下展开，显示全部，「…」消失。<br>More 变成 <b>Close</b>，位置一样在内容的下面、靠右。</div></div>
+            <div class="rule__row"><div class="rule__k">点 Close</div><div class="rule__v">收回前 3 行，Close 变回 More。</div></div>
+            <div class="rule__row"><div class="rule__k">可以点的范围</div><div class="rule__v">只有 More、Close 这两个字可以点；点游戏名称没有反应。</div></div>
+            <div class="rule__row"><div class="rule__k">弹层高度</div><div class="rule__v">点 More、Close 时，弹层高度不变，只有里面的内容变长、变短。<br>展开后内容超出：弹层内上下滑动。</div></div>
             <div class="rule__row"><div class="rule__k">重新打开</div><div class="rule__v">每次打开道具详情，都是收起的，不记上次有没有展开。</div></div>
             <div class="rule__row"><div class="rule__k">适用范围</div><div class="rule__v">6 种道具都一样，只有 Applicable Game 这一栏有，其他栏位全部显示。<br>ONLIVE 的两段内容：两段合起来算行数。</div></div>
-            <div class="rule__row"><div class="rule__k">文字</div><div class="rule__v">More、close 的翻译见第 5 节。</div></div>
+            <div class="rule__row"><div class="rule__k">文字</div><div class="rule__v">More、Close 的翻译见第 5 节。<br>Close 用线上既有的 P516（翻译表的英文是小写 close），英文显示成首字母大写 <b>Close</b>，跟 More 一致；其他语言照翻译显示。</div></div>
           </div></div>
 
           <div class="blk"><div class="blk__t">每种道具都有的栏位</div><div class="tbl-scroll"><table class="t">
@@ -1157,7 +1157,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
 
           <div class="blk"><div class="blk__t">显示规则</div><div class="rule">
             <div class="rule__row"><div class="rule__k">栏位顺序</div><div class="rule__v">先放这种道具的专属栏位（照上表由上到下），再放 Status、Issue Date、Expiry Date、Source。</div></div>
-            <div class="rule__row"><div class="rule__k">内容太长</div><div class="rule__v">栏位的内容放不下就换行，完整显示，不省略。<br>只有 Applicable Game 例外：超过 3 行先收起，点 More 才显示全部（见上方「Applicable Game 的 More／close」）。</div></div>
+            <div class="rule__row"><div class="rule__k">内容太长</div><div class="rule__v">栏位的内容放不下就换行，完整显示，不省略。<br>只有 Applicable Game 例外：超过 3 行先收起，点 More 才显示全部（见上方「Applicable Game 的 More／Close」）。</div></div>
             <div class="rule__row"><div class="rule__k">没有资讯</div><div class="rule__v">没有资讯的栏位<b>整列不显示</b>，不留空白列。</div></div>
             <div class="rule__row"><div class="rule__k">金额、比例</div><div class="rule__v">金额带币别符号（₱1,000），比例带 %（50%），同卡片既有。</div></div>
             <div class="rule__row"><div class="rule__k">不显示</div><div class="rule__v">券的价值、剩余次数、剩余金额、用在哪一款游戏。</div></div>
@@ -1357,7 +1357,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
               <tr><td class="nw">A189</td><td>失效日期</td><td>Expiry Date</td><td>Valid Hanggang</td><td>Ngày hết hạn</td><td>Valid Hangtod</td></tr>
               <tr><td class="nw">A177</td><td>来源</td><td>Source</td><td>Pinagmulan</td><td>Nguồn</td><td>Gigikanan</td></tr>
             </tbody>
-          </table></div></div>
+          </table></div><p class="rule__note">P516 的英文在翻译表是小写 close；在道具详情显示成首字母大写 Close（2.4）。翻译表不改。</p></div>
 
           <div class="blk"><div class="blk__t">Rules 弹窗（2.5）</div><div class="tbl-scroll"><table class="t">
             <thead><tr><th class="nw">key</th><th>zh</th><th>en</th><th>ph</th><th>vi</th><th>ceb</th></tr></thead>
@@ -1680,7 +1680,7 @@ function openSheet(id){
     + '<h2 class="sheet__h">Item Details</h2><dl class="dl">'
     + rows.map(function(r){
         if(r[0]==='Applicable Game') return '<div class="dl__row"><dt class="dl__k">'+r[0]+'</dt><dd class="dl__v dl__v--fold" id="foldGame"><div class="dl__txt">'+r[1]+'</div>'
-          + '<button type="button" class="dl__less" onclick="foldGame(false)">close</button><button type="button" class="dl__more" onclick="foldGame(true)">More</button></dd></div>';
+          + '<button type="button" class="dl__less" onclick="foldGame(false)">Close</button><button type="button" class="dl__more" onclick="foldGame(true)">More</button></dd></div>';
         return '<div class="dl__row"><dt class="dl__k">'+r[0]+'</dt><dd class="dl__v">'+r[1]+'</dd></div>';
       }).join('') + '</dl>';
   document.getElementById('sheetMask').classList.add('is-open');
@@ -1688,7 +1688,7 @@ function openSheet(id){
   var g = document.getElementById('foldGame');
   if(g && g.firstChild.scrollHeight > parseFloat(getComputedStyle(g).lineHeight) * 3 + 2) g.classList.add('is-cut');
 }
-/* Applicable Game：点 More 展开全部，点 close 收回 3 行 */
+/* Applicable Game：点 More 展开全部，点 Close 收回 3 行 */
 function foldGame(open){
   var g = document.getElementById('foldGame'); if(!g) return;
   var sh = document.getElementById('sheet'); sh.style.height = sh.offsetHeight + 'px';   /* 展开、收起时弹层高度不变，超出就在弹层内滑动 */
