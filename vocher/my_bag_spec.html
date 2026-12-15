@@ -58,9 +58,6 @@ html:not(.spec-mode) body{ margin:0; padding:16px; background:#e9ecf1; font-fami
 .h5-types__b{ flex:none; padding:6px 14px; font-size:13px; color:var(--h5-text); background:#fff; border:1px solid #dfe3ec; border-radius:8px; white-space:nowrap; }
 .h5-types__b.is-on{ background:var(--h5-blue); border-color:var(--h5-blue); color:#fff; font-weight:600; }
 .h5-types__b{ display:inline-flex; align-items:center; gap:5px; }
-/* 类型前面的小图标：示意用色块，正式图标由设计提供 */
-.h5-types__ico{ flex:none; width:16px; height:16px; border-radius:50%; font-size:10px; line-height:16px; text-align:center; color:#fff; }
-.h5-types__ico--spin{ background:#2f8bff; } .h5-types__ico--bet{ background:#e5484d; } .h5-types__ico--dep{ background:#f09a1a; } .h5-types__ico--loss{ background:#7a4fd6; }
 
 /* === 列表 === */
 .h5-list{ flex:1; min-height:0; overflow-y:auto; padding:2px 12px 16px; }
@@ -78,24 +75,18 @@ html:not(.spec-mode) body{ margin:0; padding:16px; background:#e9ecf1; font-fami
 .card__line{ display:table; max-width:100%; margin-top:2px; padding:0 2px; font-size:11px; line-height:1.5; letter-spacing:-.2px; color:var(--h5-red); background:var(--h5-red-bg); }
 .card__side{ flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-width:84px; }
 .card__val{ font-size:18px; font-weight:700; color:var(--h5-red); line-height:1.1; }
+.card__x{ font-size:18px; font-weight:700; color:var(--h5-red); line-height:1.1; }
 .btn{ width:100%; padding:7px 0; font-size:13px; font-weight:600; color:#fff; background:var(--h5-blue); border:0; border-radius:6px; white-space:nowrap; }
 .btn--off{ background:var(--h5-off); cursor:default; }
 .btn--lg{ padding:11px 0; font-size:16px; border-radius:8px; }
 
 
-/* 券图：设计提供的 6 张图（img/bag_icon_*.png）；厂商名是券图下方的圆角色条 */
+/* 券图：设计提供的 6 张图（img/bag_icon_*.png）；券图下方的小标是圆角条，6 种道具同一个颜色 */
 .art{ position:relative; width:66px; }
 .art__pic{ display:flex; align-items:center; justify-content:center; width:66px; height:60px; }
 .art__pic img{ max-width:66px; max-height:60px; display:block; }
-.art__firm{ display:block; width:max-content; min-width:100%; position:relative; left:50%; transform:translateX(-50%); margin-top:3px; padding:1px 6px; border-radius:9px; font-size:12px; color:#fff; text-align:center; white-space:nowrap; }   /* 厂商名完整显示，不用「…」省略；比券图宽就往两边撑开、置中 */
-.art__x{ position:absolute; top:-4px; right:-4px; padding:0 5px; border-radius:4px; background:#7a4ff0; color:#fff; font-size:12px; font-weight:600; }
-.art--spin .art__firm{ background:#f47f1f; }
-.art--bet .art__firm{ background:#b23df0; }
-.art--feat .art__firm{ background:#2f9df0; }
+.art__firm{ display:block; width:max-content; min-width:100%; position:relative; left:50%; transform:translateX(-50%); margin-top:3px; padding:1px 6px; border-radius:9px; font-size:12px; color:#5b6682; background:#e4e8f1; text-align:center; white-space:nowrap; }   /* 厂商名完整显示，不用「…」省略；比券图宽就往两边撑开、置中 */
 /* 优惠券类没有厂商，小标是固定文字：体育投注券 SPORTS、存款券和输返券 COUPON */
-.art--sport .art__firm{ background:#f59a1b; font-weight:600; }
-.art--dep .art__firm{ background:#f0605d; font-weight:600; }
-.art--loss .art__firm{ background:#2f9df0; font-weight:600; }
 
 /* === 道具详情：底部弹层（新增） === */
 .mask{ position:absolute; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-end; z-index:5; }
@@ -778,7 +769,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
         <article class="panel" id="p-map">
           <div class="panel__head"><span class="panel__num">1</span><h2 class="panel__title">总览</h2></div>
           <div class="intro intro--list">
-            <div class="intro__row"><b>前台</b><span>状态页签下面新增一排类型，可以筛选。<br>卡片维持线上的样子，加「View details」。<br>点卡片从底部弹出道具详情。<br>未使用的券，到期时间改成倒计时。<br>Rules 弹窗的内容全部换成新文案，多一个页签「T&amp;C」。<br>前台文字全部做多语系：简中、英文、菲律宾、越南、宿雾（翻译见第 5 节）。</span></div>
+            <div class="intro__row"><b>前台</b><span>状态页签下面新增一排类型，可以筛选。<br>卡片以线上的样子为底，加「View details」，次数移到右侧、小标统一颜色（2.3）。<br>点卡片从底部弹出道具详情。<br>未使用的券，到期时间改成倒计时。<br>Rules 弹窗的内容全部换成新文案，多一个页签「T&amp;C」。<br>前台文字全部做多语系：简中、英文、菲律宾、越南、宿雾（翻译见第 5 节）。</span></div>
             <div class="intro__row"><b>后台</b><span>新增「优惠券类型管理」，可以改类型的名称和排序。<br>优惠券类别「存送比例券」改名「存款券」。</span></div>
             <div class="intro__row"><b>不含</b><span>中奖加奖券（Winning Bonus Coupon）不在本次范围。<br>这是体育专用的券，新版 App 已停用。</span></div>
             <div class="intro__row"><b>不改</b><span>发券、用券、过期、流水，全部照既有。<br>前台显示的内容都来自后台既有的配置和记录，后台不为详情新增栏位。</span></div>
@@ -794,7 +785,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <tbody>
               <tr><td class="nw">前台 · 页面名称</td><td><span class="chip chip--mod">修改</span>My voucher 改成 My Bag，共 6 处</td><td class="nw">2.1</td></tr>
               <tr><td class="nw">前台 · 类型</td><td><span class="chip chip--new">新增</span>状态页签下面一排类型，可以筛选</td><td class="nw">2.2</td></tr>
-              <tr><td class="nw">前台 · 道具卡片</td><td><span class="chip chip--new">新增</span>「View details」、存款券／输返券的券图和券图下方的小标<br><span class="chip chip--mod">修改</span>Unused 的到期时间改倒计时（其他状态照既有）、四种道具的按钮改成 Play Now、拿掉 Issued Date、拿掉右侧类别小字、拿掉券名下方的说明、拿掉券名旁的 ⓘ、厂商名拿掉单钱包的「_S」</td><td class="nw">2.3</td></tr>
+              <tr><td class="nw">前台 · 道具卡片</td><td><span class="chip chip--new">新增</span>「View details」、存款券／输返券的券图和券图下方的小标<br><span class="chip chip--mod">修改</span>Unused 的到期时间改倒计时（其他状态照既有）、四种道具的按钮改成 Play Now、拿掉 Issued Date、拿掉右侧类别小字、拿掉券名下方的说明、拿掉券名旁的 ⓘ、厂商名拿掉单钱包的「_S」、旋转／投注次数（X10）移到卡片右侧、券图下方的小标统一颜色和字体</td><td class="nw">2.3</td></tr>
               <tr><td class="nw">前台 · 道具详情</td><td><span class="chip chip--new">新增</span>底部弹层，6 种道具各自的栏位</td><td class="nw">2.4</td></tr>
               <tr><td class="nw">前台 · Rules 弹窗</td><td><span class="chip chip--mod">修改</span>三个既有页签的内容全部换成新文案<br><span class="chip chip--new">新增</span>页签「T&amp;C」（通则），排第一个；Coupon 改到最后</td><td class="nw">2.5</td></tr>
               <tr><td class="nw">前台 · 翻译</td><td><span class="chip chip--new">新增</span>前台文字的 5 种语言翻译</td><td class="nw">5</td></tr>
@@ -852,7 +843,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
 
           <div class="blk"><div class="blk__t">类型</div><div class="rule">
             <div class="rule__row"><div class="rule__k">有哪些</div><div class="rule__v"><span class="chip chip--new">新增</span>All、Free Spins、Free Bets、Deposit、Loss Rebate，共 5 个。<br>All 以外的 4 个是预设名称，可以在后台改，各语言的名称也在后台填（3.1）。</div></div>
-            <div class="rule__row"><div class="rule__k">图标</div><div class="rule__v">图标由设计提供，固定，不能在后台改。</div></div>
+            <div class="rule__row"><div class="rule__k">样子</div><div class="rule__v">只有文字，不放图标。</div></div>
             <div class="rule__row"><div class="rule__k">顺序</div><div class="rule__v">All 固定第一个。<br>其余 4 个照后台「优惠券类型管理」的排序（3.1）。</div></div>
             <div class="rule__row"><div class="rule__k">一排放不下</div><div class="rule__v">可以左右滑动，不换行。</div></div>
             <div class="rule__row"><div class="rule__k">没券的类型</div><div class="rule__v">照样显示，点了是空状态。</div></div>
@@ -887,11 +878,13 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
 
           <div class="blk"><div class="blk__t">卡片上的内容</div><div class="rule">
             <div class="rule__row"><div class="rule__k">每种道具逐项</div><div class="rule__v">下面是 6 种道具共用的规则，没有另外写的，四个状态页签的卡片都一样。<br>每种道具逐项的显示和对应后台，见 2.4。</div></div>
-            <div class="rule__row"><div class="rule__k">既有内容</div><div class="rule__v"><span class="chip chip--same">既有</span>厂商名、次数角标、券名、右侧的面额或比例。</div></div>
+            <div class="rule__row"><div class="rule__k">既有内容</div><div class="rule__v"><span class="chip chip--same">既有</span>厂商名、券名、右侧的面额或比例。</div></div>
+            <div class="rule__row"><div class="rule__k">旋转／投注次数</div><div class="rule__v"><span class="chip chip--mod">修改</span>免费旋转、道具卡的旋转次数，免费投注的投注次数（例如 X10）：从券图右上角移到卡片右侧、按钮上方，红字，和面额、比例同一个位置、同一个样子。<br>券图上不再有次数；道具详情抬头的券图也没有，次数看详情里的栏位（2.4）。</div></div>
             <div class="rule__row"><div class="rule__k">券名下方的说明</div><div class="rule__v"><span class="chip chip--mod">修改</span>全部拿掉。<br>存款券、输返券、免费投注、免费旋转：例如「Single reward limit ₱1,000,2x turnover requirement」「*31x bonus wagering, 1-day limit」。<br>拿掉后改在道具详情看（2.4 的 Maximum Bonus／Maximum Rebate、Turnover Requirement）。<br>体育投注券：「For Sports Betting」也拿掉，改在道具详情的 Applicable Game 看（2.4）。</div></div>
             <div class="rule__row"><div class="rule__k">Issued Date</div><div class="rule__v"><span class="chip chip--mod">修改</span>拿掉「Issued Date: 日期」那一行，发券时间改在道具详情看（2.4）。</div></div>
             <div class="rule__row"><div class="rule__k">券图</div><div class="rule__v"><span class="chip chip--same">既有</span>免费旋转、道具卡、免费投注、体育投注券：照既有，不换图。<br><span class="chip chip--new">新增</span>存款券、输返券：线上没有券图，这次加上，位置同其他券。<br>每种道具固定一张，见「6 种道具的券图」；卡片和道具详情的抬头用同一张。</div></div>
-            <div class="rule__row"><div class="rule__k">券图下方的小标</div><div class="rule__v"><span class="chip chip--same">既有</span>免费旋转、道具卡、免费投注：厂商名。<br><span class="chip chip--mod">修改</span>厂商名不显示单钱包的「_S」，例如后台「Vertex Play_S」，前台显示「Vertex Play」。<br>显示方式不变，只拿掉「_S」；道具详情的 Provider 相同（2.4）。<br><span class="chip chip--same">既有</span>体育投注券：固定文字「SPORTS」。<br><span class="chip chip--new">新增</span>存款券、输返券：固定文字「COUPON」。<br>这两种券<b>每一张都一样</b>，前台写死，不取后台、不能在后台改。<br>「SPORTS」「COUPON」跟着语言翻译（第 5 节）。</div></div>
+            <div class="rule__row"><div class="rule__k">券图下方的小标</div><div class="rule__v"><span class="chip chip--same">既有</span>免费旋转、道具卡、免费投注：厂商名。<br><span class="chip chip--mod">修改</span>厂商名不显示单钱包的「_S」，例如后台「Vertex Play_S」，前台显示「Vertex Play」。<br>道具详情的 Provider 相同（2.4）。<br><span class="chip chip--same">既有</span>体育投注券：固定文字「SPORTS」。<br><span class="chip chip--new">新增</span>存款券、输返券：固定文字「COUPON」。<br>这两种券<b>每一张都一样</b>，前台写死，不取后台、不能在后台改。<br>「SPORTS」「COUPON」跟着语言翻译（第 5 节）。</div></div>
+            <div class="rule__row"><div class="rule__k">小标的样子</div><div class="rule__v"><span class="chip chip--mod">修改</span>6 种道具的小标统一用同一个颜色：淡灰蓝底、深灰蓝字（色值以设计稿为准）。<br>不再一种道具一个颜色；6 种的字体大小、粗细也都一样（SPORTS、COUPON 不加粗）。<br>位置、形状、文字照既有。<br>卡片和道具详情的抬头相同。</div></div>
             <div class="rule__row"><div class="rule__k">View details</div><div class="rule__v"><span class="chip chip--new">新增</span>到期时间下方加「View details ›」，自己一行。<br>点它或点卡片其他地方，都打开道具详情（2.4）。</div></div>
             <div class="rule__row"><div class="rule__k">券名旁的 ⓘ</div><div class="rule__v"><span class="chip chip--mod">修改</span>拿掉（线上只有 ONLIVE 的免费投注券有）。<br>内容改放道具详情的 Applicable Game（2.4 免费投注）。</div></div>
             <div class="rule__row"><div class="rule__k">右侧类别小字</div><div class="rule__v"><span class="chip chip--mod">修改</span>拿掉面额或比例下面那一行小字（SportsVoucher、Deposit coupons、Rebate Coupon）。</div></div>
@@ -945,7 +938,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <div class="rule__row"><div class="rule__k">打开</div><div class="rule__v"><span class="chip chip--new">新增</span>点卡片或「View details ›」，从底部往上弹出。</div></div>
             <div class="rule__row"><div class="rule__k">关闭</div><div class="rule__v">点右上「×」或弹层外的灰色区域。<br>关闭后回到原本的列表位置。</div></div>
             <div class="rule__row"><div class="rule__k">内容太长</div><div class="rule__v">弹层内上下滑动。</div></div>
-            <div class="rule__row"><div class="rule__k">由上到下</div><div class="rule__v">1. 抬头：券图（同卡片）、券名、到期时间；不显示面额或比例、Issued Date。<br>2. 按钮。<br>3. Item Details：栏位清单。<br>不放条款，规则看 Rules（2.5）。</div></div>
+            <div class="rule__row"><div class="rule__k">由上到下</div><div class="rule__v">1. 抬头：券图和小标（同卡片）、券名、到期时间；不显示面额、比例、旋转／投注次数、Issued Date。<br>2. 按钮。<br>3. Item Details：栏位清单。<br>不放条款，规则看 Rules（2.5）。</div></div>
             <div class="rule__row"><div class="rule__k">券名</div><div class="rule__v">完整显示，可以换行，不省略。</div></div>
             <div class="rule__row"><div class="rule__k">按钮</div><div class="rule__v">同这张券在卡片上的按钮（2.3）。<br><span class="chip chip--new">新增</span>点了按钮，道具详情<b>先收起</b>，再照既有的行为走（2.3）；既有会弹窗的就显示弹窗。<br>6 种道具都一样。</div></div>
             <div class="rule__row"><div class="rule__k">到期时间</div><div class="rule__v">抬头：同卡片（2.3），Unused 倒计时，其他状态显示「Expiry Date: 日期」。<br>栏位清单的 Expiry Date：一律完整日期。</div></div>
@@ -971,8 +964,8 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <thead><tr><th>卡片上的东西</th><th>怎么显示</th><th>对应后台哪里</th><th>后台必填吗</th></tr></thead>
             <tbody>
               <tr><td class="nw">券图</td><td><span class="chip chip--same">既有</span>照既有</td><td>不取后台，前台固定：免费类型是免费旋转就用这张图</td><td>—</td></tr>
-              <tr><td class="nw">厂商名</td><td><span class="chip chip--same">既有</span>券图下方一条，例如 ACEWIN<br><span class="chip chip--mod">修改</span>不显示单钱包的「_S」（2.3）</td><td>免费项目配置 ›「厂商选择」</td><td>必填</td></tr>
-              <tr><td class="nw">次数角标</td><td><span class="chip chip--same">既有</span>券图右上角「X」加次数，例如 X10；用过也不变。</td><td>免费项目配置 ›「免费旋转/投注次数」</td><td>必填</td></tr>
+              <tr><td class="nw">厂商名</td><td><span class="chip chip--same">既有</span>券图下方一条，例如 ACEWIN<br><span class="chip chip--mod">修改</span>不显示单钱包的「_S」；颜色、字体改成 6 种道具统一（2.3）</td><td>免费项目配置 ›「厂商选择」</td><td>必填</td></tr>
+              <tr><td class="nw">旋转次数</td><td><span class="chip chip--mod">修改</span>从券图右上角移到卡片右侧、按钮上方，红字；「X」加旋转次数，例如 X10；用过也不变。</td><td>免费项目配置 ›「免费旋转/投注次数」</td><td>必填</td></tr>
               <tr><td class="nw">券名</td><td><span class="chip chip--same">既有</span>一行，放不下用「…」省略</td><td>免费项目配置 ›「免费名称」</td><td>必填</td></tr>
               <tr><td class="nw">到期时间</td><td><span class="chip chip--mod">修改</span>Unused：倒计时。<br>其他状态：「Expiry Date: 日期」。</td><td>免费项目记录 ›「获得时间」<br>＋ 免费项目配置 ›「免费旋转券/投注有效期」（天）</td><td>必填</td></tr>
               <tr><td class="nw">流水说明</td><td><span class="chip chip--mod">修改</span>拿掉，改在详情的 Turnover Requirement 看。<br>线上只有 ACEWIN 的 SpinBonus 券有这一行。</td><td>—</td><td>—</td></tr>
@@ -1001,8 +994,8 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <thead><tr><th>卡片上的东西</th><th>怎么显示</th><th>对应后台哪里</th><th>后台必填吗</th></tr></thead>
             <tbody>
               <tr><td class="nw">券图</td><td><span class="chip chip--same">既有</span>照既有</td><td>不取后台，前台固定：免费类型是道具卡就用这张图</td><td>—</td></tr>
-              <tr><td class="nw">厂商名</td><td><span class="chip chip--same">既有</span>券图下方一条<br><span class="chip chip--mod">修改</span>不显示单钱包的「_S」（2.3）</td><td>免费项目配置 ›「厂商选择」</td><td>必填</td></tr>
-              <tr><td class="nw">次数角标</td><td><span class="chip chip--same">既有</span>券图右上角「X」加次数，例如 X10；用过也不变。</td><td>免费项目配置 ›「免费旋转/投注次数」</td><td>必填</td></tr>
+              <tr><td class="nw">厂商名</td><td><span class="chip chip--same">既有</span>券图下方一条<br><span class="chip chip--mod">修改</span>不显示单钱包的「_S」；颜色、字体改成 6 种道具统一（2.3）</td><td>免费项目配置 ›「厂商选择」</td><td>必填</td></tr>
+              <tr><td class="nw">旋转次数</td><td><span class="chip chip--mod">修改</span>从券图右上角移到卡片右侧、按钮上方，红字；「X」加旋转次数，例如 X10；用过也不变。</td><td>免费项目配置 ›「免费旋转/投注次数」</td><td>必填</td></tr>
               <tr><td class="nw">券名</td><td><span class="chip chip--same">既有</span>一行，放不下用「…」省略</td><td>免费项目配置 ›「免费名称」</td><td>必填</td></tr>
               <tr><td class="nw">到期时间</td><td><span class="chip chip--mod">修改</span>Unused：倒计时。<br>其他状态：「Expiry Date: 日期」。</td><td>免费项目记录 ›「获得时间」<br>＋ 免费项目配置 ›「免费旋转券/投注有效期」（天）</td><td>必填</td></tr>
               <tr><td class="nw">按钮</td><td><span class="chip chip--mod">修改</span>Unused：Play Now（原 Use Now）。<br><span class="chip chip--same">既有</span>点了之后、其他状态的样子，见 2.3。</td><td>免费项目配置 ›「卡类型」下方勾选的游戏</td><td>必填</td></tr>
@@ -1030,8 +1023,8 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <thead><tr><th>卡片上的东西</th><th>怎么显示</th><th>对应后台哪里</th><th>后台必填吗</th></tr></thead>
             <tbody>
               <tr><td class="nw">券图</td><td><span class="chip chip--same">既有</span>照既有</td><td>不取后台，前台固定：免费类型是免费投注就用这张图</td><td>—</td></tr>
-              <tr><td class="nw">厂商名</td><td><span class="chip chip--same">既有</span>券图下方一条<br><span class="chip chip--mod">修改</span>不显示单钱包的「_S」（2.3）</td><td>免费项目配置 ›「厂商选择」</td><td>必填</td></tr>
-              <tr><td class="nw">次数角标</td><td><span class="chip chip--same">既有</span>券图右上角「X」加次数，例如 X10；用过也不变。</td><td>免费项目配置 ›「免费旋转/投注次数」</td><td>必填</td></tr>
+              <tr><td class="nw">厂商名</td><td><span class="chip chip--same">既有</span>券图下方一条<br><span class="chip chip--mod">修改</span>不显示单钱包的「_S」；颜色、字体改成 6 种道具统一（2.3）</td><td>免费项目配置 ›「厂商选择」</td><td>必填</td></tr>
+              <tr><td class="nw">投注次数</td><td><span class="chip chip--mod">修改</span>从券图右上角移到卡片右侧、按钮上方，红字；「X」加投注次数，例如 X10；用过也不变。</td><td>免费项目配置 ›「免费旋转/投注次数」</td><td>必填</td></tr>
               <tr><td class="nw">券名</td><td><span class="chip chip--same">既有</span>一行，放不下用「…」省略</td><td>免费项目配置 ›「免费名称」</td><td>必填</td></tr>
               <tr><td class="nw">券名旁的 ⓘ</td><td><span class="chip chip--mod">修改</span>拿掉。<br>线上只有 ONLIVE 的券有，内容改放详情的 Applicable Game。</td><td>免费项目配置 ›「代币类型」和它下方的红字</td><td>—</td></tr>
               <tr><td class="nw">流水说明</td><td><span class="chip chip--mod">修改</span>拿掉，改在详情的 Turnover Requirement 看。<br>线上只有 ONLIVE 的券、两栏都有填才有这一行。</td><td>—</td><td>—</td></tr>
@@ -1068,7 +1061,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
               <tr><td class="nw">右侧类别小字</td><td><span class="chip chip--mod">修改</span>拿掉（原「SportsVoucher」）。</td><td>—</td><td>—</td></tr>
               <tr><td class="nw">按钮</td><td><span class="chip chip--mod">修改</span>Unused：Play Now（原 Use Now）。<br><span class="chip chip--same">既有</span>点了之后、其他状态的样子，见 2.3。</td><td>—</td><td>—</td></tr>
               <tr><td class="nw">Issued Date</td><td><span class="chip chip--mod">修改</span>拿掉，改在详情的 Issue Date 看。</td><td>—</td><td>—</td></tr>
-              <tr><td class="nw">券图下方的小标</td><td><span class="chip chip--same">既有</span>固定文字「SPORTS」。</td><td>不取后台，前台固定</td><td>—</td></tr>
+              <tr><td class="nw">券图下方的小标</td><td><span class="chip chip--same">既有</span>固定文字「SPORTS」。<br><span class="chip chip--mod">修改</span>颜色、字体改成 6 种道具统一（2.3）</td><td>不取后台，前台固定</td><td>—</td></tr>
               <tr><td class="nw">View details</td><td><span class="chip chip--new">新增</span>到期时间下方，点了开详情</td><td>不取后台，前台固定</td><td>—</td></tr>
             </tbody>
           </table></div></div>
@@ -1098,7 +1091,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
               <tr><td class="nw">右侧类别小字</td><td><span class="chip chip--mod">修改</span>拿掉（原「Deposit coupons」）。</td><td>—</td><td>—</td></tr>
               <tr><td class="nw">按钮</td><td><span class="chip chip--same">既有</span>Unused：Use Now；点了之后、其他状态的样子，见 2.3。</td><td>—</td><td>—</td></tr>
               <tr><td class="nw">Issued Date</td><td><span class="chip chip--mod">修改</span>拿掉，改在详情的 Issue Date 看。</td><td>—</td><td>—</td></tr>
-              <tr><td class="nw">券图下方的小标</td><td><span class="chip chip--new">新增</span>固定文字「COUPON」。</td><td>不取后台，前台固定</td><td>—</td></tr>
+              <tr><td class="nw">券图下方的小标</td><td><span class="chip chip--new">新增</span>固定文字「COUPON」，颜色、字体和其他道具的小标相同（2.3）。</td><td>不取后台，前台固定</td><td>—</td></tr>
               <tr><td class="nw">View details</td><td><span class="chip chip--new">新增</span>到期时间下方，点了开详情</td><td>不取后台，前台固定</td><td>—</td></tr>
             </tbody>
           </table></div></div>
@@ -1127,7 +1120,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
               <tr><td class="nw">右侧类别小字</td><td><span class="chip chip--mod">修改</span>拿掉（原「Rebate Coupon」）。</td><td>—</td><td>—</td></tr>
               <tr><td class="nw">按钮</td><td><span class="chip chip--same">既有</span>Unused：Use Now；点了之后、其他状态的样子，见 2.3。</td><td>—</td><td>—</td></tr>
               <tr><td class="nw">Issued Date</td><td><span class="chip chip--mod">修改</span>拿掉，改在详情的 Issue Date 看。</td><td>—</td><td>—</td></tr>
-              <tr><td class="nw">券图下方的小标</td><td><span class="chip chip--new">新增</span>固定文字「COUPON」。</td><td>不取后台，前台固定</td><td>—</td></tr>
+              <tr><td class="nw">券图下方的小标</td><td><span class="chip chip--new">新增</span>固定文字「COUPON」，颜色、字体和其他道具的小标相同（2.3）。</td><td>不取后台，前台固定</td><td>—</td></tr>
               <tr><td class="nw">View details</td><td><span class="chip chip--new">新增</span>到期时间下方，点了开详情</td><td>不取后台，前台固定</td><td>—</td></tr>
             </tbody>
           </table></div></div>
@@ -1262,7 +1255,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <div class="rule__row"><div class="rule__k">用券流程</div><div class="rule__v">点 Unused 的按钮之后去哪里，全部照线上既有：<br>免费旋转、道具卡、免费投注：进游戏；适用游戏不只一款时，先弹出「Please select a game」选游戏。<br>体育投注券：去体育首页。<br>存款券：打开存款页，自动带上这张券。<br>输返券：去注单记录页。<br>这次只改按钮文字（2.3）。</div></div>
             <div class="rule__row"><div class="rule__k">Rules 弹窗</div><div class="rule__v">弹窗的样子、打开和关闭的方式、三个既有页签的名称照既有。<br>内容和页签数量这次有改（2.5）。</div></div>
             <div class="rule__row"><div class="rule__k">My Bag 以外显示券的地方</div><div class="rule__v">注单记录页的选券弹窗（Promotions）、存款页的选券：样子和文字都不动。<br>这次新增的券图、拿掉的小字和说明，只改 My Bag 这一页。</div></div>
-            <div class="rule__row"><div class="rule__k">卡片既有内容</div><div class="rule__v">次数角标、券名、右侧的面额或比例。<br>厂商名只拿掉单钱包的「_S」，其余照既有（2.3）。</div></div>
+            <div class="rule__row"><div class="rule__k">卡片既有内容</div><div class="rule__v">券名、右侧的面额或比例。<br>券图下方的小标只拿掉单钱包的「_S」、统一颜色和字体，其余照既有（2.3）。</div></div>
             <div class="rule__row"><div class="rule__k">未登录</div><div class="rule__v">进这一页的处理。</div></div>
           </div></div>
 
@@ -1286,7 +1279,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           <div class="blk"><div class="blk__t">不用翻译</div><div class="rule">
             <div class="rule__row"><div class="rule__k">照后台原样显示</div><div class="rule__v">券名、厂商名（券图下方小标、Provider）、游戏名称、Source 的活动名称。</div></div>
             <div class="rule__row"><div class="rule__k">道具详情的内容</div><div class="rule__v">道具详情只翻栏位名称；每一栏的<b>内容不翻译</b>，所有语言显示同一份（2.4）。</div></div>
-            <div class="rule__row"><div class="rule__k">数字</div><div class="rule__v">次数角标（X10）、金额（₱1,000）、比例（50%）、日期时间。</div></div>
+            <div class="rule__row"><div class="rule__k">数字</div><div class="rule__v">旋转／投注次数（X10）、金额（₱1,000）、比例（50%）、日期时间。</div></div>
           </div></div>
           <div class="blk"><div class="blk__t">页面与状态页签（2.1）</div><div class="tbl-scroll"><table class="t">
             <thead><tr><th class="nw">key</th><th>zh</th><th>en</th><th>ph</th><th>vi</th><th>ceb</th></tr></thead>
@@ -1379,7 +1372,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
           <div class="tbl-scroll"><table class="t">
             <thead><tr><th class="nw">项目</th><th>现在怎么写</th><th class="nw">等谁</th></tr></thead>
             <tbody>
-              <tr><td class="nw">设计稿</td><td>类型（含 4 个小图标）、详情弹层的样式，照企划书示意图画。<br>正式样式以设计稿为准。</td><td class="nw">设计</td></tr>
+              <tr><td class="nw">设计稿</td><td>类型、详情弹层的样式、存款券和输返券的券图、小标统一后的颜色，照企划书示意图画。<br>正式样式以设计稿为准。</td><td class="nw">设计</td></tr>
               <tr><td class="nw">PC 版</td><td>还没画。H5 定案后补。</td><td class="nw">PM</td></tr>
             </tbody>
           </table></div>
@@ -1562,10 +1555,10 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
 
 /* --- 类型：key＝程序用的代号，name＝前台上方类型的名称（后台可改），sort＝后台排序（数字越大越前面） --- */
 var TYPES = [
-  { key:'spin', name:'Free Spins', has:'免费旋转、道具卡',     sort:4, ico:'★' },
-  { key:'bet',  name:'Free Bets', has:'免费投注、体育投注券', sort:3, ico:'♦' },
-  { key:'dep',  name:'Deposit', has:'存款券',               sort:2, ico:'₱' },
-  { key:'loss', name:'Loss Rebate', has:'输返券',               sort:1, ico:'$' }
+  { key:'spin', name:'Free Spins', has:'免费旋转、道具卡',     sort:4 },
+  { key:'bet',  name:'Free Bets', has:'免费投注、体育投注券', sort:3 },
+  { key:'dep',  name:'Deposit', has:'存款券',               sort:2 },
+  { key:'loss', name:'Loss Rebate', has:'输返券',               sort:1 }
 ];
 function typeOf(k){ return TYPES.filter(function(t){ return t.key===k; })[0]; }
 function sortedTypes(){ return TYPES.slice().sort(function(a,b){ return b.sort-a.sort; }); }   /* 数字一样时照原本顺序 */
@@ -1614,7 +1607,7 @@ function itemOf(id){ return ITEMS.filter(function(i){ return i.id===id; })[0]; }
 function artHtml(i){
   if(!i.art) return '';
   return '<div class="card__img"><div class="art art--'+i.art+'"><div class="art__pic"><img src="img/bag_icon_'+i.art+'.png" alt=""></div>'
-    + (i.firm ? '<span class="art__firm">'+i.firm+'</span>' : '') + (i.x ? '<span class="art__x">'+i.x+'</span>' : '') + '</div></div>';
+    + (i.firm ? '<span class="art__firm">'+i.firm+'</span>' : '') + '</div></div>';
 }
 /* 按钮：未使用＝各道具自己的文字；其他状态＝灰色的状态名（照既有） */
 function btnHtml(i, big){
@@ -1632,7 +1625,7 @@ function cardHtml(i){
     + expLine(i)
     + '<button type="button" class="card__link">View details ›</button>'
     + '</div>'
-    + '<div class="card__side">' + (i.val ? '<span class="card__val">'+i.val+'</span>' : '')
+    + '<div class="card__side">' + (i.val ? '<span class="card__val">'+i.val+'</span>' : '') + (i.x ? '<span class="card__x">'+i.x+'</span>' : '')
     + btnHtml(i) + '</div></article>';
 }
 
@@ -1643,7 +1636,7 @@ function renderH5(){
     return '<button type="button" class="h5-tabs__b'+(s.key===curStatus?' is-on':'')+'" onclick="setStatus(\''+s.key+'\')">'+s.name+'('+n+')</button>';
   }).join('');
   document.getElementById('h5Types').innerHTML = [{ key:'all', name:'All' }].concat(sortedTypes()).map(function(t){
-    return '<button type="button" class="h5-types__b'+(t.key===curType?' is-on':'')+'" onclick="setType(\''+t.key+'\')">'+(t.ico ? '<span class="h5-types__ico h5-types__ico--'+t.key+'">'+t.ico+'</span>' : '')+t.name+'</button>';
+    return '<button type="button" class="h5-types__b'+(t.key===curType?' is-on':'')+'" onclick="setType(\''+t.key+'\')">'+t.name+'</button>';
   }).join('');
   var list = ITEMS.filter(function(i){ return i.st===curStatus && (curType==='all' || i.type===curType); });
   document.getElementById('h5List').innerHTML = list.length ? list.map(cardHtml).join('')
