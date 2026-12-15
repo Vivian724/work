@@ -491,7 +491,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr><td>4.2.1<br>存款页 banner</td><td><b class="chg chg--mod">调整</b></td><td>固定文案改成<b>动态文案</b>（今天第几笔、百分比、上限），固定两行。<br>今天次数用完、今天不发奖 → 隐藏。</td><td class="nw"><b class="chg chg--new">P0</b><br>12/14 上生产</td></tr>
                 <tr><td>4.2.3<br>存款页的券</td><td><b class="chg chg--mod">调整</b></td><td>出现条件多一条：玩家符合参与条件。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr><td>4.3.3<br>奖励列表卡片</td><td><b class="chg chg--mod">调整</b></td><td>出现条件多两条：玩家符合参与条件、今天有配置奖励。<br>不发奖日 → 不显示。</td><td class="nw">P1<br>12/17 版本</td></tr>
-                <tr><td>4.3.5<br>详情页清单</td><td><b class="chg chg--new">新增</b></td><td>最右边多一栏 <code>Status</code>：绿色勾＋金额／<code>Failed</code>／<code>Pending</code>／<code>Next</code>／<code>Locked</code>。<br>当前这一笔改成黄色高亮＋皇冠，并<b>排到第一列</b>；已用掉的排到下面。</td><td class="nw">P1<br>12/17 版本</td></tr>
+                <tr><td>4.3.5<br>详情页清单</td><td><b class="chg chg--new">新增</b></td><td>最右边多一栏 <code>Status</code>：绿色勾＋金额／<code>Failed</code>／<code>Pending</code>／<code>Next</code>／<code>Locked</code>。<br>当前这一笔改成黄色高亮＋皇冠，并<b>排到第一列</b>；已用掉的排到下面。<br>今天全部用完：每一列都变灰（没有黄色、皇冠），上方两格照常显示（<b class="chg chg--mod">12/15 调整</b>，照设计稿 OKF-2947）。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr><td>4.3.6<br>重置倒计时</td><td><b class="chg chg--new">新增</b></td><td>卡片最上方（两格的上面）多一行倒计时（样式以设计稿为准）。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 <tr><td>4.4<br>翻译</td><td><b class="chg chg--new">新增</b></td><td>新文案 5 条（详情页清单的 <code>Status</code> 栏）。</td><td class="nw">P1<br>12/17 版本</td></tr>
                 </tbody>
@@ -1003,7 +1003,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr><td class="nw">今天还没存</td><td>第 1 笔 <code>Next</code>，其他 <code>Locked</code>。</td></tr>
                 <tr><td class="nw">勾券送出一笔</td><td>这一笔变 <code>Pending</code>，移到最下面；下一笔变 <code>Next</code>，排到第一列。<br>马上更新（跟券面同步），不用重新整理。</td></tr>
                 <tr><td class="nw">这一笔充值有结果</td><td>入账成功 → <code>Pending</code> 换成绿色勾＋<code>₱X</code>。<br>没领到奖 → <code>Pending</code> 换成 <code>Failed</code>。</td></tr>
-                <tr><td class="nw">今天全部用完</td><td>没有 <code>Next</code>，照第 1 笔到最后一笔排；最后一列变黄＋皇冠、出现完成提示（照第一期）。</td></tr>
+                <tr><td class="nw">今天全部用完</td><td><b class="chg chg--mod">12/15 调整</b>（照设计稿 OKF-2947）<br>· 没有 <code>Next</code>，照第 1 笔到最后一笔排。<br>· <b>每一列都变灰</b>，没有黄色高亮、没有皇冠；<code>Status</code> 照常（绿色勾＋<code>₱X</code>／<code>Failed</code>）。<br>· 上方两格<b>照常显示</b>，数值见 4.3.1。<br>· 清单下面出现完成提示 <code>Congrats on completing today's tasks!</code>。<br>· 重置倒计时、<code>Deposit</code> 按钮照常显示。</td></tr>
                 <tr><td class="nw">过了 00:00（GMT+8）</td><td>换成新一天的后台配置，回到「今天还没存」。</td></tr>
               </tbody>
             </table>
@@ -1036,10 +1036,10 @@ table.t th, table.t td { overflow-wrap: anywhere; }
             <table class="t">
               <thead><tr><th class="nw">小节</th><th>既有规则</th></tr></thead>
               <tbody>
-                <tr><td class="nw">4.3.1<br>上方两格</td><td><code>Bonus %</code>、<code>Max Bonus</code> 都是<b>当前这一笔</b>的数值，跟着笔数换；今天全部用完 → 隐藏。</td></tr>
-                <tr><td class="nw">4.3.2<br>未登入时</td><td><b>沿用既有</b>（见 v1 规格书 4.3.2）。<br><code>Bonus %</code> 前面的 <code>Up To</code> <b>只有未登入才有</b>。</td></tr>
+                <tr><td class="nw">4.3.1<br>上方两格</td><td><code>Bonus %</code>、<code>Max Bonus</code> 都是<b>当前这一笔</b>的数值，跟着笔数换。<br>今天全部用完 → <b>照常显示</b>，改成<b>最高配置</b>的数值，<code>Bonus %</code> 前面加 <code>Up To</code>（同未登入），例 <code>Up To 20%</code>；金额格式照既有（<b class="chg chg--mod">12/15 调整</b>）。</td></tr>
+                <tr><td class="nw">4.3.2<br>未登入时</td><td><b>沿用既有</b>（见 v1 规格书 4.3.2）。<br><code>Bonus %</code> 前面的 <code>Up To</code> 只有<b>未登入</b>、<b>今天全部用完</b>这两种情况才有（<b class="chg chg--mod">12/15 调整</b>）。</td></tr>
                 <tr><td class="nw">4.3.1<br>今日逐笔清单</td><td>只列玩家<b>自己生效等级</b>今天能领的每一笔，一笔一列。</td></tr>
-                <tr><td class="nw">4.3.1<br>列的样式</td><td>已用掉 → 变灰；今天全用完 → 最后一列变黄＋皇冠、出现完成提示。<br>当前这一笔的高亮本期改成黄色，见 4.3.5。</td></tr>
+                <tr><td class="nw">4.3.1<br>列的样式</td><td>已用掉 → 变灰；今天全用完 → 每一列都变灰（没有黄色、皇冠）、出现完成提示（<b class="chg chg--mod">12/15 调整</b>，见 4.3.5）。<br>当前这一笔的高亮本期改成黄色，见 4.3.5。</td></tr>
                 <tr><td class="nw">4.3.1<br>停留跨日</td><td>停在详情页过了 00:00（GMT+8）→ 自动刷新。</td></tr>
               </tbody>
             </table>
@@ -1053,7 +1053,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
              ============================================================ -->
         <article class="panel" id="p-i18n">
           <div class="panel__head"><span class="panel__num">4.4</span><h2 class="panel__title">前台 · 翻译</h2><span class="tag tag--v2">含 v2 新增</span></div>
-          <p class="lede">本期<b>新增 5 条文案</b>，跟著玩家选的语系显示。<b>英文照写，一字不改。</b></p>
+          <p class="lede">本期<b>新增 5 条文案</b>，跟著玩家选的语系显示。<b>英文照写，一字不改。</b><br>另外<b>调整 1 条</b>第一期既有的文案（A142）：菲律宾语、宿雾语太长，改成直接用英文 <code>Eligible Deposit</code>；en、vi 不变（<b class="chg chg--mod">12/15 调整</b>）。</p>
 
           <section class="new">
           <div class="new__label">v2 新增<span>本期要做</span></div>
@@ -1066,6 +1066,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr><td class="nw">A158</td><td>处理中<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Pending</td><td>Nakabinbin</td><td>Đang chờ</td><td>Naghulat</td></tr>
                 <tr><td class="nw">A159</td><td>下一笔<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Next</td><td>Susunod</td><td>Tiếp theo</td><td>Sunod</td></tr>
                 <tr><td class="nw">A160</td><td>已锁定<span class="i18n-pos">详情页清单状态 · 4.3.5</span></td><td>Locked</td><td>Naka-lock</td><td>Đã khóa</td><td>Naka-lock</td></tr>
+                <tr><td class="nw">A142</td><td>合格存款 <b class="chg chg--mod">12/15 调整</b><span class="i18n-pos">详情页清单栏名 · 4.3（第一期既有）</span></td><td>Eligible Deposit</td><td><b>Eligible Deposit</b></td><td>Khoản nạp hợp lệ</td><td><b>Eligible Deposit</b></td></tr>
               </tbody>
             </table>
           </div>
@@ -4977,8 +4978,8 @@ code { background: #eef1f5; padding: 0 4px; border-radius: 3px; font-size: .92em
 /* 逐笔清单的三种列状态：
    is-done ＝ 今天已经领过的笔（反灰，不会再变动）
    is-now  ＝ 当前这一笔（下一笔会落在的那一笔，黄色高亮＋左上角皇冠）
-   is-fin  ＝ 今日全部领完时的最后一列（黄色高亮＋右上角皇冠）
-   还没轮到的笔维持一般样式；全部领完时上方 Bonus % / Max Bonus 两格隐藏、清单下方出现恭喜文案 */
+   还没轮到的笔维持一般样式；全部领完时每一列都反灰（12/15 照设计稿 OKF-2947：没有黄色、皇冠），
+   上方 Bonus % / Max Bonus 两格照常显示（最高配置＋Up To）、清单下方出现恭喜文案 */
 .dlist__table tr.is-done td { background: #f5f6f8; color: var(--c-text-3); }
 .dlist__table tr.is-done td:nth-child(2) { color: var(--c-text-3); }
 /* 第二期：当前这一笔改成黄色渐层高亮、白色粗字，左上角放皇冠（照设计稿），不再是蓝色 */
@@ -5013,7 +5014,7 @@ code { background: #eef1f5; padding: 0 4px; border-radius: 3px; font-size: .92em
 .dlist__left b { font-size: 1.1em; }
 .dlist__at { color: var(--c-text); white-space: nowrap; }
 
-/* 全部领完：两格统计隐藏，清单顶端不再留分隔线 */
+/* （12/15 起全部领完时两格照常显示，下面 is-fin 这几条不再用到） */
 .stats[hidden] { display: none; }
 .statcard.is-fin .dlist { margin-top: 0; padding-top: 0; border-top: 0; }
 .dlist[hidden] { display: none; }
@@ -5620,8 +5621,7 @@ function renderDailyList() {
     const order = i + 1;
     // 列的状态：领完最后一笔 → 最后一列黄色＋皇冠；领过的反灰；当前这一笔黄色高亮＋左上角皇冠；还没轮到的一般样式
     let cls = '';
-    if (allDone && order === list.length) cls = 'is-fin';
-    else if (order <= done)               cls = 'is-done';
+    if (order <= done)                    cls = 'is-done';   // 12/15 照设计稿：全部领完时最后一列也只是反灰，没有黄色、皇冠
     else if (order === next)              cls = 'is-now';
     /* 第二期：每一列用文字标出状态（规格 4.3.5）
        领过的 → 绿色勾＋₱X，没有文字（X＝这一笔实际发的奖金；原型假设每笔都刚好存最低金额）
@@ -5650,14 +5650,15 @@ function renderDailyList() {
   document.getElementById('dlistRows').innerHTML = rows.map(function (r) { return r.html; }).join('');
 
   // 第一排两格（既有）：当前这一笔的百分比、上限，跟着笔数换。已登入不带 Up To；未登入取最高配置才有 Up To，原型只演示已登入。
+  // 12/15 照设计稿 OKF-2947：今天全部领完 → 两格照常显示，改成最高配置、前面加 Up To（同未登入）
   const cur = list[next - 1];
-  document.getElementById('statPct').textContent = cur.pct + '%';
-  document.getElementById('statCap').textContent = amt(cur.cap);
+  const top = list.reduce(function (a, b) { return b.pct > a.pct ? b : a; });
+  const capTop = Math.max.apply(null, list.map(function (x) { return x.cap; }));
+  document.getElementById('statPct').textContent = allDone ? 'Up To ' + top.pct + '%' : cur.pct + '%';
+  document.getElementById('statCap').textContent = amt(allDone ? capTop : cur.cap);
 
-  // 今天全部领完 → 两格统计隐藏、清单下方出现恭喜文案；还没领完（含隔天重置回第 1 笔）就恢复
+  // 今天全部领完 → 清单下方出现恭喜文案；还没领完（含隔天重置回第 1 笔）就收起
   document.getElementById('dlistFin').hidden = !allDone;
-  document.querySelector('.statcard .stats').hidden = allDone;
-  document.querySelector('.statcard').classList.toggle('is-fin', allDone);
 
 }
 
