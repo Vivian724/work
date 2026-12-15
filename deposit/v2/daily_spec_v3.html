@@ -587,7 +587,7 @@ table.t th, table.t td { overflow-wrap: anywhere; }
                 <tr><td class="nw">注册天数</td><td>最小天数、最大天数，<b>两格都要填</b>。</td><td>注册当天算第 1 天；最小值 ≤ 注册天数 ≤ 最大值。</td></tr>
                 <tr><td class="nw">首存后天数</td><td>第 X 天（起始天）到第 Y 天（结束天）。<br><b>X 必填，Y 可以不填</b>。</td><td>首存当天算第 1 天。<br>· X、Y 都填 → 第 X 天到第 Y 天符合。<br>· 只填 X → 第 X 天起都符合。<br>· 没有首存 → 不符合。</td></tr>
                 <tr><td class="nw">VIP 等级</td><td>多选 VIP0～VIP10，有「全选」，至少选一个。</td><td>用户<b>生效中</b>的等级在勾选范围内。<br>生效等级跟发奖用同一个（见 3.3）。</td></tr>
-                <tr><td class="nw">未投注天数</td><td>≥ N 天。</td><td>距最后一笔有效投注 ≥ N 天。<br>· 从未投注过 → 不符合。</td></tr>
+                <tr><td class="nw">未投注天数</td><td>≥ N 天。</td><td>距最后一笔有效投注 ≥ N 天。<br>· 算法：今天 − 最后投注日；<b>投注当天不算</b>，隔天算第 1 天（<b class="chg chg--new">12/15 新增</b>）。<br>· 例：最后一笔有效投注在 12/1，设 ≥ 14 → 12/14 是 13 天，不符合；<b>12/15 起符合</b>。<br>· 从未投注过 → 不符合。</td></tr>
               </tbody>
             </table>
           </div>
