@@ -750,5 +750,5 @@ VIP 等级取现在生效的那一级（见 3.3）。
 | A139 | 奖金 %<br>（详情页统计格、清单栏名 · 4.3） | Bonus % | Bonus % | Thưởng % | Bonus % |
 | A140 | 最高奖金<br>（详情页统计格、清单栏名 · 4.3） | Max Bonus | Max na Bonus | Thưởng tối đa | Max nga Bonus |
 | A141 | 存款笔次<br>（详情页清单栏名 · 4.3） | Deposit No. | Blg. ng Deposit | Lần nạp | Numero sa Deposit |
-| A142 | 合格存款<br>（详情页清单栏名 · 4.3） | Eligible Deposit | Kwalipikadong Deposit | Khoản nạp hợp lệ | Kwalipikado nga Deposit |
+| A142 | 合格存款<br>（详情页清单栏名 · 4.3）<br>12/15 调整：ph、ceb 太长，改用英文 | Eligible Deposit | Eligible Deposit | Khoản nạp hợp lệ | Eligible Deposit |
 | A143 | 恭喜完成今日任务！<br>（详情页完成提示 · 4.3） | Congrats on completing today's tasks! | Binabati kita sa pagtapos ng mga gawain ngayong araw! | Chúc mừng hoàn thành nhiệm vụ hôm nay! | Pahalipay sa pagkompleto sa mga buluhaton karong adlawa! |
