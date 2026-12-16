@@ -1470,9 +1470,9 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
                       <tr><td>11/30</td><td>3.1、3.9、3.10、4</td><td>积分商城页顶栏（H5、PC，已登录、未登录）都以 OKF-2846「顶部视觉统一」为准，本需求不另做。</td></tr>
                       <tr><td>11/30</td><td>2.1、3.1</td><td>一番赏、盲盒类型的「是否限时抢购」照既有不锁（App 旧包要用）；新版前台 Flash Sale 自己不列这两类。</td></tr>
             <tr><td>12/01</td><td>2.1、3.6</td><td>一番赏、盲盒列表页：后台开启中的商品不到 6 笔（盲盒不到 4 笔）时，填不到的摊位贴「售出」标签、不能点、动画停止；不反灰。原「一定配满」「摊位永远可以点」各补这个例外。</td></tr>
+            <tr><td>12/03</td><td>3.1、3.10</td><td>H5 底部导航「Points Mall」图标加数字红点，数字＝任务中心可领取的奖励数（算法照任务中心既有，含奖励找回的可找回笔数）；0 不显示、未登录不显示。奖励页 Rewards 角标不再加任务中心的数量。PC 没有底部导航，左侧菜单维持纯红点。Task List 白卡红点、PC 左侧菜单红点改成跟同一个数：可领取数＞0 就显示，归 0 消失。</td></tr>
             <tr><td>12/14</td><td>3.1、3.6、3.9、3.10、5</td><td><b>一番赏、盲盒全新规则</b>：<br>1. 积分商城页 Playground 入口卡：横幅四座岛（Mystery Box、OKIchiban Draw、两座 Coming Soon）照顺序自动循环轮播，中间大、两侧小；每座岛停 3 秒；可手动左右滑，滑完后一样停 3 秒再继续自动轮播。<br>2. 岛轮到中间会放大；点盲盒、一番赏的岛直接进该游戏列表页；点 Coming Soon 的岛只跳 toast「Coming Soon」。<br>盲盒或一番赏后台全关闭：那座岛消失不显示；两种都关闭：整张入口卡不显示。<br>3. 列表页返回回积分商城页。<br>4. 一番赏、盲盒列表页换新设计稿。<br>5. Mystery Box 列表页动画以设计的动效预览档为准（第 5 章）；OKIchiban Draw 列表页没有动画。<br>6. Mystery Box 列表页新增中奖弹幕：取资料的逻辑跟线上盲盒既有的中奖公告（Recent Winners）一样，只多显示条件——彩金 ₱50 以上、积分 5,000 以上、实物都弹，券类不弹；数据最多 200 笔，保存一个月。</td></tr>
             <tr><td>12/15</td><td>3.6、5</td><td><b>OKIchiban Draw 列表页新增动画</b>，以设计的动效预览档为准（第 5 章，比照 Mystery Box）：樱花飘落、云层左右移动、标题扫光、烟花、红色按钮描边扫光。原「OKIchiban Draw 列表页没有动画」改掉。<br>第 5 章两个列表页的动画说明都简化成「有哪些动画」一句一项，细节以设计的动效预览档为准。<br>3.6 配置不足：一番赏没填到的摊位，按钮扫光也停止（跟盲盒一样）。</td></tr>
-            <tr><td>12/03</td><td>3.1、3.10</td><td>H5 底部导航「Points Mall」图标加数字红点，数字＝任务中心可领取的奖励数（算法照任务中心既有，含奖励找回的可找回笔数）；0 不显示、未登录不显示。奖励页 Rewards 角标不再加任务中心的数量。PC 没有底部导航，左侧菜单维持纯红点。Task List 白卡红点、PC 左侧菜单红点改成跟同一个数：可领取数＞0 就显示，归 0 消失。</td></tr>
           </tbody></table></div></div>
 
           <div class="revlog cmp"><div class="blk__t">H5、PC 各改了什么<span class="revlog__note">给开发快速看；细节看各章</span></div><div class="tbl-scroll"><table class="t"><thead><tr><th>区块</th><th>H5</th><th>PC</th></tr></thead><tbody>
@@ -1743,7 +1743,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
 
         <article class="panel" id="p-pc1">
           <div class="panel__head"><span class="panel__num">3.10</span><h2 class="panel__title">前台 · PC 版</h2></div>
-          <p class="intro">PC 版放在网站既有版面里（上方导航、左侧菜单照旧）。<br>这里只写跟 H5 不一样的地方；<br>没写到的（列哪些、怎么排、售完、红点、登录）全跟 3.1～3.10 同一套。</p>
+          <p class="intro">PC 版放在网站既有版面里（上方导航、左侧菜单照旧）。<br>这里只写跟 H5 不一样的地方；<br>没写到的（列哪些、怎么排、售完、红点、登录）全跟 3.1～3.9 同一套。</p>
           <p class="pv">积分商城页：<button type="button" class="pv__btn" data-view="in" data-pv='{"proto":"pc","go":"pcmall","login":true}'>已登录</button><button type="button" class="pv__btn" data-view="out" data-pv='{"proto":"pc","go":"pcmall","login":false}'>未登录</button></p>
           <p class="pv">积分历史页：<button type="button" class="pv__btn" data-view="hist" data-pv='{"proto":"pc","go":"pcrec","tab":"hist","login":true}'>Points Details</button><button type="button" class="pv__btn" data-view="ex" data-pv='{"proto":"pc","go":"pcrec","tab":"ex","login":true}'>Redemption</button></p>
           <div class="blk"><div class="blk__t">积分商城页</div><div class="rule">
