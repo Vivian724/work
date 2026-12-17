@@ -71,6 +71,11 @@ html:not(.spec-mode) body{ margin:0; padding:16px; background:#e9ecf1; font-fami
 .card__top{ display:flex; align-items:center; gap:6px; margin-bottom:3px; }
 .card__link{ display:table; margin-top:4px; padding:0; white-space:nowrap; font-size:13px; color:var(--h5-blue); background:none; border:0; }
 .card__name{ flex:0 1 auto; min-width:0; font-size:15px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* 券名旁的 ⓘ：线上既有，只有 ONLIVE 的免费投注券有；点了开 Applicable Scope 弹窗 */
+.card__i{ flex:none; margin-left:auto; width:16px; height:16px; padding:0; font-size:11px; line-height:14px; text-align:center; color:#8f99b3; background:none; border:1px solid #8f99b3; border-radius:50%; }
+.scope{ padding:26px 24px 20px; border-radius:6px; }
+.scope__t{ margin:0 0 14px; text-align:center; font-size:21px; font-weight:700; color:#1d1d1f; }
+.scope__body{ flex:1; min-height:0; overflow-y:auto; margin-bottom:16px; font-size:14px; line-height:1.55; color:#6b7590; overflow-wrap:anywhere; }
 .card__sub{ font-size:12px; color:var(--h5-grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .card__line{ display:table; max-width:100%; margin-top:2px; padding:0 2px; font-size:11px; line-height:1.5; letter-spacing:-.2px; color:var(--h5-red); background:var(--h5-red-bg); }
 .card__side{ flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-width:84px; }
@@ -789,7 +794,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <tbody>
               <tr><td class="nw">前台 · 页面名称</td><td><span class="chip chip--mod">修改</span>My voucher 改成 My Bag，共 6 处</td><td class="nw">2.1</td></tr>
               <tr><td class="nw">前台 · 类型</td><td><span class="chip chip--new">新增</span>状态页签下面一排类型，可以筛选</td><td class="nw">2.2</td></tr>
-              <tr><td class="nw">前台 · 道具卡片</td><td><span class="chip chip--new">新增</span>「View Details」、存款券／输返券的券图和券图下方的小标<br><span class="chip chip--mod">修改</span>Unused 的到期时间改倒计时（其他状态照既有）、四种道具的按钮改成 Play Now、拿掉 Issued Date、拿掉右侧类别小字、拿掉券名下方的说明、拿掉券名旁的 ⓘ、厂商名拿掉单钱包的「_S」、旋转／投注次数（X10）移到卡片右侧、券图下方的小标统一颜色和字体</td><td class="nw">2.3</td></tr>
+              <tr><td class="nw">前台 · 道具卡片</td><td><span class="chip chip--new">新增</span>「View Details」、存款券／输返券的券图和券图下方的小标<br><span class="chip chip--mod">修改</span>Unused 的到期时间改倒计时（其他状态照既有）、四种道具的按钮改成 Play Now、拿掉 Issued Date、拿掉右侧类别小字、拿掉券名下方的说明、厂商名拿掉单钱包的「_S」、旋转／投注次数（X10）移到卡片右侧、券图下方的小标统一颜色和字体</td><td class="nw">2.3</td></tr>
               <tr><td class="nw">前台 · 道具详情</td><td><span class="chip chip--new">新增</span>底部弹层，6 种道具各自的栏位；Applicable Game 超过 3 行可以展开、收起（More／Close）</td><td class="nw">2.4</td></tr>
               <tr><td class="nw">前台 · Rules 弹窗</td><td><span class="chip chip--mod">修改</span>三个既有页签的内容全部换成新文案<br><span class="chip chip--new">新增</span>页签「T&amp;C」（通则），排第一个；Coupon 改到最后</td><td class="nw">2.5</td></tr>
               <tr><td class="nw">前台 · 翻译</td><td><span class="chip chip--new">新增</span>前台文字的 5 种语言翻译</td><td class="nw">5</td></tr>
@@ -889,8 +894,8 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
             <div class="rule__row"><div class="rule__k">券图</div><div class="rule__v"><span class="chip chip--same">既有</span>免费旋转、道具卡、免费投注、体育投注券：照既有，不换图。<br><span class="chip chip--new">新增</span>存款券、输返券：线上没有券图，这次加上，位置同其他券。<br>每种道具固定一张，见「6 种道具的券图」；卡片和道具详情的抬头用同一张。</div></div>
             <div class="rule__row"><div class="rule__k">券图下方的小标</div><div class="rule__v"><span class="chip chip--same">既有</span>免费旋转、道具卡、免费投注：厂商名。<br><span class="chip chip--mod">修改</span>厂商名不显示单钱包的「_S」，例如后台「Vertex Play_S」，前台显示「Vertex Play」。<br>道具详情的 Provider 相同（2.4）。<br><span class="chip chip--same">既有</span>体育投注券：固定文字「SPORTS」。<br><span class="chip chip--new">新增</span>存款券、输返券：固定文字「COUPON」。<br>这两种券<b>每一张都一样</b>，前台写死，不取后台、不能在后台改。<br>「SPORTS」「COUPON」跟着语言翻译（第 5 节）。</div></div>
             <div class="rule__row"><div class="rule__k">小标的样子</div><div class="rule__v"><span class="chip chip--mod">修改</span>6 种道具的小标统一用同一个颜色：淡灰蓝底、深灰蓝字（色值以设计稿为准）。<br>不再一种道具一个颜色；6 种的字体大小、粗细也都一样（SPORTS、COUPON 不加粗）。<br>位置、形状、文字照既有。<br>卡片和道具详情的抬头相同。</div></div>
-            <div class="rule__row"><div class="rule__k">View Details</div><div class="rule__v"><span class="chip chip--new">新增</span>到期时间下方加「View Details ›」，自己一行。<br>点它或点卡片其他地方，都打开道具详情（2.4）。</div></div>
-            <div class="rule__row"><div class="rule__k">券名旁的 ⓘ</div><div class="rule__v"><span class="chip chip--mod">修改</span>拿掉（线上只有 ONLIVE 的免费投注券有）。<br>内容改放道具详情的 Applicable Game（2.4 免费投注）。</div></div>
+            <div class="rule__row"><div class="rule__k">View Details</div><div class="rule__v"><span class="chip chip--new">新增</span>到期时间下方加「View Details ›」，自己一行。<br>点它或点卡片其他地方，都打开道具详情（2.4）；点券名旁的 ⓘ、点按钮除外。</div></div>
+            <div class="rule__row"><div class="rule__k">券名旁的 ⓘ</div><div class="rule__v"><span class="chip chip--same">既有</span>保留，照既有：只有 ONLIVE 的免费投注券有，点了弹出 Applicable Scope 弹窗（不打开道具详情）。<br>同样的内容在道具详情的 Applicable Game 也看得到（2.4 免费投注）。</div></div>
             <div class="rule__row"><div class="rule__k">右侧类别小字</div><div class="rule__v"><span class="chip chip--mod">修改</span>拿掉面额或比例下面那一行小字（SportsVoucher、Deposit coupons、Rebate Coupon）。</div></div>
           </div></div>
 
@@ -1042,7 +1047,7 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
               <tr><td class="nw">厂商名</td><td><span class="chip chip--same">既有</span>券图下方一条<br><span class="chip chip--mod">修改</span>不显示单钱包的「_S」；颜色、字体改成 6 种道具统一（2.3）</td><td>免费项目配置 ›「厂商选择」</td><td>必填</td></tr>
               <tr><td class="nw">投注次数</td><td><span class="chip chip--mod">修改</span>从券图右上角移到卡片右侧、按钮上方，红字；「X」加投注次数，例如 X10；用过也不变。</td><td>免费项目配置 ›「免费旋转/投注次数」</td><td>必填</td></tr>
               <tr><td class="nw">券名</td><td><span class="chip chip--same">既有</span>一行，放不下用「…」省略</td><td>免费项目配置 ›「免费名称」</td><td>必填</td></tr>
-              <tr><td class="nw">券名旁的 ⓘ</td><td><span class="chip chip--mod">修改</span>拿掉。<br>线上只有 ONLIVE 的券有，内容改放详情的 Applicable Game。</td><td>免费项目配置 ›「代币类型」和它下方的红字</td><td>—</td></tr>
+              <tr><td class="nw">券名旁的 ⓘ</td><td><span class="chip chip--same">既有</span>保留，照既有：只有 ONLIVE 的券有，点了弹出 Applicable Scope 弹窗。<br>同样的内容在详情的 Applicable Game 也看得到。</td><td>免费项目配置 ›「代币类型」和它下方的红字</td><td>—</td></tr>
               <tr><td class="nw">流水说明</td><td><span class="chip chip--mod">修改</span>拿掉，改在详情的 Turnover Requirement 看。<br>线上只有 ONLIVE 的券、两栏都有填才有这一行。</td><td>—</td><td>—</td></tr>
               <tr><td class="nw">到期时间</td><td><span class="chip chip--mod">修改</span>Unused：倒计时。<br>其他状态：「Expiry Date: 日期」。</td><td>免费项目记录 ›「获得时间」<br>＋ 免费项目配置 ›「免费旋转券/投注有效期」（天）</td><td>必填</td></tr>
               <tr><td class="nw">按钮</td><td><span class="chip chip--mod">修改</span>Unused：Play Now（原 Use Now）。<br><span class="chip chip--same">既有</span>点了之后、其他状态的样子，见 2.3。</td><td>免费项目配置 ›「适用游戏」<br>ONLIVE：免费项目配置 ›「代币类型」</td><td>必填</td></tr>
@@ -1438,6 +1443,15 @@ document.documentElement.classList.toggle('spec-mode', window.parent === window 
         <button type="button" class="games__x" aria-label="关闭" onclick="closeGames()">×</button>
       </div>
 
+      <!-- Applicable Scope 弹窗（线上既有）：ONLIVE 免费投注券点券名旁的 ⓘ 弹出 -->
+      <div class="mask mask--mid" id="scopeMask">
+        <section class="rules scope" role="dialog" aria-label="Applicable Scope">
+          <h2 class="scope__t">Applicable Scope</h2>
+          <div class="scope__body" id="scopeBody"></div>
+          <button type="button" class="btn btn--lg" onclick="closeScope()">Confirm</button>
+        </section>
+      </div>
+
       <!-- Rules 弹窗：样子照既有；内容换成运营的新文案；第 1 个页签 T&amp;C 是这次新增，Coupon 排最后 -->
       <div class="mask mask--mid" id="rulesMask">
         <section class="rules" role="dialog" aria-label="Rules">
@@ -1595,6 +1609,8 @@ var ITEMS = [
     rows:[['Total Spins','10'],['Provider','Vertex Play'],['Applicable Game','All']] },
   { id:'bet', type:'bet', st:'unused', art:'bet', firm:'Playtech', x:'X10', name:'Playtech Free Bet', issued:NOW-1*D, exp:NOW+6*D, btn:'Play Now', src:'Weekly Card', games:['Grand Baccarat NC', 'Baccarat Rapido Brasileiro', 'Baccarat VZN 1', 'Baccarat VZN 2', 'Baccarat VZN 3', 'Big Bad Wolf: Crash &amp; Crumble'],
     rows:[['Quantity','10'],['Provider','Playtech'],['Applicable Game','Grand Baccarat NC, Baccarat Rapido Brasileiro, Baccarat VZN 1, Baccarat VZN 2, Baccarat VZN 3, Big Bad Wolf: Crash &amp; Crumble']] },
+  { id:'onlive', type:'bet', st:'unused', art:'bet', firm:'ONLIVE', x:'X44', name:'Sic Bo Free Bet', issued:NOW-1*D, exp:NOW+1*D, btn:'Play Now', src:'',
+    rows:[['Quantity','44'],['Provider','ONLIVE'],['Applicable Game','Sic Bo<br>Double 1, Double 2, Double 3, Double 4, Double 5, Double 6, Single 1, Single 2, Single 3, Single 4, Single 5, Single 6, Total 4, Total 5, Total 6, Total 7, Total 8, Total 9, Total 10, Total 11, Total 12, Total 13, Total 14, Total 15, Total 16, Total 17, Combination 1,2, Combination 1,3, Combination 1,4, Combination 1,5, Combination 1,6, Combination 2,3, Combination 2,4, Combination 2,5, Combination 2,6, Combination 3,4, Combination 3,5, Combination 3,6, Combination 4,5, Combination 4,6, Combination 5,6'],['Turnover Requirement','44x bonus wagering, 11-day limit']] },
   { id:'sport', type:'bet', st:'unused', art:'sport', firm:'SPORTS', name:'Sports Voucher', sub:'For Sports Betting', val:'₱100', cat:'SportsVoucher', issued:NOW-1*D, exp:NOW+2*D, btn:'Play Now', src:'Recharge Bonus',
     rows:[['Free Bet Value','₱100'],['Applicable Game','For Sports Betting']] },
   { id:'dep', type:'dep', st:'unused', art:'dep', firm:'COUPON', name:'Deposit Bonus 50%', sub:'Single reward limit ₱1,000,2x turnover requirement', val:'50%', cat:'Deposit Coupon', issued:NOW-1*D, exp:NOW+2*D, btn:'Use Now', src:'Task Reward',
@@ -1613,7 +1629,7 @@ var ITEMS = [
     rows:[['Coupon Value','10%'],['Maximum Bonus','₱100'],['Turnover Requirement','5x turnover requirement']] },
 
   { id:'e1', type:'bet', st:'expired', art:'bet', firm:'ONLIVE', x:'X44', name:'Sic Bo Free Bet', issued:NOW-30*D, exp:NOW-20*D, src:'', wager:'*44x bonus wagering, 11-day limit',
-    rows:[['Quantity','44'],['Provider','ONLIVE'],['Applicable Game','Sic Bo<br>Double 1, Total 4, Combination 1,2 …'],['Turnover Requirement','44x bonus wagering, 11-day limit']] },
+    rows:[['Quantity','44'],['Provider','ONLIVE'],['Applicable Game','Sic Bo<br>Double 1, Double 2, Double 3, Double 4, Double 5, Double 6, Single 1, Single 2, Single 3, Single 4, Single 5, Single 6, Total 4, Total 5, Total 6, Total 7, Total 8, Total 9, Total 10, Total 11, Total 12, Total 13, Total 14, Total 15, Total 16, Total 17, Combination 1,2, Combination 1,3, Combination 1,4, Combination 1,5, Combination 1,6, Combination 2,3, Combination 2,4, Combination 2,5, Combination 2,6, Combination 3,4, Combination 3,5, Combination 3,6, Combination 4,5, Combination 4,6, Combination 5,6'],['Turnover Requirement','44x bonus wagering, 11-day limit']] },
   { id:'e2', type:'loss', st:'expired', art:'loss', firm:'COUPON', name:'Loss Rebate 10%', sub:'Single reward limit ₱100,5x turnover requirement', val:'10%', cat:'Rebate Coupon', issued:NOW-40*D, exp:NOW-30*D, src:'',
     rows:[['Coupon Value','10%'],['Maximum Rebate','₱100'],['Turnover Requirement','5x turnover requirement'],['Applicable Bets','48 hours']] }
 ];
@@ -1639,7 +1655,8 @@ function expLine(i){
 }
 function cardHtml(i){
   return '<article class="card" data-id="'+i.id+'" onclick="openSheet(\''+i.id+'\')">' + artHtml(i)
-    + '<div class="card__body"><div class="card__top"><span class="card__name">'+i.name+'</span></div>'
+    + '<div class="card__body"><div class="card__top"><span class="card__name">'+i.name+'</span>'
+    + (i.firm==='ONLIVE' && i.type==='bet' ? '<button type="button" class="card__i" aria-label="Applicable Scope" onclick="event.stopPropagation();openScope(\''+i.id+'\')">!</button>' : '') + '</div>'
     + expLine(i)
     + '<button type="button" class="card__link">View Details ›</button>'
     + '</div>'
@@ -1694,6 +1711,14 @@ function foldGame(open){
   var sh = document.getElementById('sheet'); sh.style.height = sh.offsetHeight + 'px';   /* 展开、收起时弹层高度不变，超出就在弹层内滑动 */
   g.classList.toggle('is-cut', !open); g.classList.toggle('is-open', open);
 }
+/* ⓘ：线上既有的 Applicable Scope 弹窗，内容＝这张券的游戏和可下注的玩法 */
+function openScope(id){
+  var i = ITEMS.filter(function(x){ return x.id===id; })[0]; if(!i) return;
+  var g = (i.rows.filter(function(r){ return r[0]==='Applicable Game'; })[0] || ['',''])[1].split('<br>');
+  document.getElementById('scopeBody').innerHTML = 'Applicable Games: '+g[0]+(g[1] ? '<br>Eligible Games: '+g[1] : '');
+  document.getElementById('scopeMask').classList.add('is-open');
+}
+function closeScope(){ document.getElementById('scopeMask').classList.remove('is-open'); }
 function closeSheet(){ document.getElementById('sheetMask').classList.remove('is-open'); }
 /* 点按钮（既有行为）：适用游戏不只一款 → 弹「Please select a game」；从道具详情点的，详情先收起 */
 function useItem(id){
