@@ -613,7 +613,7 @@ table.popm { margin: 2px 0; } table.popm th { text-align: left; white-space: now
         <!-- ============================================================
              1 本期要做什么
              ============================================================ -->
-        <article class="panel" id="p-purpose">
+        <article class="panel is-on" id="p-purpose">
           <div class="panel__head"><span class="panel__num">1</span><h2 class="panel__title">本期要做什么</h2></div>
 
           <p class="lede">这次改三件事：<br>① <b>卡</b>：Elite Pass、Prime Pass 两张卡 → <b>只有一张卡</b>，按 VIP 等级配内容。<br>② <b>怎么拿卡</b>：用钱包余额买 → <b>在活动页充值就拿到</b>。<br>③ <b>奖励</b>：每日奖励达标后<b>系统自动发</b>（没有手动领取）；多<b>两个七日大奖</b>。<br>
@@ -3121,6 +3121,7 @@ QUESTIONS = QUESTIONS.filter(function (q) { return !q.done; });
   var ANS_KEY = 'weekly_spec_v3_answers';
   var answers = {};
   try { answers = JSON.parse(localStorage.getItem(ANS_KEY) || '{}'); } catch (e) {}
+  if (!answers || typeof answers !== 'object') answers = {};
   function saveAns() { try { localStorage.setItem(ANS_KEY, JSON.stringify(answers)); } catch (e) {} }
 
   var qById = {};
