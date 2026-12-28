@@ -81,8 +81,23 @@ pre {
    ========================================================================== */
 .wrap { display: flex; height: 100vh; overflow: hidden; }
 .pane { display: flex; flex-direction: column; min-width: 0; }
-.pane--proto { flex: 1 1 54%; border-right: 1px solid var(--c-border); background: var(--c-bg); }
-.pane--spec  { flex: 1 1 46%; background: var(--c-surface); }
+.pane--proto { flex: 0 0 var(--proto-w, 54%); background: var(--c-bg); }
+.pane--spec  { flex: 1 1 0; background: var(--c-surface); }
+
+/* 中间的分隔线：按住左右拖可以调两栏宽度，双击恢复预设 */
+.split {
+  flex: 0 0 9px; position: relative; cursor: col-resize; touch-action: none;
+  background: #e3e6ec; border-left: 1px solid var(--c-border); border-right: 1px solid var(--c-border);
+}
+.split::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 36px;
+  transform: translate(-50%, -50%); border-radius: 2px; background: #a9aeb8;
+}
+.split:hover, .wrap.is-drag .split { background: var(--c-primary-soft); border-color: var(--c-primary); }
+.split:hover::after, .wrap.is-drag .split::after { background: var(--c-primary); }
+/* 拖动时：鼠标经过左栏原型也不能被它吃掉，文字也不要被选起来 */
+.wrap.is-drag { cursor: col-resize; user-select: none; -webkit-user-select: none; }
+.wrap.is-drag iframe { pointer-events: none; }
 
 .pane-bar {
   display: flex; align-items: center; gap: var(--sp-2);
@@ -324,6 +339,7 @@ table.t th:last-child, table.t td:last-child { width: auto; }
    ========================================================================== */
 @media (max-width: 1024px) {
   .wrap { flex-direction: column; height: auto; overflow: visible; }
+  .split { display: none; }
   .pane--proto { flex: none; height: 70vh; border-right: 0; border-bottom: 1px solid var(--c-border); }
   .pane--spec  { flex: none; }
   .spec-inner { flex-direction: column; }
@@ -359,7 +375,7 @@ table.t th:last-child, table.t td:last-child { width: auto; }
 .cpx__tabs span{padding:8px 16px;}
 .cpx__tabs .on{background:#fff;color:var(--c-primary);border-right:1px solid var(--c-border-light);border-left:1px solid var(--c-border-light);}
 .cpx__bar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;padding:12px;}
-.cpx__sel{border:1px solid var(--c-border);border-radius:4px;padding:5px 10px;white-space:nowrap;}
+.cpx__sel{border:1px solid var(--c-border);border-radius:4px;padding:5px 10px;max-width:100%;}
 .cpx__dd{position:relative;}
 .cpx__dd .cpx__sel{border-color:var(--c-primary);}
 .cpx__menu{position:absolute;left:0;top:100%;z-index:2;margin-top:4px;border:1px solid var(--c-border-light);border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.1);padding:4px 0;background:#fff;min-width:110px;}
@@ -425,6 +441,9 @@ table.t th:last-child, table.t td:last-child { width: auto; }
       </div>
     </div>
   </section>
+
+  <!-- 中间分隔线：左右拖动调整两栏宽度，双击恢复预设 -->
+  <div class="split" id="split" role="separator" aria-orientation="vertical" title="按住左右拖动可调整两栏宽度；双击恢复预设"></div>
 
   <!-- 右栏：规格 -->
   <section class="pane pane--spec" aria-label="规格文件">
@@ -1543,6 +1562,49 @@ table.t th:last-child, table.t td:last-child { width: auto; }
       if (!protoReady) { fallback.classList.remove('hidden'); modeLabel.textContent = '原型载入失败'; }
     }, 4000);
   }
+
+  /* ── 中间分隔线：拖动调整左右栏宽度 ─────────────────────────
+     左栏宽度记成「占整页的百分比」，存在浏览器里，下次开还是同样宽度。 */
+  (function () {
+    var wrap = document.querySelector('.wrap');
+    var split = document.getElementById('split');
+    var KEY = 'taskSpecProtoWidth';
+    var MIN = 20, MAX = 80;               // 左栏最窄 20%、最宽 80%，两边都不会被拖到不见
+    var dragging = false, pct = null;
+
+    function apply(v) {
+      pct = Math.min(MAX, Math.max(MIN, v));
+      wrap.style.setProperty('--proto-w', pct + '%');
+    }
+    try {
+      var saved = parseFloat(localStorage.getItem(KEY));
+      if (!isNaN(saved)) apply(saved);
+    } catch (e) { /* 浏览器不给存就用预设宽度 */ }
+
+    split.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      split.setPointerCapture(e.pointerId);
+      wrap.classList.add('is-drag');
+      e.preventDefault();
+    });
+    split.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var r = wrap.getBoundingClientRect();
+      apply((e.clientX - r.left) / r.width * 100);
+    });
+    function stop() {
+      if (!dragging) return;
+      dragging = false;
+      wrap.classList.remove('is-drag');
+      try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+    }
+    split.addEventListener('pointerup', stop);
+    split.addEventListener('pointercancel', stop);
+    split.addEventListener('dblclick', function () {
+      wrap.style.removeProperty('--proto-w');
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    });
+  })();
 
   load();
   showPanel(PANELS[0].id, true);
